@@ -1,0 +1,320 @@
+{
+  "safetyDisclaimer": "Digital Saathi will NEVER ask for your bank password, UPI PIN, or OTP. Keep these secret from everyone.",
+  "fallbacks": {
+    "en": {
+      "greeting": {
+        "title": "Namaste! (Welcome to Digital Saathi)",
+        "steps": [
+          "1. Namaste! I am your Digital Saathi companion.",
+          "2. I am here to help you learn your smartphone calmly and patiently.",
+          "3. You can ask me how to send photos, make video calls, or book tickets.",
+          "4. What would you like to explore today?"
+        ],
+        "speech": "Namaste! I am your Digital Saathi. I am so happy to assist you today. What would you like help with on your phone?"
+      },
+      "how_are_you": {
+        "title": "I am Doing Wonderful, Thank You!",
+        "steps": [
+          "1. I am happy and healthy, ready to assist you anytime.",
+          "2. Take your time, there is never any hurry when using your phone.",
+          "3. Ask me any question, or tap a button below."
+        ],
+        "speech": "I am doing wonderfully! Thank you so much for asking. How can I help you with your phone or WhatsApp today?"
+      },
+      "thank_you": {
+        "title": "You are Most Welcome!",
+        "steps": [
+          "1. You are very welcome! It is always my pleasure to help you.",
+          "2. You are doing fantastic learning these digital skills.",
+          "3. Feel free to ask anytime you need guidance."
+        ],
+        "speech": "You are most welcome! It is truly my pleasure to help you. Keep practicing, you are doing wonderfully!"
+      },
+      "whatsapp_photo": {
+        "title": "How to Send a Photo on WhatsApp",
+        "steps": [
+          "1. Open WhatsApp and tap on the person's name.",
+          "2. Tap the paperclip or plus icon at the bottom.",
+          "3. Choose 'Gallery' and tap the photo you want.",
+          "4. Tap the green circle with the white paper airplane arrow."
+        ],
+        "speech": "To send a photo on WhatsApp, open the chat, tap the paperclip icon at the bottom, select your photo from the Gallery, and tap the green arrow to send."
+      },
+      "upi_pin_rule": {
+        "title": "Do I Need a PIN to Receive Money?",
+        "steps": [
+          "1. NEVER enter your PIN to receive money.",
+          "2. A UPI PIN is ONLY used when money leaves your bank account.",
+          "3. If someone sends a QR code claiming it will give you money, DO NOT scan it.",
+          "4. Simply tell them: My phone number is enough to receive money."
+        ],
+        "speech": "Remember: You never enter your UPI PIN to receive money. If someone asks for your PIN to send you money, it is a scam."
+      },
+      "video_call": {
+        "title": "How to Make a Video Call",
+        "steps": [
+          "1. Open WhatsApp and tap your family member's chat.",
+          "2. Look at the top right corner for the video camera icon.",
+          "3. Tap the camera icon once.",
+          "4. Hold the phone in front of your face with good room light."
+        ],
+        "speech": "Open WhatsApp, tap your contact, and touch the video camera symbol at the top right of the screen."
+      },
+      "increase_font": {
+        "title": "How to Make Text Bigger on Your Phone",
+        "steps": [
+          "1. Open your phone's 'Settings' (the gear icon).",
+          "2. Tap on 'Display'.",
+          "3. Tap on 'Font size' or 'Text size'.",
+          "4. Slide the circle to the right to make all letters large and comfortable."
+        ],
+        "speech": "Open Settings on your phone, tap Display, then tap Font Size, and drag the slider to the right."
+      },
+      "train_ticket": {
+        "title": "How to Book a Train Ticket on IRCTC",
+        "steps": [
+          "1. Open the IRCTC Rail Connect app.",
+          "2. Choose your starting station and destination station.",
+          "3. Select your travel date and tap 'Search Trains'.",
+          "4. Select Senior Citizen quota for lower berth allocation."
+        ],
+        "speech": "To book a train ticket, open the IRCTC app, select your origin and destination stations, pick your travel date, and choose Senior Citizen quota."
+      },
+      "what_is_otp": {
+        "title": "What is an OTP? (One-Time Password)",
+        "steps": [
+          "1. OTP stands for One-Time Password. It is a secret 4 or 6-digit number sent to your phone by SMS.",
+          "2. It acts as a digital key confirming that you are the real account owner making a transaction.",
+          "3. An OTP expires within a few minutes and works only once.",
+          "4. Golden Rule: NEVER share your OTP with anyone on a phone call or SMS, even if they claim to be a bank manager."
+        ],
+        "speech": "An OTP is a secret One-Time Password sent to your phone. It is like a secret key. Never read your OTP to anyone on a phone call."
+      },
+      "what_is_upi": {
+        "title": "What is UPI and How Does It Work?",
+        "steps": [
+          "1. UPI stands for Unified Payments Interface. It lets you send or receive money directly from your bank account.",
+          "2. You can use apps like Google Pay, PhonePe, or Paytm to pay at shops or send money to children.",
+          "3. You only need the receiver's phone number or UPI ID (like name@upi).",
+          "4. Golden Rule: You ONLY enter your secret PIN to send money out. You never enter a PIN to receive money."
+        ],
+        "speech": "UPI lets you send money directly from your bank using your phone. Remember: you only enter your PIN to send money, never to receive money."
+      },
+      "google_maps": {
+        "title": "How to Find Places on Google Maps",
+        "steps": [
+          "1. Open the Google Maps app (the colorful map pin icon).",
+          "2. Tap the search bar at the top.",
+          "3. Type what you need, like 'Pharmacy near me' or 'Hospital'.",
+          "4. Tap the blue 'Directions' button, then tap 'Start' to hear turn-by-turn voice directions."
+        ],
+        "speech": "Open Google Maps, type what you are looking for in the search bar, tap Directions, and tap Start to hear voice guidance."
+      },
+      "safe_browsing": {
+        "title": "How to Browse the Internet Safely",
+        "steps": [
+          "1. Look at the address bar at the top for a small padlock symbol 🔒.",
+          "2. The address should begin with 'https://' which means the connection is encrypted and safe.",
+          "3. Never click pop-ups shouting that your phone is infected with viruses - these are fake scare ads.",
+          "4. If you see something suspicious, simply press the Home button to leave the website."
+        ],
+        "speech": "Always check for the padlock symbol in the address bar. Never tap pop-ups claiming your phone has a virus. Just close the tab."
+      },
+      "whatsapp_message": {
+        "title": "How to Send a Text Message on WhatsApp",
+        "steps": [
+          "1. Open WhatsApp by tapping its green phone-in-bubble icon.",
+          "2. Tap on the name of the family member you want to message.",
+          "3. Tap the white 'Message' box at the bottom to open the keyboard.",
+          "4. Type your message and tap the green Send arrow on the right."
+        ],
+        "speech": "Open WhatsApp, tap your family member's name, type inside the bottom white box, and tap the green arrow to send."
+      },
+      "digilocker_pension": {
+        "title": "How to Check Pension & Jeevan Pramaan Certificate",
+        "steps": [
+          "1. Open the Jeevan Pramaan or DigiLocker app on your phone.",
+          "2. Enter your Aadhaar number carefully.",
+          "3. Tap 'Generate OTP' and enter the 6-digit code from SMS.",
+          "4. Follow the on-screen face scan step or visit your bank branch for biometric help."
+        ],
+        "speech": "You can submit your annual life certificate from home using the Jeevan Pramaan app with your Aadhaar number and face scan."
+      },
+      "cyber_fraud_1930": {
+        "title": "What to Do If You Suspect Fraud or Lost Money",
+        "steps": [
+          "1. Stay calm and immediately hang up on any suspicious caller.",
+          "2. Dial 1930 (National Cybercrime Helpline) as quickly as possible.",
+          "3. Keep your bank account number and transaction details ready to freeze the fraudster's account.",
+          "4. Also inform a trusted family member and call your bank's official helpline."
+        ],
+        "speech": "If you ever suspect fraud or lose money online, immediately dial 1930 to freeze the transfer, and inform your bank and family."
+      },
+      "whatsapp_photo_followup": {
+        "title": "Next Step After Choosing Your Photo",
+        "steps": [
+          "1. After tapping the photo you want, you will see it full screen.",
+          "2. If you want, you can type a short note at the bottom ('Add a caption').",
+          "3. Tap the round green button with the white arrow at the bottom right.",
+          "4. You will see two checkmarks when your message is delivered!"
+        ],
+        "speech": "After choosing your photo, you can optionally add a short message at the bottom, then tap the green round arrow button at the bottom right to send it."
+      },
+      "train_ticket_followup": {
+        "title": "Next Step After Searching Trains",
+        "steps": [
+          "1. Choose the train timing that is easiest for you and tap 'Sleeper' or 'Chair Car'.",
+          "2. Tap 'Passenger Details' and type your full name and age.",
+          "3. Tick the 'Senior Citizen / Lower Berth' preference box.",
+          "4. Review your seat details carefully before paying."
+        ],
+        "speech": "Next, pick your train and class, type your name and age, select Lower Berth preference, and review the details carefully."
+      },
+      "video_call_followup": {
+        "title": "During Your Video Call",
+        "steps": [
+          "1. Once your family member answers, smile and speak normally toward the phone.",
+          "2. Tap the microphone icon if you want to mute your voice briefly.",
+          "3. Keep the phone at eye level with good room lighting so they can see you clearly.",
+          "4. When finished, always tap the big round red phone button to hang up."
+        ],
+        "speech": "Once they answer, speak naturally at eye level. When your call is finished, tap the big red button to disconnect."
+      },
+      "unmatched": {
+        "title": "I don't have an answer for that yet",
+        "steps": [
+          "1. I am still learning this topic.",
+          "2. Please try asking about WhatsApp, video calls, OTP, UPI payments, train tickets, or making text bigger.",
+          "3. Or tap one of the common question buttons below."
+        ],
+        "speech": "I don't have an answer for that yet. Please try one of the common questions on screen, or ask about WhatsApp, video calls, or UPI payments."
+      },
+      "default": {
+        "title": "Help from Your Saathi",
+        "steps": [
+          "1. Take a slow, deep breath. There is never any rush when using a phone.",
+          "2. Tell me what you would like to do: send a message, make a call, or check a train ticket.",
+          "3. You can also tap one of the suggested buttons below."
+        ],
+        "speech": "Hello! I am your Digital Saathi. Please tell me what you would like help with, or tap one of the big buttons on screen."
+      }
+    },
+    "kn": {
+      "greeting": {
+        "title": "ನಮಸ್ಕಾರ! (ಡಿಜಿಟಲ್ ಸಾಥಿಗೆ ಸುಸ್ವಾಗತ)",
+        "steps": [
+          "೧. ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಸಾಥಿ.",
+          "೨. ಮೊಬೈಲ್, ವಾಟ್ಸಾಪ್ ಮತ್ತು ಯುಪಿಐ ಬಳಸಲು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ನಾನು ಇಲ್ಲಿದ್ದೇನೆ.",
+          "೩. ನಿಮಗೆ ಬೇಕಾದ ಪ್ರಶ್ನೆಯನ್ನು ಕೇಳಿ ಅಥವಾ ಕೆಳಗಿನ ಬಟನ್ ಒತ್ತಿ."
+        ],
+        "speech": "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಸಾಥಿ. ಇಂದು ನಿಮ್ಮ ಫೋನ್‌ನಲ್ಲಿ ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು?"
+      },
+      "how_are_you": {
+        "title": "ನಾನು ಚೆನ್ನಾಗಿದ್ದೇನೆ, ಧನ್ಯವಾದಗಳು!",
+        "steps": [
+          "೧. ನಾನು ಸಂತೋಷವಾಗಿದ್ದೇನೆ, ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ಸದಾ ಸಿದ್ಧನಿದ್ದೇನೆ.",
+          "೨. ನಿಧಾನವಾಗಿ ಕಲಿಯಿರಿ, ಯಾವುದೇ ಆತುರವಿಲ್ಲ.",
+          "೩. ಇಂದು ನೀವು ಏನು ಕಲಿಯಲು ಬಯಸುತ್ತೀರಿ?"
+        ],
+        "speech": "ನಾನು ತುಂಬಾ ಚೆನ್ನಾಗಿದ್ದೇನೆ! ಕೇಳಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು. ಇಂದು ನಾನು ನಿಮಗೆ ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?"
+      },
+      "thank_you": {
+        "title": "ನಿಮಗೆ ಧನ್ಯವಾದಗಳು!",
+        "steps": [
+          "೧. ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ನನಗೆ ಸಂತೋಷವಾಗುತ್ತದೆ.",
+          "೨. ನೀವು ತುಂಬಾ ಚೆನ್ನಾಗಿ ಕಲಿಯುತ್ತಿದ್ದೀರಿ!",
+          "೩. ಮತ್ತೆ ಯಾವುದೇ ಸಂದೇಹವಿದ್ದರೆ ಕೇಳಿ."
+        ],
+        "speech": "ನಿಮಗೆ ಸಹಾಯ ಮಾಡಲು ನನಗೆ ತುಂಬಾ ಸಂತೋಷ! ಮತ್ತೆ ಏನಾದರೂ ಸಹಾಯ ಬೇಕಾದರೆ ಖಂಡಿತ ಕೇಳಿ."
+      },
+      "default": {
+        "title": "ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಸಾಥಿ ಸಹಾಯ",
+        "steps": [
+          "೧. ಆತಂಕ ಬೇಡ, ಸಾವಧಾನವಾಗಿರಿ. ಮೊಬೈಲ್ ಬಳಸಲು ಯಾವುದೇ ಆತುರವಿಲ್ಲ.",
+          "೨. ನಿಮಗೆ ಏನು ಕಲಿಯಬೇಕು ಎಂದು ಹೇಳಿ: ವಾಟ್ಸಾಪ್, ವಿಡಿಯೋ ಕರೆ, ಅಥವಾ ಹಣ ಪಾವತಿ.",
+          "೩. ಕೆಳಗಿರುವ ದೊಡ್ಡ ಬಟನ್‌ಗಳನ್ನು ಒತ್ತಿ ಸಹ ನೀವು ಕಲಿಯಬಹುದು."
+        ],
+        "speech": "ನಮಸ್ಕಾರ! ನಾನು ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಸಾಥಿ. ನೀವು ಮೊಬೈಲ್ ಬಳಸಲು ಕಲಿಯಲು ನಾನು ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತೇನೆ. ಯಾವುದೇ ಸಂಶಯವಿದ್ದರೂ ಕೇಳಿ."
+      },
+      "upi_pin_rule": {
+        "title": "ಹಣ ಪಡೆಯಲು ಯುಪಿಐ ಪಿನ್ ಬೇಕೇ?",
+        "steps": [
+          "೧. ಹಣ ಪಡೆಯಲು ನೀವು ಎಂದಿಗೂ ಯುಪಿಐ ಪಿನ್ ಹಾಕಬಾರದು.",
+          "೨. ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಕಳುಹಿಸುವಾಗ ಮಾತ್ರ ಪಿನ್ ನಮೂದಿಸಬೇಕು.",
+          "೩. ಯಾರಾದರೂ ಕ್ಯೂಆರ್ ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ ಹಣ ಪಡೆಯಿರಿ ಎಂದರೆ ಅದು ಮೋಸ.",
+          "೪. ಅಪರಿಚಿತರೊಂದಿಗೆ ಒಟಿಪಿ ಅಥವಾ ಪಿನ್ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+        ],
+        "speech": "ನೆನಪಿಡಿ: ಯಾರಿಂದಲಾದರೂ ಹಣ ಸ್ವೀಕರಿಸಲು ಯುಪಿಐ ಪಿನ್ ನಮೂದಿಸುವ ಅಗತ್ಯವೇ ಇಲ್ಲ. ಹಣ ಕಳುಹಿಸುವಾಗ ಮಾತ್ರ ಪಿನ್ ಬಳಸಲಾಗುತ್ತದೆ."
+      }
+    },
+    "hi": {
+      "greeting": {
+        "title": "नमस्ते! (डिजिटल साथी में आपका स्वागत है)",
+        "steps": [
+          "१. नमस्ते! मैं आपका डिजिटल साथी हूँ।",
+          "२. फोन, व्हाट्सएप और यूपीआई सीखने में मैं आपकी पूरी मदद करूँगा।",
+          "३. बेझिझक अपना सवाल पूछें या नीचे दिए गए बटन दबाएं।"
+        ],
+        "speech": "नमस्ते! मैं आपका डिजिटल साथी हूँ। आज मैं आपके फोन में आपकी क्या मदद कर सकता हूँ?"
+      },
+      "how_are_you": {
+        "title": "मैं बिल्कुल ठीक हूँ, धन्यवाद!",
+        "steps": [
+          "१. मैं स्वस्थ और खुश हूँ, आपकी मदद करने के लिए तैयार हूँ।",
+          "२. आराम से सीखें, फोन इस्तेमाल करने में कोई जल्दी नहीं है।",
+          "३. बताइए, आज आप क्या सीखना चाहेंगे?"
+        ],
+        "speech": "मैं बहुत अच्छा हूँ! पूछने के लिए धन्यवाद। आज मैं आपकी क्या मदद करूँ?"
+      },
+      "thank_you": {
+        "title": "आपका बहुत-बहुत धन्यवाद!",
+        "steps": [
+          "१. आपकी मदद करके मुझे बहुत खुशी हुई।",
+          "२. आप बहुत अच्छा सीख रहे हैं!",
+          "३. जब भी जरूरत हो, मुझसे दोबारा पूछें।"
+        ],
+        "speech": "आपका स्वागत है! आपकी सहायता करके मुझे हमेशा खुशी होती है। जब भी कोई सवाल हो, बेझिझक पूछें।"
+      },
+      "default": {
+        "title": "आपके डिजिटल साथी से मदद",
+        "steps": [
+          "१. घबराएं नहीं, आराम से सीखें। फोन इस्तेमाल करने में कोई जल्दबाजी नहीं है।",
+          "२. आप क्या करना चाहते हैं: संदेश भेजना, वीडियो कॉल करना या टिकट देखना?",
+          "३. आप नीचे दिए गए बड़े बटनों पर भी टैप कर सकते हैं।"
+        ],
+        "speech": "नमस्ते! मैं आपका डिजिटल साथी हूँ। फोन चलाने में मैं आपकी पूरी मदद करूँगा। बेझिझक पूछें।"
+      },
+      "upi_pin_rule": {
+        "title": "क्या पैसे पाने के लिए पिन डालना पड़ता है?",
+        "steps": [
+          "१. पैसे पाने के लिए कभी भी यूपीआई पिन दर्ज न करें।",
+          "२. यूपीआई पिन केवल तभी डाला जाता है जब आप अपने खाते से किसी को पैसे भेज रहे हों।",
+          "३. यदि कोई कहता है कि पैसे पाने के लिए क्यूआर कोड स्कैन करें, तो वह धोखाधड़ी है।"
+        ],
+        "speech": "याद रखें: पैसे प्राप्त करने के लिए कभी भी अपना यूपीआई पिन नहीं डालना होता। पिन केवल पैसे भेजने के लिए होता है।"
+      }
+    },
+    "ta": {
+      "default": {
+        "title": "உங்கள் டிஜிட்டல் சாதியின் உதவி",
+        "steps": [
+          "1. பதற்றப்பட வேண்டாம், மெதுவாகக் கற்றுக் கொள்ளலாம்.",
+          "2. உங்களுக்கு என்ன உதவி வேண்டும்: வாட்ஸ்அப், வீடியோ அழைப்பு, அல்லது ரயில் டிக்கெட்?",
+          "3. கீழே உள்ள பெரிய பொத்தான்களையும் நீங்கள் தொடலாம்."
+        ],
+        "speech": "வணக்கம்! நான் உங்கள் டிஜிட்டಲ್ சாதி. மொபைல் பயன்படுத்த உங்களுக்கு உதவ நான் தயாராக உள்ளேன்."
+      }
+    },
+    "te": {
+      "default": {
+        "title": "మీ డిజిటల్ సాథి సహాయం",
+        "steps": [
+          "1. కంగారు పడకండి, నెమ్మదిగా నేర్చుకుందాం.",
+          "2. మీకు ఏం కావాలో చెప్పండి: వాట్సాప్, వీడియో కాల్, లేదా రైలు టికెట్?",
+          "3. క్రింద ఉన్న పెద్ద బటన్లపై కూడా మీరు నొక్కవచ్చు."
+        ],
+        "speech": "నమస్కారం! నేను మీ డిజిటల్ సాథి. మొబైల్ ఉపయోగించడంలో మీకు సహాయం చేయడానికి నేను ఉన్నాను."
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "short_name": "DigitalSaathi",
+  "name": "Digital Saathi - डिजिटल साथी",
+  "icons": [
+    {
+      "src": "/icons/saathi-icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "192x192 512x512"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "display": "standalone",
+  "orientation": "portrait"
+}

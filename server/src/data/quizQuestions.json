@@ -1,0 +1,3062 @@
+[
+  {
+    "id": "quiz-1",
+    "category": "bank_kyc",
+    "sender": "VK-SBIINB",
+    "message": "Dear Customer, Your SBI account will be blocked today due to pending KYC. Click immediately to update: http://bit-ly-demo.example/sbi-kyc-update",
+    "isReal": false,
+    "explanation": "Banks never send shortened links or threaten to block your account within hours.",
+    "ruleTip": "Never click SMS links regarding KYC update. Always visit your home branch in person.",
+    "translations": {
+      "hi": {
+        "message": "प्रिय ग्राहक, लंबित केवाईसी के कारण आपका एसबीआई खाता आज ब्लॉक कर दिया जाएगा। तुरंत अपडेट करने के लिए क्लिक करें: http://bit-ly-demo.example/sbi-kyc-update",
+        "explanation": "बैंक कभी भी bit.ly जैसे छोटे लिंक नहीं भेजते और न ही कुछ ही घंटों में खाता बंद करने की धमकी देते हैं।",
+        "ruleTip": "केवाईसी से जुड़े किसी भी एसएमएस लिंक पर कभी क्लिक न करें। हमेशा अपनी बैंक शाखा में जाएं।"
+      },
+      "te": {
+        "message": "డియర్ కస్టమర్, పెండింగ్ KYC కారణంగా మీ SBI ఖాతా ఈరోజే బ్లాక్ చేయబడుతుంది. వెంటనే అప్‌డేట్ చేయడానికి క్లిక్ చేయండి: http://bit-ly-demo.example/sbi-kyc-update",
+        "explanation": "బ్యాంకులు ఎప్పుడూ bit.ly లింకులను పంపవు లేదా కొన్ని గంటల్లో ఖాతా బ్లాక్ చేస్తామని బెదిరించవు.",
+        "ruleTip": "KYC అప్‌డేట్ SMS లింకులపై ఎప్పుడూ క్లిక్ చేయవద్దు. ఎల్లప్పుడూ మీ బ్యాంక్ బ్రాంచ్‌కు వెళ్లండి."
+      },
+      "kn": {
+        "message": "ಗ್ರಾಹಕರೇ, ಬಾಕಿ ಇರುವ KYC ಕಾರಣ ನಿಮ್ಮ SBI ಖಾತೆಯನ್ನು ಇಂದು ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತದೆ. ನವೀಕರಿಸಲು ತಕ್ಷಣ ಕ್ಲಿಕ್ ಮಾಡಿ: http://bit-ly-demo.example/sbi-kyc-update",
+        "explanation": "ಬ್ಯಾಂಕ್‌ಗಳು ಎಂದಿಗೂ bit.ly ಲಿಂಕ್‌ಗಳನ್ನು ಕಳುಹಿಸುವುದಿಲ್ಲ ಮತ್ತು ಖಾತೆ ಸ್ಥಗಿತಗೊಳಿಸುವುದಾಗಿ ಬೆದರಿಸುವುದಿಲ್ಲ.",
+        "ruleTip": "KYC ಗಾಗಿ ಬರುವ SMS ಲಿಂಕ್‌ಗಳನ್ನು ಮುಟ್ಟಬೇಡಿ. ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಶಾಖೆಗೆ ಭೇಟಿ ನೀಡಿ."
+      },
+      "ta": {
+        "message": "அன்புள்ள வாடிக்கையாளரே, KYC நிலுவையில் உள்ளதால் உங்கள் SBI கணக்கு இன்று முடக்கப்படும். உடனே புதுப்பிக்க கிளிக் செய்யவும்: http://bit-ly-demo.example/sbi-kyc-update",
+        "explanation": "வங்கிகள் ஒருபோதும் bit.ly போன்ற போலி இணைப்புகளை அனுப்பாது அல்லது உடனடியாக கணக்கு முடங்கும் என மிரட்டாது.",
+        "ruleTip": "KYC SMS இணைப்புகளை ஒருபோதும் கிளிக் செய்யாதீர்கள். எப்போதும் வங்கி கிளைக்கு நேரில் செல்லுங்கள்."
+      },
+      "ml": {
+        "message": "പ്രിയ ഉപഭോക്താവേ, KYC തീർപ്പുകൽപ്പിക്കാത്തതിനാൽ നിങ്ങളുടെ SBI അക്കൗണ്ട് ഇന്ന് ബ്ലോക്ക് ചെയ്യപ്പെടും. അപ്‌ഡേറ്റ് ചെയ്യാൻ ഉടൻ ക്ലിക്ക് ചെയ്യുക: http://bit-ly-demo.example/sbi-kyc-update",
+        "explanation": "ബാങ്കുകൾ ഒരിക്കലും ഇത്തരം അപരിചിത ലിങ്കുകൾ അയക്കുകയോ അക്കൗണ്ട് ഉടൻ പൂട്ടുമെന്ന് ഭീഷണിപ്പെടുത്തുകയോ ഇല്ല.",
+        "ruleTip": "KYC സന്ദേശങ്ങളിലെ ലിങ്കുകളിൽ ഒരിക്കലും ക്ലിക്ക് ചെയ്യരുത്. ബാങ്ക് ശാഖ നേരിട്ട് സന്ദർശിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-2",
+    "category": "bank_kyc",
+    "sender": "Unknown Caller (+91 98210-XXXXX)",
+    "message": "Hello Sir, I am calling from RBI head office. We are testing your pension credit. Please read out the 6-digit OTP you just received.",
+    "isReal": false,
+    "explanation": "RBI officials never call individuals to verify pensions, and NO bank employee is ever authorized to ask for your OTP.",
+    "ruleTip": "Any caller asking for an OTP is a fraudster. Cut the phone call immediately.",
+    "translations": {
+      "hi": {
+        "message": "नमस्ते सर, मैं आरबीआई मुख्य कार्यालय से बोल रहा हूँ। हम आपकी पेंशन जांच रहे हैं। कृपया आया हुआ 6 अंकों का ओटीपी बताएं।",
+        "explanation": "आरबीआई कभी किसी को पेंशन जांच के लिए फोन नहीं करता, और कोई भी कर्मचारी ओटीपी नहीं मांग सकता।",
+        "ruleTip": "ओटीपी मांगने वाला हर व्यक्ति धोखेबाज है। तुरंत फोन काट दें।"
+      },
+      "te": {
+        "message": "హలో సార్, నేను RBI ప్రధాన కార్యాలయం నుండి మాట్లాడుతున్నాను. మీ పెన్షన్‌ను పరీక్షిస్తున్నాము. దయచేసి వచ్చిన 6 అంకెల OTP చెప్పండి.",
+        "explanation": "RBI అధికారులు ఎవరికీ ఫోన్ చేయరు, మరియు ఏ బ్యాంక్ ఉద్యోగి కూడా మీ OTP అడగకూడదు.",
+        "ruleTip": "OTP అడిగే ఎవరైనా మోసగాళ్లే. వెంటనే ఫోన్ కాల్ కట్ చేయండి."
+      },
+      "kn": {
+        "message": "ನಮಸ್ಕಾರ, ನಾನು RBI ಮುಖ್ಯ ಕಚೇರಿಯಿಂದ ಕರೆ ಮಾಡುತ್ತಿದ್ದೇನೆ. ನಿಮ್ಮ ಪಿಂಚಣಿ ಜಮೆಯಾಗಲು ಬಂದಿರುವ 6-ಅಂಕಿಯ OTP ತಿಳಿಸಿ.",
+        "explanation": "RBI ಅಧಿಕಾರಿಗಳು ಎಂದಿಗೂ ವೈಯಕ್ತಿಕವಾಗಿ ಕರೆ ಮಾಡುವುದಿಲ್ಲ ಮತ್ತು ಯಾರೂ ನಿಮ್ಮ OTP ಕೇಳಬಾರದು.",
+        "ruleTip": "OTP ಕೇಳುವ ಯಾವುದೇ ಕರೆ ವಂಚನೆಯಾಗಿದೆ. ತಕ್ಷಣ ಕರೆಯನ್ನು ಕಟ್ ಮಾಡಿ."
+      },
+      "ta": {
+        "message": "வணக்கம், நான் RBI தலைமை அலுவலகத்திலிருந்து அழைக்கிறேன். உங்கள் ஓய்வூதியத்தை சரிபார்க்க வந்த 6 இலக்க OTP-யைக் கூறுங்கள்.",
+        "explanation": "RBI அதிகாரிகள் ஒருபோதும் தனிநபர்களை அழைக்க மாட்டார்கள்.",
+        "ruleTip": "OTP கேட்கும் எவரும் மோசடி செய்பவரே. உடனே இணைப்பைத் துண்டிக்கவும்."
+      },
+      "ml": {
+        "message": "ഹലോ, ഞാൻ ആർബിഐ ഹെഡ് ഓഫീസിൽ നിന്നാണ് വിളിക്കുന്നത്. നിങ്ങളുടെ പെൻഷൻ ക്രെഡിറ്റ് പരിശോധിക്കാൻ വന്ന 6 അക്ക OTP പറയൂ.",
+        "explanation": "ആർബിഐ വ്യക്തികളെ വിളിക്കാറില്ല, ഒരു ബാങ്ക് ജീവനക്കാരനും നിങ്ങളുടെ ഒടിപി ചോദിക്കാൻ അനുവാദമില്ല.",
+        "ruleTip": "OTP ചോദിക്കുന്ന ആരും തട്ടിപ്പുകാരാണ്. ഉടൻ ഫോൺ കട്ട് ചെയ്യുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-3",
+    "category": "bank_kyc",
+    "sender": "AX-PNBNK",
+    "message": "Your PNB NetBanking has been deactivated. Tap http://pnb-online-security.xyz.example to submit Aadhaar and Pan card photos to reactivate.",
+    "isReal": false,
+    "explanation": "Banks never host portals on .xyz domains or ask you to upload sensitive identity card photos via random web forms.",
+    "ruleTip": "Always look at the domain name. Official national banks end in .in or .co.in.",
+    "translations": {
+      "hi": {
+        "message": "आपकी पीएनबी नेटबैंकिंग बंद कर दी गई है। आधार और पैन कार्ड फोटो अपलोड करके पुनः चालू करने के लिए http://pnb-online-security.xyz.example पर टैप करें।",
+        "explanation": "बैंक कभी भी .xyz डोमेन का उपयोग नहीं करते और न ही वेब फॉर्म पर आधार व पैन कार्ड अपलोड करने को कहते हैं।",
+        "ruleTip": "हमेशा वेबसाइट का पता देखें। असली सरकारी व राष्ट्रीय बैंक .in या .co.in पर खत्म होते हैं।"
+      },
+      "te": {
+        "message": "మీ PNB నెట్‌బ్యాంకింగ్ నిష్క్రియం చేయబడింది. పునరుద్ధరించడానికి ఆధార్ మరియు పాన్ ఫోటోలు అప్‌లోడ్ చేయడానికి http://pnb-online-security.xyz.example పై నొక్కండి.",
+        "explanation": "బ్యాంకులు .xyz డొమైన్‌లను ఉపయోగించవు మరియు గుర్తుతెలియని ఫారమ్‌లలో కార్డుల ఫోటోలను అడగవు.",
+        "ruleTip": "ఎల్లప్పుడూ వెబ్‌సైట్ పేరును చూడండి. అధికారిక భారతీయ బ్యాంకులు .in లేదా .co.in తో ముగుస్తాయి."
+      },
+      "kn": {
+        "message": "ನಿಮ್ಮ PNB ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್ ನಿಷ್ಕ್ರಿಯಗೊಂಡಿದೆ. ಮರುಪ್ರಾರಂಭಿಸಲು ಆಧಾರ್ ಮತ್ತು ಪ್ಯಾನ್ ಫೋಟೋ ಅಪ್‌ಲೋಡ್ ಮಾಡಲು http://pnb-online-security.xyz.example ಒತ್ತಿ.",
+        "explanation": "ಬ್ಯಾಂಕ್‌ಗಳು ಎಂದಿಗೂ .xyz ಡೊಮೇನ್ ಬಳಸುವುದಿಲ್ಲ ಮತ್ತು ದಾಖಲೆಗಳ ಫೋಟೋಗಳನ್ನು ವೆಬ್ ಲಿಂಕ್‌ನಲ್ಲಿ ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ವೆಬ್‌ಸೈಟ್‌ಗಳು .in ಅಥವಾ .co.in ನಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "உங்கள் PNB நெட்பேங்கிங் முடக்கப்பட்டது. மீண்டும் தொடங்க ஆதார் மற்றும் பான் புகைப்படங்களை பதிவேற்ற http://pnb-online-security.xyz.example ஐ அழுத்தவும்.",
+        "explanation": "வங்கிகள் ஒருபோதும் .xyz தளங்களை பயன்படுத்தாது மற்றும் இணையத்தில் அடையாள அட்டை புகைப்படங்களை கேட்காது.",
+        "ruleTip": "அதிகாரப்பூர்வ வங்கிகள் எப்போதும் .in அல்லது .co.in என்ற முகவரியைக் கொண்டிருக்கும்."
+      },
+      "ml": {
+        "message": "നിങ്ങളുടെ PNB നെറ്റ്ബാങ്കിംഗ് നിർജ്ജീവമാക്കി. ആധാർ, പാൻ ഫോട്ടോകൾ അപ്‌ലോഡ് ചെയ്യാൻ http://pnb-online-security.xyz.example സന്ദർശിക്കുക.",
+        "explanation": "ബാങ്കുകൾ ഒരിക്കലും .xyz ഡൊമെയ്‌നുകൾ ഉപയോഗിക്കാറില്ല.",
+        "ruleTip": "ബാങ്ക് വെബ്‌സൈറ്റ് വിലാസം പരിശോധിക്കുക. ഔദ്യോഗിക വിലാസങ്ങൾ .in അല്ലെങ്കിൽ .co.in ആയിരിക്കും."
+      }
+    }
+  },
+  {
+    "id": "quiz-4",
+    "category": "qr_scams",
+    "sender": "BZ-BOBANK",
+    "message": "Bank of Baroda: Dear user, reward points worth Rs 4,500 expiring today. Redeem to cash in your savings account immediately: http://bit-do-demo.example/bob-points",
+    "isReal": false,
+    "explanation": "Reward points expire notices with urgent cash conversion links are phishing traps designed to steal your NetBanking password and OTP.",
+    "ruleTip": "Check reward points only inside your official mobile banking app.",
+    "translations": {
+      "hi": {
+        "message": "बैंक ऑफ बड़ौदा: प्रिय ग्राहक, 4,500 रुपये के रिवॉर्ड पॉइंट आज समाप्त हो रहे हैं। बचत खाते में नकद पाने के लिए तुरंत रिडीम करें: http://bit-do-demo.example/bob-points",
+        "explanation": "रिवॉर्ड पॉइंट नकद में बदलने वाले लिंक धोखाधड़ी होते हैं जिनका उद्देश्य आपका पासवर्ड चुराना होता है।",
+        "ruleTip": "रिवॉर्ड पॉइंट केवल बैंक के आधिकारिक मोबाइल ऐप के भीतर ही देखें।"
+      },
+      "te": {
+        "message": "బ్యాంక్ ఆఫ్ బరోడా: ప్రియమైన వినియోగదారు, రూ. 4,500 రివార్డ్ పాయింట్లు ఈరోజే గడువు ముగుస్తాయి. వెంటనే నగదుగా మార్చుకోండి: http://bit-do-demo.example/bob-points",
+        "explanation": "రివార్డ్ పాయింట్లను నగదుగా మార్చడానికి వచ్చే లింకులు పాస్‌వర్డ్ మరియు OTP దొంగిలించే ఉచ్చులు.",
+        "ruleTip": "మీ అధికారిక బ్యాంక్ యాప్‌లో మాత్రమే రివార్డ్ పాయింట్లను తనిఖీ చేయండి."
+      },
+      "kn": {
+        "message": "ಬ್ಯಾಂಕ್ ಆಫ್ ಬರೋಡಾ: ರೂ 4,500 ರಿವಾರ್ಡ್ ಪಾಯಿಂಟ್‌ಗಳ ಅವಧಿ ಇಂದು ಮುಗಿಯುತ್ತದೆ. ತಕ್ಷಣ ಖಾತೆಗೆ ನಗದಾಗಿ ಪಡೆಯಿರಿ: http://bit-do-demo.example/bob-points",
+        "explanation": "ರಿವಾರ್ಡ್ ಪಾಯಿಂಟ್ ನಗದೀಕರಣ ಲಿಂಕ್‌ಗಳು ಪಾಸ್‌ವರ್ಡ್ ಕದಿಯುವ ಸೈಬರ್ ಬಲೆಗಳಾಗಿವೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ರಿವಾರ್ಡ್ ಪಾಯಿಂಟ್ ಪರಿಶೀಲಿಸಿ."
+      },
+      "ta": {
+        "message": "பேங்க் ஆஃப் பரோடா: ரூ. 4,500 ரிவார்டு புள்ளிகள் இன்று காலாவதியாகிறது. உடனே பணமாக மாற்ற கிளிக் செய்க: http://bit-do-demo.example/bob-points",
+        "explanation": "ரிவார்டு புள்ளிகளை பணமாக்கும் இணைப்புகள் உங்கள் கடவுச்சொல்லை திருடும் மோசடி வலைகள்.",
+        "ruleTip": "வங்கியின் அதிகாரப்பூர்வ செயலியில் மட்டுமே புள்ளிகளை சரிபார்க்கவும்."
+      },
+      "ml": {
+        "message": "ബാങ്ക് ഓഫ് ബറോഡ: 4,500 രൂപയുടെ റിവാർഡ് പോയിന്റുകൾ ഇന്ന് അവസാനിക്കും. ഉടൻ പണമാക്കാൻ ക്ലിക്ക് ചെയ്യുക: http://bit-do-demo.example/bob-points",
+        "explanation": "റിവാർഡ് പോയിന്റ് പണമാക്കാനുള്ള ലിങ്കുകൾ തട്ടിപ്പാണ്.",
+        "ruleTip": "ഔദ്യോഗിക ബാങ്കിംഗ് ആപ്പിൽ മാത്രം റിവാർഡ് പോയിന്റുകൾ പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-5",
+    "category": "bank_kyc",
+    "sender": "VM-CANBNK",
+    "message": "Canara Bank Alert: Your Debit Card ending in 4122 will be blocked for international transactions. To keep active, send your card number and CVV to 98XXXXXX10.",
+    "isReal": false,
+    "explanation": "Banks never ask customers to SMS their 16-digit debit card number or 3-digit CVV to any mobile number.",
+    "ruleTip": "Never share CVV or card expiry with anyone via SMS or WhatsApp.",
+    "translations": {
+      "hi": {
+        "message": "केनरा बैंक: आपका डेबिट कार्ड 4122 अंतरराष्ट्रीय उपयोग के लिए बंद किया जा रहा है। चालू रखने के लिए कार्ड नंबर और सीवीवी 98XXXXXX10 पर भेजें।",
+        "explanation": "बैंक कभी भी ग्राहक से डेबिट कार्ड नंबर या 3 अंकों का सीवीवी किसी फोन नंबर पर भेजने को नहीं कहते।",
+        "ruleTip": "कार्ड का सीवीवी (CVV) या समाप्ति तिथि कभी किसी को एसएमएस पर न भेजें।"
+      },
+      "te": {
+        "message": "కెనరా బ్యాంక్: మీ డెబిట్ కార్డ్ 4122 అంతర్జాతీయ లావాదేవీల కోసం బ్లాక్ చేయబడుతుంది. కొనసాగించడానికి కార్డ్ నంబర్, CVV ని 98XXXXXX10 కి పంపండి.",
+        "explanation": "డెబిట్ కార్డ్ నంబర్ లేదా 3 అంకెల CVV ని ఎవరికీ SMS ద్వారా పంపమని బ్యాంకులు అడగవు.",
+        "ruleTip": "CVV లేదా కార్డ్ గడువు తేదీని ఎవరితోనూ SMS లో పంచుకోవద్దు."
+      },
+      "kn": {
+        "message": "ಕೆನರಾ ಬ್ಯಾಂಕ್: ನಿಮ್ಮ ಡೆಬಿಟ್ ಕಾರ್ಡ್ 4122 ನಿರ್ಬಂಧಿಸಲಾಗುತ್ತಿದೆ. ಸಕ್ರಿಯವಾಗಿಡಲು ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಮತ್ತು CVV ಅನ್ನು 98XXXXXX10 ಗೆ ಕಳುಹಿಸಿ.",
+        "explanation": "ಯಾವುದೇ ಬ್ಯಾಂಕ್ ನಿಮ್ಮ ಡೆಬಿಟ್ ಕಾರ್ಡ್ ಸಂಖ್ಯೆ ಅಥವಾ CVV ಅನ್ನು ಮೊಬೈಲ್ ಸಂಖ್ಯೆಗೆ ಕಳುಹಿಸಲು ಹೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಕಾರ್ಡ್‌ನ ಹಿಂದಿನ 3-ಅಂಕಿಯ CVV ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ."
+      },
+      "ta": {
+        "message": "கனரா வங்கி: உங்கள் டெபிட் கார்டு 4122 முடக்கப்படுகிறது. தொடர்ந்து இயங்க கார்டு எண் மற்றும் CVV ஐ 98XXXXXX10 என்ற எண்ணிற்கு அனுப்பவும்.",
+        "explanation": "வங்கிகள் ஒருபோதும் டெபிட் கார்டு எண் அல்லது CVV ஐ SMS மூலம் கேட்காது.",
+        "ruleTip": "CVV அல்லது கார்டு விவரங்களை யாரிடமும் பகிராதீர்கள்."
+      },
+      "ml": {
+        "message": "കാനറ ബാങ്ക്: നിങ്ങളുടെ ഡെബിറ്റ് കാർഡ് 4122 ബ്ലോക്ക് ചെയ്യപ്പെടും. സജീവമാക്കാൻ കാർഡ് നമ്പറും CVV യും 98XXXXXX10 ലേക്ക് അയക്കുക.",
+        "explanation": "ബാങ്കുകൾ ഒരിക്കലും സിവിവി നമ്പറുകൾ എസ്എംഎസ് വഴി ആവശ്യപ്പെടില്ല.",
+        "ruleTip": "സിവിവി നമ്പറോ കാർഡ് വിവരങ്ങളോ ഒരിക്കലും ആർക്കും പങ്കുവെക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-6",
+    "category": "bank_kyc",
+    "sender": "AX-KOTAKB",
+    "message": "Kotak Alert: Rs 15,000 debited from account XX8901. If this was not you, tap http://kotak-fraud-dispute.online.example/cancel immediately to freeze.",
+    "isReal": false,
+    "explanation": "Scammers send fake debit alerts with urgent dispute links ending in .online to capture your banking credentials.",
+    "ruleTip": "If you get a suspicious debit alert, open your real bank app or check your passbook, never click SMS links.",
+    "translations": {
+      "hi": {
+        "message": "कोटक अलर्ट: खाते XX8901 से 15,000 रुपये कटे। यदि यह आपने नहीं किया, तो रोकने के लिए तुरंत http://kotak-fraud-dispute.online.example/cancel पर टैप करें।",
+        "explanation": "धोखेबाज फर्जी संदेश भेजकर .online जैसी लिंक पर क्लिक करवाते हैं ताकि आपका लॉगिन पासवर्ड चुरा सकें।",
+        "ruleTip": "यदि पैसे कटने का संदेश आए तो आधिकारिक बैंक ऐप खोलकर जांचें, कभी लिंक पर क्लिक न करें।"
+      },
+      "te": {
+        "message": "కోటక్ అలర్ట్: మీ ఖాతా XX8901 నుండి రూ. 15,000 డెబిట్ అయింది. ఇది మీరు కాకపోతే ఆపడానికి http://kotak-fraud-dispute.online.example/cancel పై క్లిక్ చేయండి.",
+        "explanation": "ఖాతా వివరాలు దొంగిలించడానికి మోసగాళ్ళు నకిలీ డెబిట్ మెసేజ్‌లు మరియు .online లింకులను పంపుతారు.",
+        "ruleTip": "అనుమానాస్పద లావాదేవీ జరిగితే అధికారిక యాప్‌లో బ్యాలెన్స్ చూసుకోండి, లింకులపై క్లిక్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "ಕೋಟಕ್ ಅಲರ್ಟ್: ನಿಮ್ಮ ಖಾತೆ XX8901 ನಿಂದ ರೂ 15,000 ಕಡಿತವಾಗಿದೆ. ಇದನ್ನು ರದ್ದುಮಾಡಲು http://kotak-fraud-dispute.online.example/cancel ತಕ್ಷಣ ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        "explanation": "ವಂಚಕರು ನಕಲಿ ಕಡಿತ ಸಂದೇಶಗಳನ್ನು ಕಳುಹಿಸಿ ಪಾಸ್‌ವರ್ಡ್ ಕದಿಯಲು .online ಲಿಂಕ್ ಬಳಸುತ್ತಾರೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಆ್ಯಪ್ ತೆರೆದು ಪರಿಶೀಲಿಸಿ, ಇಂತಹ ಲಿಂಕ್‌ಗಳನ್ನು ಮುಟ್ಟಬೇಡಿ."
+      },
+      "ta": {
+        "message": "கோடக் எச்சரிக்கை: கணக்கு XX8901 இலிருந்து ரூ. 15,000 கழிக்கப்பட்டது. நீங்கள் செய்யவில்லை எனில் உடனே http://kotak-fraud-dispute.online.example/cancel ஐ அழுத்தவும்.",
+        "explanation": "போலி டெபிட் எச்சரிக்கைகளை அனுப்பி வாடிக்கையாளர் கடவுச்சொல்லை திருட முயல்கிறார்கள்.",
+        "ruleTip": "அதிகாரப்பூர்வ வங்கி செயலியை திறந்து மட்டுமே உங்கள் கணக்கு இருப்பை சரிபார்க்கவும்."
+      },
+      "ml": {
+        "message": "കൊട്ടക് അലർട്ട്: നിങ്ങളുടെ XX8901 അക്കൗണ്ടിൽ നിന്ന് 15,000 രൂപ ഡെബിറ്റ് ചെയ്തു. റദ്ദാക്കാൻ http://kotak-fraud-dispute.online.example/cancel സന്ദർശിക്കുക.",
+        "explanation": "ബാങ്കിംഗ് വിവരങ്ങൾ ചോർത്താൻ അയച്ച വ്യാജ മെസ്സേജാണിത്.",
+        "ruleTip": "ഔദ്യോഗിക ബാങ്ക് ആപ്പ് തുറന്ന് മാത്രം ബാലൻസ് പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-7",
+    "category": "bank_kyc",
+    "sender": "AD-SBIINB",
+    "message": "Dear Customer, Mandate of Rs 850.00 created for Tata Power Electricity Bill for A/c ending 1092 via e-NACH on 04-Dec. To view details login to onlinesbi.sbi.",
+    "isReal": true,
+    "explanation": "This is a legitimate bank mandate confirmation from official SBI pointing to their verified domain onlinesbi.sbi without suspicious urgency or bit.ly links.",
+    "ruleTip": "Notice the official domain name onlinesbi.sbi - genuine bank communications use their registered domains.",
+    "translations": {
+      "hi": {
+        "message": "प्रिय ग्राहक, खाता 1092 से टाटा पावर बिजली बिल हेतु ई-एनएसीएच के माध्यम से 850 रुपये का मैंडेट बनाया गया। विवरण हेतु onlinesbi.sbi पर लॉगिन करें।",
+        "explanation": "यह एसबीआई का वास्तविक आधिकारिक संदेश है जो सीधे आधिकारिक वेबसाइट onlinesbi.sbi पर जाने को कहता है।",
+        "ruleTip": "वेबसाइट का नाम देखें: onlinesbi.sbi। असली बैंक हमेशा अपने पंजीकृत डोमेन का ही उल्लेख करते हैं।"
+      },
+      "te": {
+        "message": "డియర్ కస్టమర్, మీ ఖాతా 1092 నుండి టాటా పవర్ బిల్లు కోసం రూ. 850 ఇ-మ్యాండేట్ సృష్టించబడింది. వివరాల కోసం onlinesbi.sbi లో లాగిన్ అవ్వండి.",
+        "explanation": "ఇది అధికారిక SBI నుండి వచ్చిన నిజమైన సందేశం.",
+        "ruleTip": "అధికారిక డొమైన్ onlinesbi.sbi ని గమనించండి. నిజమైన బ్యాంకులు తమ రిజిస్టర్డ్ సైట్‌ను మాత్రమే పేర్కొంటాయి."
+      },
+      "kn": {
+        "message": "ಗ್ರಾಹಕರೇ, ನಿಮ್ಮ ಖಾತೆ 1092 ನಿಂದ ವಿದ್ಯುತ್ ಬಿಲ್‌ಗಾಗಿ ರೂ 850 ಮ್ಯಾಂಡೇಟ್ ರಚಿಸಲಾಗಿದೆ. ವಿವರಗಳಿಗಾಗಿ onlinesbi.sbi ಲಾಗಿನ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ SBI ನಿಂದ ಬಂದ ನೈಜ ಸಂದೇಶವಾಗಿದ್ದು, ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ onlinesbi.sbi ಅನ್ನು ಮಾತ್ರ ನೀಡಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಹೆಸರು onlinesbi.sbi ಗಮನಿಸಿ. ಇದು ನೈಜ ಸಂದೇಶವಾಗಿದೆ."
+      },
+      "ta": {
+        "message": "அன்புள்ள வாடிக்கையாளரே, கணக்கு 1092 இலிருந்து மின் கட்டணத்திற்காக ரூ. 850 e-NACH ஆணை உருவாக்கப்பட்டது. விவரங்களுக்கு onlinesbi.sbi இல் உள்நுழையவும்.",
+        "explanation": "இது வங்கியின் முறையான தகவல் பகிர்வு.",
+        "ruleTip": "அதிகாரப்பூர்வ முகவரி onlinesbi.sbi இருப்பதை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "പ്രിയ ഉപഭോക്താവേ, അക്കൗണ്ട് 1092 ൽ നിന്ന് 850 രൂപയുടെ ഇ-മാൻഡേറ്റ് സൃഷ്ടിച്ചു. വിവരങ്ങൾക്ക് onlinesbi.sbi ലോഗിൻ ചെയ്യുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക എസ്ബിഐ അറിയിപ്പാണ്.",
+        "ruleTip": "ഔദ്യോഗിക ഡൊമെയ്ൻ onlinesbi.sbi ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-8",
+    "category": "bank_kyc",
+    "sender": "VK-ICICIB",
+    "message": "Dear ICICI Customer, your credit card annual fee waiver has been approved. Submit credit card CVV and OTP to activate lifetime free card: http://icici-fee-waiver.cc.example",
+    "isReal": false,
+    "explanation": "Banks never ask for your card CVV or OTP to waive annual fees.",
+    "ruleTip": "Never enter CVV or OTP on external web links to claim free offers.",
+    "translations": {
+      "hi": {
+        "message": "प्रिय आईसीआईसीआई ग्राहक, आपके क्रेडिट कार्ड का वार्षिक शुल्क माफ कर दिया गया है। लाइफटाइम फ्री कार्ड सक्रिय करने के लिए सीवीवी और ओटीपी दर्ज करें: http://icici-fee-waiver.cc.example",
+        "explanation": "वार्षिक शुल्क माफ करने के लिए बैंक कभी भी आपका सीवीवी या ओटीपी नहीं मांगते।",
+        "ruleTip": "मुफ्त ऑफर पाने के लिए कभी भी किसी बाहरी लिंक पर अपना सीवीवी या ओटीपी न डालें।"
+      },
+      "te": {
+        "message": "డియర్ ICICI కస్టమర్, మీ క్రెడిట్ కార్డ్ వార్షిక రుసుము మినహాయింపు ఆమోదించబడింది. ఉచిత కార్డు పొందడానికి CVV మరియు OTP నమోదు చేయండి: http://icici-fee-waiver.cc.example",
+        "explanation": "వార్షిక రుసుము రద్దు చేయడానికి బ్యాంకులు ఎప్పుడూ CVV లేదా OTP అడగవు.",
+        "ruleTip": "ఉచిత ఆఫర్ల కోసం వెబ్‌సైట్లలో మీ CVV లేదా OTP ని ఎప్పుడూ ఇవ్వవద్దు."
+      },
+      "kn": {
+        "message": "ಗ್ರಾಹಕರೇ, ನಿಮ್ಮ ಕ್ರೆಡಿಟ್ ಕಾರ್ಡ್ ಶುಲ್ಕ ಮನ್ನಾ ಮಾಡಲಾಗಿದೆ. ಜೀವಮಾನ ಉಚಿತ ಕಾರ್ಡ್ ಪಡೆಯಲು CVV ಮತ್ತು OTP ನಮೂದಿಸಿ: http://icici-fee-waiver.cc.example",
+        "explanation": "ವಾರ್ಷಿಕ ಶುಲ್ಕ ಮನ್ನಾ ಮಾಡಲು ಬ್ಯಾಂಕ್ ಎಂದಿಗೂ CVV ಅಥವಾ OTP ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಉಚಿತ ಕೊಡುಗೆಗಳಿಗಾಗಿ ಅಪರಿಚಿತ ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ CVV ಅಥವಾ OTP ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "அன்புள்ள ICICI வாடிக்கையாளரே, உங்கள் கிரெடிட் கார்டு கட்டணம் தள்ளுபடி செய்யப்பட்டுள்ளது. இலவச கார்டை பெற CVV மற்றும் OTP ஐ உள்ளிடவும்: http://icici-fee-waiver.cc.example",
+        "explanation": "கட்டணத்தை தள்ளுபடி செய்ய வங்கிகள் ஒருபோதும் CVV அல்லது OTP ஐ கேட்காது.",
+        "ruleTip": "இலவச சலுகைகளுக்காக இணையதளங்களில் CVV அல்லது OTP ஐ உள்ளிடாதீர்கள்."
+      },
+      "ml": {
+        "message": "പ്രിയ ഉപഭോക്താവേ, നിങ്ങളുടെ ക്രെഡിറ്റ് കാർഡ് വാർഷിക ഫീസ് ഒഴിവാക്കി. സജീവമാക്കാൻ CVV യും OTP യും നൽകുക: http://icici-fee-waiver.cc.example",
+        "explanation": "ഫീസ് ഒഴിവാക്കാൻ ബാങ്കുകൾ ഒരിക്കലും സിവിവിയോ ഒടിപിയോ ചോദിക്കാറില്ല.",
+        "ruleTip": "സൗജന്യ ഓഫറുകൾക്കായി സിവിവിയോ ഒടിപിയോ വെബ്‌സൈറ്റുകളിൽ നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-9",
+    "category": "bank_kyc",
+    "sender": "AD-AXISBK",
+    "message": "Axis Bank Alert: 489201 is your OTP for NetBanking login at 03:15 PM. Do NOT share this OTP with anyone, including bank staff. Axis Bank never calls to ask for OTP.",
+    "isReal": true,
+    "explanation": "This is a real OTP security message containing explicit fraud warnings reminding you that bank staff will never ask for your OTP.",
+    "ruleTip": "Notice the golden warning built into real OTPs: 'Do not share with anyone including bank staff'.",
+    "translations": {
+      "hi": {
+        "message": "एक्सिस बैंक: नेटबैंकिंग लॉगिन हेतु आपका ओटीपी 489201 है। यह ओटीपी बैंक कर्मचारियों सहित किसी के साथ साझा न करें। बैंक कभी ओटीपी नहीं मांगता।",
+        "explanation": "यह एक वास्तविक ओटीपी संदेश है जिसमें स्पष्ट चेतावनी दी गई है कि बैंक कर्मचारी भी कभी ओटीपी नहीं मांगते।",
+        "ruleTip": "असली ओटीपी संदेशों में हमेशा लिखा होता है: 'इसे बैंक कर्मचारियों सहित किसी को न बताएं'।"
+      },
+      "te": {
+        "message": "యాక్సిస్ బ్యాంక్: నెట్‌బ్యాంకింగ్ లాగిన్ కోసం మీ OTP 489201. బ్యాంక్ సిబ్బందితో సహా ఎవరితోనూ ఈ OTP ని పంచుకోవద్దు. బ్యాంక్ ఎప్పుడూ OTP అడగదు.",
+        "explanation": "ఇది నిజమైన OTP హెచ్చరిక — బ్యాంక్ సిబ్బందికి కూడా OTP చెప్పవద్దని ఇందులో స్పష్టంగా హెచ్చరిస్తారు.",
+        "ruleTip": "నిజమైన OTPలలో ఎల్లప్పుడూ హెచ్చరిక ఉంటుంది: 'ఎవరికీ OTP చెప్పవద్దు'."
+      },
+      "kn": {
+        "message": "ಆಕ್ಸಿಸ್ ಬ್ಯಾಂಕ್: ನೆಟ್‌ಬ್ಯಾಂಕಿಂಗ್ ಲಾಗಿನ್‌ಗಾಗಿ ನಿಮ್ಮ OTP 489201. ಬ್ಯಾಂಕ್ ಸಿಬ್ಬಂದಿ ಸೇರಿದಂತೆ ಯಾರಿಗೂ ಈ OTP ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+        "explanation": "ಇದು ನೈಜ OTP ಸಂದೇಶವಾಗಿದ್ದು, ಬ್ಯಾಂಕ್ ಸಿಬ್ಬಂದಿಗೂ ತಿಳಿಸಬೇಡಿ ಎಂಬ ಸ್ಪಷ್ಟ ಎಚ್ಚರಿಕೆಯನ್ನು ಒಳಗೊಂಡಿದೆ.",
+        "ruleTip": "ಅಸಲಿ OTP ಸಂದೇಶಗಳಲ್ಲಿ 'ಯಾರಿಗೂ ತಿಳಿಸಬೇಡಿ' ಎಂಬ ಸ್ಪಷ್ಟ ಎಚ್ಚರಿಕೆ ಇರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "ஆக்சிஸ் வங்கி: நெட்பேங்கிங் உள்நுழைவிற்கான உங்கள் OTP 489201. வங்கி ஊழியர்கள் உட்பட யாரிடமும் இந்த OTP ஐ பகிர வேண்டாம்.",
+        "explanation": "இது முறையான OTP செய்தி — வங்கி ஊழியர்களிடமும் சொல்லக்கூடாது என்ற பாதுகாப்பு எச்சரிக்கையைக் கொண்டுள்ளது.",
+        "ruleTip": "உண்மையான OTP செய்திகளில் 'யாரிடமும் பகிராதீர்கள்' என்ற எச்சரிக்கை இருக்கும்."
+      },
+      "ml": {
+        "message": "ആക്സിസ് ബാങ്ക്: നെറ്റ്ബാങ്കിംഗ് ലോഗിൻ ചെയ്യാനുള്ള നിങ്ങളുടെ OTP 489201. ബാങ്ക് ജീവനക്കാർ ഉൾപ്പെടെ ആരുമായും ഈ OTP പങ്കിടരുത്.",
+        "explanation": "ഇത് യഥാർത്ഥ ബാങ്ക് ഒടിപി സന്ദേശമാണ്.",
+        "ruleTip": "യഥാർത്ഥ OTP സന്ദേശങ്ങളിൽ ജീവനക്കാർക്ക് പോലും നൽകരുതെന്ന മുന്നറിയിപ്പ് കാണാം."
+      }
+    }
+  },
+  {
+    "id": "quiz-10",
+    "category": "bank_kyc",
+    "sender": "VK-UNIONB",
+    "message": "Union Bank of India: Your account has received Rs 1,20,000 subsidy funds under PM Welfare Scheme. Pay processing fee of Rs 999 to release funds: http://ubi-subsidy-claim.org.example",
+    "isReal": false,
+    "explanation": "Direct Benefit Transfer (DBT) subsidies never require beneficiaries to pay advance 'processing fees' to receive money.",
+    "ruleTip": "Never pay money to receive money or government welfare benefits.",
+    "translations": {
+      "hi": {
+        "message": "यूनियन बैंक: पीएम कल्याण योजना के तहत आपके खाते में 1,20,000 रुपये की सब्सिडी आई है। राशि जारी कराने के लिए 999 रुपये प्रोसेसिंग फीस भरें: http://ubi-subsidy-claim.org.example",
+        "explanation": "सरकारी सब्सिडी या डीबीटी लाभ प्राप्त करने के लिए कभी भी अग्रिम प्रोसेसिंग फीस नहीं देनी पड़ती।",
+        "ruleTip": "पैसे पाने या सरकारी योजना का लाभ लेने के लिए कभी पैसे न दें।"
+      },
+      "te": {
+        "message": "యూనియన్ బ్యాంక్: పిఎం సంక్షేమ పథకం కింద మీ ఖాతాకు రూ. 1,20,000 సబ్సిడీ వచ్చింది. నిధులను పొందడానికి రూ. 999 ప్రాసెసింగ్ ఫీజు చెల్లించండి: http://ubi-subsidy-claim.org.example",
+        "explanation": "ప్రభుత్వ సబ్సిడీలను పొందడానికి ముందుగా ఎలాంటి ప్రాసెసింగ్ ఫీజు చెల్లించాల్సిన అవసరం లేదు.",
+        "ruleTip": "డబ్బులు లేదా సంక్షేమ నిధులు పొందడానికి ఎప్పుడూ ముందుగా డబ్బులు కట్టవద్దు."
+      },
+      "kn": {
+        "message": "ಯೂನಿಯನ್ ಬ್ಯಾಂಕ್: ಸರ್ಕಾರಿ ಸಬ್ಸಿಡಿ ಅಡಿಯಲ್ಲಿ ನಿಮ್ಮ ಖಾತೆಗೆ ರೂ 1,20,000 ಬಂದಿದೆ. ಹಣ ಪಡೆಯಲು ರೂ 999 ಪ್ರೊಸೆಸಿಂಗ್ ಶುಲ್ಕ ಪಾವತಿಸಿ: http://ubi-subsidy-claim.org.example",
+        "explanation": "ಸರ್ಕಾರದ ಸಬ್ಸಿಡಿ ಪಡೆಯಲು ಮುಂಗಡವಾಗಿ ಯಾವುದೇ ಶುಲ್ಕ ನೀಡಬೇಕಾಗಿಲ್ಲ.",
+        "ruleTip": "ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ ಮುಂಗಡ ಶುಲ್ಕ ಪಾವತಿಸಬೇಡಿ."
+      },
+      "ta": {
+        "message": "யூனியன் வங்கி: அரசு திட்டத்தின் கீழ் உங்கள் கணக்கிற்கு ரூ. 1,20,000 மானியம் வந்துள்ளது. நிதியை பெற ரூ. 999 கட்டணம் செலுத்தவும்: http://ubi-subsidy-claim.org.example",
+        "explanation": "அரசு மானியத்தை பெற முன்பணமாக எந்த கட்டணமும் செலுத்த வேண்டியதில்லை.",
+        "ruleTip": "பணம் பெறுவதற்காக ஒருபோதும் முன்பணம் செலுத்தாதீர்கள்."
+      },
+      "ml": {
+        "message": "യൂണിയൻ ബാങ്ക്: സർക്കാർ സബ്‌സിഡി ഫണ്ടായി 1,20,000 രൂപ അനുവദിച്ചു. പണം ലഭിക്കാൻ 999 രൂപ പ്രോസസ്സിംഗ് ഫീസ് അടയ്ക്കുക: http://ubi-subsidy-claim.org.example",
+        "explanation": "സബ്‌സിഡി ലഭിക്കാൻ മുൻകൂറായി ഫീസ് അടക്കേണ്ടതില്ല.",
+        "ruleTip": "പണം ലഭിക്കാൻ ഒരിക്കലും മുൻകൂറായി പണം നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-11",
+    "category": "bank_kyc",
+    "sender": "AD-INDUSB",
+    "message": "IndusInd Bank: As per RBI mandate, submission of Annual Life Certificate (Jeevan Pramaan) for pensioners is open till Dec 31. Visit your branch or use Jeevan Pramaan Face App.",
+    "isReal": true,
+    "explanation": "This is a standard informational notice for senior citizen pensioners pointing to the official Government Jeevan Pramaan system without asking for money, passwords, or links.",
+    "ruleTip": "Genuine pension advisories encourage you to visit your branch or use official government portals.",
+    "translations": {
+      "hi": {
+        "message": "इंडसइंड बैंक: पेंशनभोगियों के लिए वार्षिक जीवन प्रमाण पत्र जमा करने की अंतिम तिथि 31 दिसंबर है। अपनी शाखा जाएं या जीवन प्रमाण फेस ऐप का उपयोग करें।",
+        "explanation": "यह वरिष्ठ नागरिकों के लिए प्रामाणिक सूचना है जो आधिकारिक सरकारी जीवन प्रमाण प्रणाली का उपयोग करने की सलाह देती है।",
+        "ruleTip": "असली बैंक सूचनाएं आपको अपनी शाखा जाने या आधिकारिक सरकारी ऐप उपयोग करने की सलाह देती हैं।"
+      },
+      "te": {
+        "message": "ఇండస్ఇండ్ బ్యాంక్: పెన్షనర్ల కోసం వార్షిక జీవిత ధృవీకరణ పత్రం (జీవన్ ప్రమాణ్) సమర్పించడానికి డిసెంబర్ 31 ఆఖరు తేదీ. మీ బ్రాంచ్‌ను సందర్శించండి లేదా జీవన్ ప్రమాణ్ యాప్ వాడండి.",
+        "explanation": "ఇది సీనియర్ సిటిజన్లకు అధికారిక సమాచార సందేశం.",
+        "ruleTip": "నిజమైన సందేశాలు బ్రాంచ్‌కు వెళ్లమని లేదా అధికారిక ప్రభుత్వ యాప్‌లను వాడమని సూచిస్తాయి."
+      },
+      "kn": {
+        "message": "ಇಂಡಸ್‌ಇಂಡ್ ಬ್ಯಾಂಕ್: ಪಿಂಚಣಿದಾರರಿಗೆ ವಾರ್ಷಿಕ ಜೀವನ್ ಪ್ರಮಾಣ ಪತ್ರ ಸಲ್ಲಿಸಲು ಡಿಸೆಂಬರ್ 31 ಕೊನೆಯ ದಿನ. ನಿಮ್ಮ ಶಾಖೆಗೆ ಭೇಟಿ ನೀಡಿ ಅಥವಾ ಜೀವನ್ ಪ್ರಮಾಣ್ ಆ್ಯಪ್ ಬಳಸಿ.",
+        "explanation": "ಇದು ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಅಧಿಕೃತ ಮಾಹಿತಿ ನೀಡುವ ನೈಜ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಸಂದೇಶಗಳು ಶಾಖೆಗೆ ಭೇಟಿ ನೀಡಲು ಅಥವಾ ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವ್ಯವಸ್ಥೆ ಬಳಸಲು ತಿಳಿಸುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "இண்டஸ்இண்ட் வங்கி: ஓய்வூதியதாரர்களுக்கான ஜீவன் பிரமாண் வாழ்நாள் சான்றிதழ் சமர்ப்பிக்க டிசம்பர் 31 கடைசி நாள். உங்கள் கிளையை அணுகவும்.",
+        "explanation": "இது மூத்த குடிமக்களுக்கான முறையான தகவல் பகிர்வு.",
+        "ruleTip": "முறையான வங்கி செய்திகள் வங்கி கிளைக்கு நேரில் செல்ல வழிகாட்டுகின்றன."
+      },
+      "ml": {
+        "message": "ഇൻഡസ്ഇൻഡ് ബാങ്ക്: പെൻഷൻകാർക്ക് ജീവൻ പ്രമാൺ പത്രം സമർപ്പിക്കാനുള്ള അവസാന തീയതി ഡിസംബർ 31. ബാങ്ക് ശാഖ സന്ദർശിക്കുക.",
+        "explanation": "ഇത് പെൻഷൻകാർക്കുള്ള യഥാർത്ഥ വിവര സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക അറിയിപ്പുകൾ ബ്രാഞ്ച് സന്ദർശിക്കാൻ നിർദ്ദേശിക്കുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-12",
+    "category": "bank_kyc",
+    "sender": "Unknown WhatsApp (+1 234-XXX-XXXX)",
+    "message": "SBI Customer Support: Your pension account has been locked. Download and install this AnyDesk/TeamViewer remote support app so our agent can unlock your phone screen.",
+    "isReal": false,
+    "explanation": "Scammers ask you to install screen-sharing apps like AnyDesk, TeamViewer, or RustDesk to see your screen and steal your OTP and banking passwords live.",
+    "ruleTip": "NEVER install AnyDesk, TeamViewer, or QuickSupport on instructions from any caller or message.",
+    "translations": {
+      "hi": {
+        "message": "एसबीआई सहायता: आपका पेंशन खाता लॉक हो गया है। हमारी टीम द्वारा स्क्रीन अनलॉक करने के लिए एनीडेस्क (AnyDesk) ऐप डाउनलोड और इंस्टॉल करें।",
+        "explanation": "धोखेबाज एनीडेस्क या टीमव्यूअर जैसे ऐप इंस्टॉल करवाते हैं ताकि आपकी मोबाइल स्क्रीन देखकर लाइव ओटीपी और पासवर्ड चुरा सकें।",
+        "ruleTip": "किसी के कहने पर कभी भी एनीडेस्क (AnyDesk) या टीमव्यूअर (TeamViewer) ऐप इंस्टॉल न करें।"
+      },
+      "te": {
+        "message": "SBI కస్టమర్ సపోర్ట్: మీ పెన్షన్ ఖాతా లాక్ చేయబడింది. మా ఏజెంట్ స్క్రీన్ అన్‌లాక్ చేయడానికి AnyDesk యాప్‌ను ఇన్‌స్టాల్ చేయండి.",
+        "explanation": "మోసగాళ్ళు AnyDesk వంటి స్క్రీన్-షేరింగ్ యాప్‌లను ఇన్‌స్టాల్ చేయించి మీ స్క్రీన్‌పై వచ్చే OTP లను దొంగిలిస్తారు.",
+        "ruleTip": "ఎవరి ఆదేశాల మేరకూ AnyDesk లేదా TeamViewer యాప్‌లను మీ ఫోన్‌లో ఇన్‌స్టాల్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "SBI ಸಹಾಯ: ನಿಮ್ಮ ಪಿಂಚಣಿ ಖಾತೆ ಸ್ಥಗಿತಗೊಂಡಿದೆ. ನಮ್ಮ ಪ್ರತಿನಿಧಿ ಸರಿಪಡಿಸಲು AnyDesk ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.",
+        "explanation": "AnyDesk ನಂತಹ ಆ್ಯಪ್‌ಗಳನ್ನು ಹಾಕಿಸಿ ನಿಮ್ಮ ಸ್ಕ್ರೀನ್ ನೋಡುವ ಮೂಲಕ ವಂಚಕರು OTP ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಕದಿಯುತ್ತಾರೆ.",
+        "ruleTip": "ಅಪರಿಚಿತರ ಮಾತನ್ನು ಕೇಳಿ ಎಂದಿಗೂ AnyDesk ಅಥವಾ TeamViewer ಆ್ಯಪ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "SBI ஆதரவு: உங்கள் ஓய்வூதிய கணக்கு முடக்கப்பட்டுள்ளது. சரிசெய்ய AnyDesk செயலியை பதிவிறக்கம் செய்து நிறுவவும்.",
+        "explanation": "AnyDesk போன்ற செயலிகள் உங்கள் செல்போன் திரையை அடுத்தவருக்கு காட்டி OTP ஐ திருட உதவும்.",
+        "ruleTip": "யார் கூறினாலும் AnyDesk அல்லது TeamViewer செயலிகளை பதிவிறக்கம் செய்யாதீர்கள்."
+      },
+      "ml": {
+        "message": "എസ്ബിഐ സപ്പോർട്ട്: നിങ്ങളുടെ പെൻഷൻ അക്കൗണ്ട് ലോക്കായി. അൺലോക്ക് ചെയ്യാൻ AnyDesk ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.",
+        "explanation": "സ്ക്രീൻ ഷെയറിംഗ് ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്ത് ഒടിപിയും പാസ്‌വേഡും തട്ടിയെടുക്കാനാണ് ഈ ശ്രമം.",
+        "ruleTip": "ആര് പറഞ്ഞാലും AnyDesk അല്ലെങ്കിൽ TeamViewer പോലുള്ള ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-13",
+    "category": "prizes_lottery",
+    "sender": "+92 300-XXXXXXX (WhatsApp)",
+    "message": "Congratulations! Your mobile number won 25 Lakhs in Kaun Banega Crorepati (KBC) lottery. Send your bank details and photo to claim: wa-demo.example/92300XXXXX",
+    "isReal": false,
+    "explanation": "You cannot win a lottery you never entered, and TV shows never announce winners on WhatsApp.",
+    "ruleTip": "Block and report this number immediately. No legitimate lottery notifies winners via WhatsApp.",
+    "translations": {
+      "hi": {
+        "message": "बधाई हो! आपके मोबाइल नंबर ने केबीसी (KBC) लॉटरी में 25 लाख जीते हैं। बैंक विवरण और फोटो भेजें: wa-demo.example/92300XXXXX",
+        "explanation": "जिस लॉटरी का टिकट आपने कभी खरीदा ही नहीं, उसे आप कभी नहीं जीत सकते।",
+        "ruleTip": "इस नंबर को तुरंत ब्लॉक और रिपोर्ट करें। कोई भी असली लॉटरी व्हाट्सएप पर सूचना नहीं देती।"
+      },
+      "te": {
+        "message": "అభినందనలు! మీ మొబైల్ నంబర్ KBC లాటరీలో రూ. 25 లక్షలు గెలుచుకుంది. క్లెయిమ్ చేయడానికి బ్యాంక్ వివరాలు పంపండి.",
+        "explanation": "మీరు పాల్గొనని లాటరీని మీరు ఎప్పటికీ గెలవలేరు.",
+        "ruleTip": "ఈ నంబర్‌ను వెంటనే బ్లాక్ చేసి రిపోర్ట్ చేయండి."
+      },
+      "kn": {
+        "message": "ಅಭಿನಂದನೆಗಳು! ನಿಮ್ಮ ಮೊಬೈಲ್ ನಂಬರ್‌ಗೆ KBC ಲಾಟರಿಯಲ್ಲಿ 25 ಲಕ್ಷ ರೂಪಾಯಿ ಬಹುಮಾನ ಬಂದಿದೆ. ಹಣ ಪಡೆಯಲು ಬ್ಯಾಂಕ್ ವಿವರ ಕಳುಹಿಸಿ.",
+        "explanation": "ನೀವು ಟಿಕೆಟ್ ಖರೀದಿಸದ ಯಾವುದೇ ಲಾಟರಿಯನ್ನು ನೀವು ಎಂದಿಗೂ ಗೆಲ್ಲಲು ಸಾಧ್ಯವಿಲ್ಲ.",
+        "ruleTip": "ಈ ನಂಬರ್ ಅನ್ನು ತಕ್ಷಣ ಬ್ಲಾಕ್ ಮಾಡಿ."
+      },
+      "ta": {
+        "message": "வாழ்த்துக்கள்! உங்கள் மொபைல் எண் KBC லாட்டரியில் 25 லட்சத்தை வென்றுள்ளது. பெற வங்கி விவரங்களை அனுப்பவும்.",
+        "explanation": "நீங்கள் வாங்காத லாட்டரியில் பரிசு விழ வாய்ப்பே இல்லை.",
+        "ruleTip": "இந்த எண்ணை உடனே பிளாக் செய்து புகாரளிக்கவும்."
+      },
+      "ml": {
+        "message": "അഭിനന്ദനങ്ങൾ! നിങ്ങളുടെ മൊബൈൽ നമ്പറിന് KBC ലോട്ടറിയിൽ 25 ലക്ഷം രൂപ ലഭിച്ചു. ക്ലെയിം ചെയ്യാൻ ബാങ്ക് വിവരങ്ങൾ നൽകുക.",
+        "explanation": "നിങ്ങൾ എടുക്കാത്ത ലോട്ടറിയിൽ നിങ്ങൾക്ക് സമ്മാനം ലഭിക്കില്ല.",
+        "ruleTip": "ഈ നമ്പർ ഉടൻ ബ്ലോക്ക് ചെയ്യുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-14",
+    "category": "prizes_lottery",
+    "sender": "DM-CARWIN",
+    "message": "Dear user, you have been selected for a brand new Tata Nexon SUV car under Festival Mega Draw. Pay Rs 12,500 registration tax to dispatch vehicle: http://festive-car-dispatch.cc.example",
+    "isReal": false,
+    "explanation": "Car contest scams demand upfront registration fees before disappearing with your money.",
+    "ruleTip": "Never send money to receive a prize or free gift.",
+    "translations": {
+      "hi": {
+        "message": "प्रिय ग्राहक, फेस्टिवल मेगा ड्रॉ के तहत आपको बिल्कुल नई टाटा नेक्सन कार मिली है। कार भेजने के लिए 12,500 रुपये रजिस्ट्रेशन टैक्स भरें: http://festive-car-dispatch.cc.example",
+        "explanation": "कार जीतने के नाम पर धोखेबाज टैक्स के पैसे मांगकर भाग जाते हैं।",
+        "ruleTip": "इनाम या तोहफा पाने के लिए कभी भी पैसे न भेजें।"
+      },
+      "te": {
+        "message": "డియర్ యూజర్, పండుగ మెగా డ్రా కింద మీరు సరికొత్త టాటా నెక్సాన్ కారును గెలుచుకున్నారు. కారు డెలివరీ కోసం రూ. 12,500 రిజిస్ట్రేషన్ ఫీజు చెల్లించండి.",
+        "explanation": "ఉచిత కారు ఇస్తామని ముందుగా డబ్బులు అడిగి మోసం చేసే ముఠా ఇది.",
+        "ruleTip": "బహుమతి పొందడానికి ఎప్పుడూ ముందుగా డబ్బులు చెల్లించవద్దు."
+      },
+      "kn": {
+        "message": "ಗ್ರಾಹಕರೇ, ಹಬ್ಬದ ಲಕ್ಕಿ ಡ್ರಾದಲ್ಲಿ ನೀವು ಹೊಸ ಟಾಟಾ ನೆಕ್ಸಾನ್ ಕಾರು ಗೆದ್ದಿದ್ದೀರಿ. ಕಾರು ಪಡೆಯಲು ರೂ 12,500 ತೆರಿಗೆ ಪಾವತಿಸಿ.",
+        "explanation": "ಕಾರು ನೀಡುವ ಹೆಸರಿನಲ್ಲಿ ಮುಂಗಡ ತೆರಿಗೆ ಕೇಳಿ ವಂಚಿಸುವ ಜಾಲವಿದು.",
+        "ruleTip": "ಬಹುಮಾನ ಪಡೆಯಲು ಯಾರಿಗೂ ಹಣ ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "பண்டிகை மெகா டிராவில் நீங்கள் புதிய டாடா நெக்ஸான் காரை வென்றுள்ளீர்கள். வண்டியை பெற ரூ. 12,500 வரி செலுத்தவும்.",
+        "explanation": "பரிசு தருவதாக கூறி முன்பணம் கேட்கும் மோசடி இது.",
+        "ruleTip": "பரிசு பெறுவதற்காக ஒருபோதும் பணம் செலுத்தாதீர்கள்."
+      },
+      "ml": {
+        "message": "ഫെസ്റ്റിവൽ ലക്കി ഡ്രോയിൽ നിങ്ങൾക്ക് ടാറ്റ നെക്സോൺ കാർ ലഭിച്ചു. വാഹനം അയക്കാൻ 12,500 രൂപ രജിസ്ട്രേഷൻ ടാക്സ് അടയ്ക്കുക.",
+        "explanation": "സമ്മാനം നൽകാൻ മുൻകൂറായി പണം ചോദിക്കുന്നത് തട്ടിപ്പാണ്.",
+        "ruleTip": "സമ്മാനങ്ങൾക്കായി പണം അയക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-15",
+    "category": "prizes_lottery",
+    "sender": "WhatsApp (+44 7911-XXXXXX)",
+    "message": "Coca-Cola International UK: Your WhatsApp number has won £500,000 (INR 5.2 Crore). Send your passport copy and Indian Bank account to claim agent.",
+    "isReal": false,
+    "explanation": "Foreign companies never run WhatsApp number lotteries or give away crores for free.",
+    "ruleTip": "Delete and block foreign numbers promising crores in prizes.",
+    "translations": {
+      "hi": {
+        "message": "कोका-कोला यूके: आपके व्हाट्सएप नंबर ने 5.2 करोड़ रुपये (£500,000) जीते हैं। पासपोर्ट कॉपी और बैंक खाता भेजें।",
+        "explanation": "विदेशी लॉटरी के नाम पर धोखाधड़ी की जाती है।",
+        "ruleTip": "करोड़ों के इनाम का लालच देने वाले विदेशी नंबरों को तुरंत ब्लॉक करें।"
+      },
+      "te": {
+        "message": "కోకాకోలా UK: మీ వాట్సాప్ నంబర్ రూ. 5.2 కోట్లు గెలుచుకుంది. క్లెయిమ్ చేయడానికి పాస్‌పోర్ట్ మరియు బ్యాంక్ ఖాతాను పంపండి.",
+        "explanation": "విదేశీ లాటరీల పేరుతో జరిగే మోసమిది.",
+        "ruleTip": "విదేశీ నంబర్ల నుండి వచ్చే లాటరీ సందేశాలను బ్లాక్ చేయండి."
+      },
+      "kn": {
+        "message": "ಕೋಕಾ-ಕೋಲಾ UK: ನಿಮ್ಮ WhatsApp ನಂಬರ್‌ಗೆ 5.2 ಕೋಟಿ ರೂ ಬಹುಮಾನ ಬಂದಿದೆ. ಪಾಸ್‌ಪೋರ್ಟ್ ಮತ್ತು ಬ್ಯಾಂಕ್ ವಿವರ ಕಳುಹಿಸಿ.",
+        "explanation": "ವಿದೇಶಿ ಲಾಟರಿ ಹೆಸರಿನಲ್ಲಿ ಕೋಟಿ ಹಣ ನೀಡುತ್ತೇವೆ ಎನ್ನುವುದು ಸಂಪೂರ್ಣ ವಂಚನೆ.",
+        "ruleTip": "ಇಂತಹ ಸಂದೇಶಗಳನ್ನು ತಕ್ಷಣ ಡಿಲೀಟ್ ಮಾಡಿ ಬ್ಲಾಕ್ ಮಾಡಿ."
+      },
+      "ta": {
+        "message": "கோகோ கோலா UK: உங்கள் வாட்ஸ்அப் எண் ரூ. 5.2 கோடியை வென்றுள்ளது. பெற பாஸ்போர்ட் மற்றும் வங்கி கணக்கை அனுப்பவும்.",
+        "explanation": "வெளிநாட்டு லாட்டரி என்ற பெயரில் நடக்கும் பெரும் மோசடி இது.",
+        "ruleTip": "அந்நிய நாட்டு எண்களிலிருந்து வரும் செய்திகளை உடனே பிளாக் செய்யவும்."
+      },
+      "ml": {
+        "message": "കൊക്കകോള യുകെ: നിങ്ങളുടെ വാട്ട്‌സ്ആപ്പ് നമ്പറിന് 5.2 കോടി രൂപ ലഭിച്ചു. ക്ലെയിം ചെയ്യാൻ പാസ്‌പോർട്ട് അയക്കുക.",
+        "explanation": "വിദേശ ലോട്ടറിയുടെ പേരിലുള്ള വലിയ തട്ടിപ്പാണിത്.",
+        "ruleTip": "വിദേശ നമ്പറുകളിൽ നിന്നുള്ള ലോട്ടറി സന്ദേശങ്ങൾ ബ്ലോക്ക് ചെയ്യുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-16",
+    "category": "prizes_lottery",
+    "sender": "VM-REWARD",
+    "message": "Amazon Diwali Spin & Win: You won Apple iPhone 15 Pro! Click http://amzn-lucky-winner.site.example/claim within 10 minutes before timer expires.",
+    "isReal": false,
+    "explanation": "Real Amazon contests run only inside the official app, never on .site or .biz websites.",
+    "ruleTip": "Check for the .in or .com domain. Never trust urgency timers on random websites.",
+    "translations": {
+      "hi": {
+        "message": "अमेज़न दिवाली स्पिन एंड विन: आपने आईफोन 15 प्रो जीता! टाइमर खत्म होने से पहले 10 मिनट के भीतर http://amzn-lucky-winner.site.example/claim पर क्लिक करें।",
+        "explanation": "स्पिन व्हील वाले फर्जी लिंक केवल आपकी निजी जानकारी चुराने के लिए बनाए जाते हैं।",
+        "ruleTip": "वेबसाइट का नाम देखें (.site फर्जी है)। 10 मिनट के टाइमर के दबाव में न आएं।"
+      },
+      "te": {
+        "message": "అమెజాన్ స్పిన్ & విన్: మీరు ఐఫోన్ 15 ప్రో గెలుచుకున్నారు! 10 నిమిషాల టైమర్ ముగిసేలోపు http://amzn-lucky-winner.site.example/claim పై క్లిక్ చేయండి.",
+        "explanation": "ఇలాంటి స్పిన్ వీల్ లింకులు మోసపూరితమైనవి.",
+        "ruleTip": ".site డొమైన్‌లను నమ్మవద్దు. అత్యవసర టైమర్‌లను చూసి మోసపోకండి."
+      },
+      "kn": {
+        "message": "ಅಮೆಜಾನ್ ಲಕ್ಕಿ ವಿನ್: ನೀವು ಐಫೋನ್ 15 ಪ್ರೊ ಗೆದ್ದಿದ್ದೀರಿ! 10 ನಿಮಿಷಗಳ ಒಳಗೆ http://amzn-lucky-winner.site.example/claim ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        "explanation": "ಚಕ್ರ ತಿರುಗಿಸಿ ಬಹುಮಾನ ಗೆಲ್ಲಿರಿ ಎಂಬ ಲಿಂಕ್‌ಗಳು ಫೋನ್ ಡೇಟಾ ಕದಿಯುವ ಬಲೆಗಳಾಗಿವೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ಆಫರ್ ಪರಿಶೀಲಿಸಿ."
+      },
+      "ta": {
+        "message": "அமேசான் ஸ்பின் & வின்: நீங்கள் ஐபோன் 15 ப்ரோ வென்றுள்ளீர்கள்! 10 நிமிடத்திற்குள் http://amzn-lucky-winner.site.example/claim ஐ அழுத்தவும்.",
+        "explanation": "இணையதளங்களில் வரும் போலி பரிசு சக்கரங்கள் உங்கள் தகவலை திருடவே உருவாக்கப்பட்டவை.",
+        "ruleTip": "அதிகாரப்பூர்வ அமேசான் செயலியில் மட்டுமே போட்டிகள் நடக்கும்."
+      },
+      "ml": {
+        "message": "ആമസോൺ സ്പിൻ & വിൻ: നിങ്ങൾക്ക് ഐഫോൺ 15 പ്രോ ലഭിച്ചു! 10 മിനിറ്റിനുള്ളിൽ ക്ലെയിം ചെയ്യാൻ http://amzn-lucky-winner.site.example/claim സന്ദർശിക്കുക.",
+        "explanation": "ഇത്തരം സ്പിൻ ലിങ്കുകൾ ഫോൺ വിവരങ്ങൾ ചോർത്താനാണ്.",
+        "ruleTip": "ഔദ്യോഗിക ആമസോൺ ആപ്പിൽ മാത്രം ഓഫറുകൾ പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-17",
+    "category": "prizes_lottery",
+    "sender": "SMS from 91234-XXXXX",
+    "message": "Reliance Jio 8th Anniversary Gift: Free 3-Month 5G Recharge for all Indian citizens! Click http://jio-free-5g-recharge.online.example to activate instantly.",
+    "isReal": false,
+    "explanation": "Telecoms never distribute free mobile recharges through random third-party links.",
+    "ruleTip": "Never forward free recharge links. Manage all recharges inside MyJio or Airtel Thanks app.",
+    "translations": {
+      "hi": {
+        "message": "रिलायंस जियो वर्षगांठ उपहार: सभी भारतीयों के लिए 3 महीने का 5G रिचार्ज मुफ्त! तुरंत चालू करने के लिए http://jio-free-5g-recharge.online.example पर क्लिक करें।",
+        "explanation": "मुफ्त रिचार्ज के लिंक फर्जी होते हैं और आपके फोन में वायरस डाल सकते हैं।",
+        "ruleTip": "मुफ्त रिचार्ज के लिंक दूसरों को कभी न भेजें। केवल MyJio ऐप का इस्तेमाल करें।"
+      },
+      "te": {
+        "message": "రిలయన్స్ జియో బహుమతి: అందరికీ 3 నెలల ఉచిత 5G రీఛార్జ్! వెంటనే యాక్టివేట్ చేయడానికి http://jio-free-5g-recharge.online.example పై క్లిక్ చేయండి.",
+        "explanation": "ఉచిత రీఛార్జ్ లింకులు వైరస్‌లను వ్యాప్తి చేయడానికి సృష్టించబడతాయి.",
+        "ruleTip": "ఉచిత రీఛార్జ్ లింకులను ఎవరికీ ఫార్వర్డ్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "ರಿಲಯನ್ಸ್ ಜಿಯೋ ಆಫರ್: ಭಾರತೀಯರೆಲ್ಲರಿಗೂ 3 ತಿಂಗಳ ಉಚಿತ 5G ರೀಚಾರ್ಜ್! ಪಡೆಯಲು http://jio-free-5g-recharge.online.example ಒತ್ತಿ.",
+        "explanation": "ಉಚಿತ ರೀಚಾರ್ಜ್ ನೀಡುತ್ತೇವೆ ಎನ್ನುವ ಸಂದೇಶಗಳು ವೈರಸ್ ಹರಡುವ ಮೋಸದ ಲಿಂಕ್‌ಗಳಾಗಿವೆ.",
+        "ruleTip": "ಉಚಿತ ರೀಚಾರ್ಜ್ ಸಂದೇಶಗಳನ್ನು ಬೇರೆಯವರಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "ரிலையன்ஸ் ஜியோ பரிசு: 3 மாத இலவச 5G ரீசார்ஜ்! உடனடியாக செயல்படுத்த http://jio-free-5g-recharge.online.example ஐ அழுத்தவும்.",
+        "explanation": "இலவச ரீசார்ஜ் இணைப்புகள் வைரஸ்களை பரப்பும் ஏமாற்று வேலை.",
+        "ruleTip": "இலவச ரீசார்ஜ் செய்திகளை மற்றவர்களுக்கு பகிராதீர்கள்."
+      },
+      "ml": {
+        "message": "റിലയൻസ് ജിയോ സമ്മാനം: 3 മാസത്തെ സൗജന്യ 5G റീചാർജ്! സജീവമാക്കാൻ http://jio-free-5g-recharge.online.example സന്ദർശിക്കുക.",
+        "explanation": "സൗജന്യ റീചാർജ് ലിങ്കുകൾ തട്ടിപ്പാണ്.",
+        "ruleTip": "ഇത്തരം ലിങ്കുകൾ മറ്റുള്ളവർക്ക് അയച്ചു കൊടുക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-18",
+    "category": "prizes_lottery",
+    "sender": "WhatsApp Message from unknown sender",
+    "message": "PM Free Laptop Yojana 2026: Government is distributing free laptops to senior citizens and students. Register with your bank account number at http://pmyojana-free-laptop.club.example",
+    "isReal": false,
+    "explanation": "Scammers invent fake government welfare names ending in .club or .xyz to collect bank account details.",
+    "ruleTip": "All genuine Central and State government schemes are on .gov.in websites.",
+    "translations": {
+      "hi": {
+        "message": "पीएम मुफ्त लैपटॉप योजना 2026: वरिष्ठ नागरिकों और छात्रों को मुफ्त लैपटॉप दिए जा रहे हैं। बैंक खाते के साथ http://pmyojana-free-laptop.club.example पर पंजीकरण करें।",
+        "explanation": "सरकारी योजनाओं के नाम पर .club जैसी फर्जी वेबसाइट बनाकर बैंक खाते की जानकारी चुराई जाती है।",
+        "ruleTip": "सभी असली सरकारी योजनाएं केवल .gov.in या .nic.in वेबसाइटों पर ही होती हैं।"
+      },
+      "te": {
+        "message": "పిఎం ఉచిత ల్యాప్‌టాప్ పథకం 2026: ఉచిత ల్యాప్‌టాప్‌లు పంపిణీ చేయబడుతున్నాయి. బ్యాంక్ ఖాతాతో http://pmyojana-free-laptop.club.example లో నమోదు చేయండి.",
+        "explanation": "ప్రభుత్వ పథకాల పేరుతో .club వంటి సైట్లలో ఖాతా వివరాలను సేకరించే మోసం.",
+        "ruleTip": "అన్ని నిజమైన ప్రభుత్వ పథకాలు .gov.in వెబ్‌సైట్లలో మాత్రమే ఉంటాయి."
+      },
+      "kn": {
+        "message": "ಪಿಎಂ ಉಚಿತ ಲ್ಯಾಪ್‌ಟಾಪ್ ಯೋಜನೆ 2026: ಉಚಿತ ಲ್ಯಾಪ್‌ಟಾಪ್ ಪಡೆಯಲು ಬ್ಯಾಂಕ್ ಖಾತೆಯೊಂದಿಗೆ http://pmyojana-free-laptop.club.example ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ.",
+        "explanation": "ಸರ್ಕಾರದ ಹೆಸರು ದುರುಪಯೋಗಪಡಿಸಿಕೊಂಡು ಬ್ಯಾಂಕ್ ವಿವರ ಕದಿಯುವ ಬಲೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಯೋಜನೆಗಳು .gov.in ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಮಾತ್ರ ಲಭ್ಯ."
+      },
+      "ta": {
+        "message": "பிரதமர் இலவச லேப்டாப் திட்டம் 2026: இலவச மடிக்கணினி பெற வங்கி விவரங்களுடன் http://pmyojana-free-laptop.club.example இல் பதிவு செய்யவும்.",
+        "explanation": "அரசு திட்டங்கள் என்ற பெயரில் வங்கி தகவல்களை திருடும் தந்திரம்.",
+        "ruleTip": "அனைத்து உண்மையான அரசு திட்டங்களும் .gov.in தளங்களில் மட்டுமே இருக்கும்."
+      },
+      "ml": {
+        "message": "സൗജന്യ ലാപ്ടോപ്പ് പദ്ധതി 2026: സൗജന്യ ലാപ്ടോപ്പ് ലഭിക്കാൻ ബാങ്ക് അക്കൗണ്ടുമായി http://pmyojana-free-laptop.club.example രജിസ്റ്റർ ചെയ്യുക.",
+        "explanation": "സർക്കാർ പദ്ധതികളുടെ പേരിലുള്ള വ്യാജ സൈറ്റാണിത്.",
+        "ruleTip": "യഥാർത്ഥ സർക്കാർ പദ്ധതികൾ .gov.in ൽ മാത്രമേ ഉണ്ടാകൂ."
+      }
+    }
+  },
+  {
+    "id": "quiz-19",
+    "category": "prizes_lottery",
+    "sender": "SMS from VM-GOLDWN",
+    "message": "Tanishq Jewellery Lucky Customer: You won a 10-gram pure Gold Coin! Visit our store or deposit Rs 2,500 courier insurance at GPay 98XXXXXX45 to deliver home.",
+    "isReal": false,
+    "explanation": "Reputed jewelers never ask you to GPay courier insurance fees to personal mobile numbers.",
+    "ruleTip": "Never send money on UPI to claim a gold coin or reward.",
+    "translations": {
+      "hi": {
+        "message": "तनिष्क ज्वेलरी लकी ग्राहक: आपने 10 ग्राम सोने का सिक्का जीता! घर पर डिलीवरी के लिए 2,500 रुपये कूरियर बीमा इस जीपे (GPay) 98XXXXXX45 पर भेजें।",
+        "explanation": "कोई भी प्रतिष्ठित ज्वेलरी ब्रांड किसी निजी नंबर पर पैसे भेजने को नहीं कहता।",
+        "ruleTip": "सोने का सिक्का या कोई भी इनाम पाने के लिए यूपीआई पर पैसे कभी न भेजें।"
+      },
+      "te": {
+        "message": "తనిష్క్ జ్యువెలరీ: మీరు 10 గ్రాముల బంగారు నాణెం గెలుచుకున్నారు! హోమ్ డెలివరీ కోసం రూ. 2,500 కొరియర్ ఫీజును ఈ GPay 98XXXXXX45 కి పంపండి.",
+        "explanation": "ప్రసిద్ధ సంస్థలు వ్యక్తిగత మొబైల్ నంబర్లకు డబ్బులు పంపమని ఎప్పుడూ అడగవు.",
+        "ruleTip": "బంగారు నాణెం కోసం ఎవరికీ UPI లో డబ్బులు పంపవద్దు."
+      },
+      "kn": {
+        "message": "ನೀವು 10 ಗ್ರಾಂ ಚಿನ್ನದ ನಾಣ್ಯ ಗೆದ್ದಿದ್ದೀರಿ! ಮನೆಗೆ ತಲುಪಿಸಲು ರೂ 2,500 ಕೊರಿಯರ್ ಶುಲ್ಕವನ್ನು GPay 98XXXXXX45 ಗೆ ಕಳುಹಿಸಿ.",
+        "explanation": "ಚಿನ್ನದ ನಾಣ್ಯ ಕೊಡುವ ನೆಪದಲ್ಲಿ ವೈಯಕ್ತಿಕ ನಂಬರ್‌ಗೆ ಹಣ ಹಾಕಿಸಿಕೊಳ್ಳುವ ದಂಧೆ ಇದು.",
+        "ruleTip": "ಚಿನ್ನದ ಉಡುಗೊರೆಗಾಗಿ ಯಾರಿಗೂ UPI ಮೂಲಕ ಹಣ ಕಳುಹಿಸಬೇಡಿ."
+      },
+      "ta": {
+        "message": "நீங்கள் 10 கிராம் தங்க நாணயத்தை வென்றுள்ளீர்கள்! வீட்டிற்கு வரவழைக்க ரூ. 2,500 கூரியர் கட்டணத்தை GPay 98XXXXXX45 க்கு அனுப்பவும்.",
+        "explanation": "தங்க நாணயம் தருவதாக கூறி கூரியர் கட்டணம் கேட்கும் மோசடி.",
+        "ruleTip": "பரிசுகளுக்காக ஒருபோதும் UPI இல் பணம் அனுப்பாதீர்கள்."
+      },
+      "ml": {
+        "message": "നിങ്ങൾക്ക് 10 ഗ്രാം സ്വർണ്ണ നാണയം ലഭിച്ചു! ഹോം ഡെലിവറിക്കായി 2,500 രൂപ GPay 98XXXXXX45 ലേക്ക് അയക്കുക.",
+        "explanation": "സ്വർണ്ണ നാണയം തരാമെന്ന് പറഞ്ഞ് പണം തട്ടുന്ന സംഘമാണിത്.",
+        "ruleTip": "സമ്മാനങ്ങൾക്കായി ഒരിക്കലും UPI വഴി പണം അയക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-20",
+    "category": "prizes_lottery",
+    "sender": "Scratch Card inside postal letter",
+    "message": "Naaptol / Meesho Shopping Gift: Scratch to win! Congratulations, you won Rs 7,50,000 cash. Call Claim Manager at 98111-XXXXX to verify Aadhaar & pay 1% processing tax.",
+    "isReal": false,
+    "explanation": "Postal scratch cards asking for prize tax or fees are fake scams.",
+    "ruleTip": "Tear and throw away postal scratch cards claiming lottery wins.",
+    "translations": {
+      "hi": {
+        "message": "नापतौल/मीशो शॉपिंग गिफ्ट: स्क्रैच कार्ड में 7,50,000 रुपये नकद निकले! आधार सत्यापन और 1% टैक्स भरने के लिए क्लेम मैनेजर 98111-XXXXX पर कॉल करें।",
+        "explanation": "डाक से आने वाले स्क्रैच कार्ड फर्जी होते हैं और टैक्स के नाम पर पैसे लूटते हैं।",
+        "ruleTip": "डाक में आने वाले लॉटरी स्क्रैच कार्डों को फाड़कर फेंक दें।"
+      },
+      "te": {
+        "message": "షాపింగ్ గిఫ్ట్ స్క్రాచ్ కార్డ్: మీరు రూ. 7,50,000 నగదు గెలుచుకున్నారు! 1% పన్ను చెల్లించడానికి 98111-XXXXX కి కాల్ చేయండి.",
+        "explanation": "పోస్ట్ ద్వారా వచ్చే నకిలీ స్క్రాచ్ కార్డుల ద్వారా డబ్బులు వసూలు చేసే మోసం.",
+        "ruleTip": "ఇలాంటి పోస్టల్ స్క్రాచ్ కార్డులను చించి పారేయండి."
+      },
+      "kn": {
+        "message": "ಶಾಪಿಂಗ್ ಲಕ್ಕಿ ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್: ನೀವು ರೂ 7,50,000 ಗೆದ್ದಿದ್ದೀರಿ! 1% ತೆರಿಗೆ ಪಾವತಿಸಲು ಮ್ಯಾನೇಜರ್ 98111-XXXXX ಗೆ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಅಂಚೆ ಮೂಲಕ ಬರುವ ಬಹುಮಾನದ ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್‌ಗಳು ಹಣ ಕೀಳುವ ವಂಚನೆಯಾಗಿದೆ.",
+        "ruleTip": "ಇಂತಹ ಸ್ಕ್ರ್ಯಾಚ್ ಕಾರ್ಡ್‌ಗಳನ್ನು ಹರಿದು ಕಸದ ಬುಟ್ಟಿಗೆ ಹಾಕಿ."
+      },
+      "ta": {
+        "message": "ஷாப்பிங் பரிசு ஸ்கிராட்ச் கார்டு: நீங்கள் ரூ. 7,50,000 வென்றுள்ளீர்கள்! 1% வரி செலுத்த 98111-XXXXX என்ற எண்ணை அழைக்கவும்.",
+        "explanation": "தபால் மூலம் வரும் போலி ஸ்கிராட்ச் கார்டு மோசடி.",
+        "ruleTip": "இத்தகைய ஸ்கிராட்ச் கார்டுகளை கிழித்து எறிந்து விடுங்கள்."
+      },
+      "ml": {
+        "message": "ഷോപ്പിംഗ് സമ്മാന സ്ക്രാച്ച് കാർഡ്: നിങ്ങൾക്ക് 7,50,000 രൂപ ലഭിച്ചു! 1% നികുതി അടയ്ക്കാൻ 98111-XXXXX ൽ വിളിക്കുക.",
+        "explanation": "തപാലിൽ വരുന്ന വ്യാജ സ്ക്രാച്ച് കാർഡുകൾ തട്ടിപ്പാണ്.",
+        "ruleTip": "ഇത്തരം സ്ക്രാച്ച് കാർഡുകൾ കീറി കളയുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-21",
+    "category": "courier_delivery",
+    "sender": "Automated IVR Call (+91 88000-XXXXX)",
+    "message": "This is FedEx Courier. A parcel in your name containing illegal passports, foreign currency, and narcotics has been intercepted by Customs. Press 9 to connect to Mumbai Cyber Crime branch.",
+    "isReal": false,
+    "explanation": "Indian Police and couriers never arrest or question people over WhatsApp or Skype video calls.",
+    "ruleTip": "Cut the phone call immediately. Indian police never arrest people through online video calls.",
+    "translations": {
+      "hi": {
+        "message": "यह फेडेक्स (FedEx) कूरियर है। आपके नाम का एक पार्सल जिसमें जाली पासपोर्ट और नशीले पदार्थ हैं, सीमा शुल्क विभाग ने पकड़ा है। साइबर पुलिस से जुड़ने के लिए 9 दबाएं।",
+        "explanation": "यह कुख्यात 'डिजिटल अरेस्ट' फ्रॉड है।",
+        "ruleTip": "तुरंत फोन काट दें। भारत में वीडियो कॉल पर गिरफ्तारी जैसा कोई कानून नहीं है।"
+      },
+      "te": {
+        "message": "ఇది FedEx కొరియర్. మీ పేరు మీద చట్టవిరుద్ధమైన పాస్‌పోర్ట్‌లు ఉన్న పార్శిల్‌ను పోలీసులు పట్టుకున్నారు. పోలీసులకు కనెక్ట్ అవ్వడానికి 9 నొక్కండి.",
+        "explanation": "ఇది 'డిజిటల్ అరెస్ట్' మోసం.",
+        "ruleTip": "వెంటనే ఫోన్ కాల్ కట్ చేయండి. ఆన్‌లైన్ అరెస్టులు అనేవి లేవు."
+      },
+      "kn": {
+        "message": "ಇದು FedEx ಕೊರಿಯರ್. ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ಮಾದಕ ವಸ್ತುಗಳಿರುವ ಪಾರ್ಸಲ್ ಪತ್ತೆಯಾಗಿದೆ. ಸೈಬರ್ ಪೊಲೀಸರಿಗೆ ಸಂಪರ್ಕಿಸಲು 9 ಒತ್ತಿ.",
+        "explanation": "ಇದು 'ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್' ವಂಚನೆ.",
+        "ruleTip": "ತಕ್ಷಣ ಕರೆ ಕಟ್ ಮಾಡಿ. ವೀಡಿಯೊ ಕಾಲ್ ಮೂಲಕ ಯಾರೂ ಬಂಧಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "இது FedEx கூரியர். உங்கள் பெயரில் போதைப்பொருள் உள்ள பார்சல் பிடிபட்டுள்ளது. காவல்துறையிடம் பேச 9 ஐ அழுத்தவும்.",
+        "explanation": "இது 'டிஜிட்டல் அரெஸ்ட்' மோசடி.",
+        "ruleTip": "உடனே அழைப்பை துண்டிக்கவும். ஆன்லைன் கைது என்பது இந்தியாவில் கிடையாது."
+      },
+      "ml": {
+        "message": "ഇത് ഫെഡെക്സ് കൊറിയർ. നിങ്ങളുടെ പേരിലുള്ള പാഴ്സലിൽ മയക്കുമരുന്ന് കണ്ടെത്തി. പോലീസിനെ ബന്ധപ്പെടാൻ 9 അമർത്തുക.",
+        "explanation": "ഇത് 'ഡിജിറ്റൽ അറസ്റ്റ്' തട്ടിപ്പാണ്.",
+        "ruleTip": "ഉടൻ കോൾ കട്ട് ചെയ്യുക. ഓൺലൈൻ അറസ്റ്റ് നിയമവിരുദ്ധമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-22",
+    "category": "courier_delivery",
+    "sender": "SMS from AX-INDPOST",
+    "message": "India Post: Your package IND90429184 cannot be delivered due to incomplete house address. Update your address & pay Rs 25 re-delivery fee at: http://indiapost-redelivery.top.example",
+    "isReal": false,
+    "explanation": "India Post never charges Rs 25 redelivery fees through unknown .top SMS links.",
+    "ruleTip": "Official India Post tracking is strictly on indiapost.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "इंडिया पोस्ट: अधूरा पता होने के कारण आपका पार्सल नहीं पहुंच सका। पता सुधारने और 25 रुपये दोबारा डिलीवरी शुल्क देने के लिए http://indiapost-redelivery.top.example पर जाएं।",
+        "explanation": "इंडिया पोस्ट कभी भी .top वेबसाइट का इस्तेमाल नहीं करता और न ही एसएमएस से 25 रुपये मांगता है।",
+        "ruleTip": "डाक विभाग की आधिकारिक वेबसाइट केवल indiapost.gov.in है।"
+      },
+      "te": {
+        "message": "ఇండియా పోస్ట్: చిరునామా సరిగ్గా లేనందున పార్శిల్ డెలివరీ కాలేదు. చిరునామా అప్‌డేట్ చేసి రూ. 25 చెల్లించండి: http://indiapost-redelivery.top.example",
+        "explanation": "ఇండియా పోస్ట్ .top సైట్లను వాడదు మరియు SMS లో రూ.",
+        "ruleTip": "ఇండియా పోస్ట్ అధికారిక సైట్ indiapost.gov.in మాత్రమే."
+      },
+      "kn": {
+        "message": "ಇಂಡಿಯಾ ಪೋಸ್ಟ್: ವಿಳಾಸ ಅಪೂರ್ಣವಾಗಿರುವ ಕಾರಣ ಪಾರ್ಸಲ್ ಬಂದಿಲ್ಲ. ವಿಳಾಸ ಬದಲಿಸಲು ಮತ್ತು ರೂ 25 ಶುಲ್ಕ ನೀಡಲು http://indiapost-redelivery.top.example ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        "explanation": "ಅಂಚೆ ಇಲಾಖೆ ಎಂದಿಗೂ .top ಡೊಮೇನ್ ಬಳಸುವುದಿಲ್ಲ ಮತ್ತು SMS ಲಿಂಕ್‌ನಲ್ಲಿ 25 ರೂ ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಅಧಿಕೃತ ಅಂಚೆ ಇಲಾಖೆ ವೆಬ್‌ಸೈಟ್ indiapost.gov.in ಮಾತ್ರ."
+      },
+      "ta": {
+        "message": "இந்தியா போஸ்ட்: முகவரி தவறு என்பதால் பார்சல் திரும்பியது. முகவரியை மாற்றி ரூ. 25 செலுத்த கிளிக் செய்க: http://indiapost-redelivery.top.example",
+        "explanation": "தபால் துறை ஒருபோதும் .top தளங்களை பயன்படுத்துவதில்லை.",
+        "ruleTip": "அதிகாரப்பூர்வ தபால் தளம் indiapost.gov.in மட்டுமே."
+      },
+      "ml": {
+        "message": "ഇന്ത്യ പോസ്റ്റ്: വിലാസം അപൂർണ്ണമായതിനാൽ പാഴ്സൽ ഡെലിവറി ചെയ്യാനായില്ല. വിലാസം മാറ്റാൻ 25 രൂപ അടയ്ക്കുക: http://indiapost-redelivery.top.example",
+        "explanation": "ഇന്ത്യ പോസ്റ്റ് ഒരിക്കലും .top സൈറ്റുകൾ ഉപയോഗിക്കാറില്ല.",
+        "ruleTip": "ഔദ്യോഗിക സൈറ്റ് indiapost.gov.in മാത്രം."
+      }
+    }
+  },
+  {
+    "id": "quiz-23",
+    "category": "courier_delivery",
+    "sender": "AD-BLUDART",
+    "message": "Blue Dart AWB 492XXXXX21: Your shipment from Apollo Pharmacy has been dispatched. Expected delivery by 05-Dec. Track status on bluedart.com.",
+    "isReal": true,
+    "explanation": "Legitimate courier update with valid tracking AWB number directing to the verified official bluedart.com website without asking for payment.",
+    "ruleTip": "Genuine delivery alerts provide an AWB number and direct you to the official courier domain.",
+    "translations": {
+      "hi": {
+        "message": "ब्लू डार्ट AWB 492XXXXX21: अपोलो फार्मेसी से आपका पार्सल भेज दिया गया है। 05-दिसंबर तक पहुंचने की उम्मीद है। bluedart.com पर ट्रैक करें।",
+        "explanation": "यह एक वास्तविक कूरियर सूचना है जिसमें सही ट्रैकिंग नंबर है और आधिकारिक वेबसाइट bluedart.com दी गई है।",
+        "ruleTip": "असली कूरियर संदेश ट्रैकिंग नंबर देते हैं और पैसे नहीं मांगते।"
+      },
+      "te": {
+        "message": "బ్లూ డార్ట్ AWB 492XXXXX21: అపోలో ఫార్మసీ నుండి మీ ఆర్డర్ బయలుదేరింది. డిసెంబర్ 5 నాటికి డెలివరీ అవుతుంది. bluedart.com లో ట్రాక్ చేయండి.",
+        "explanation": "ఇది అధికారిక కొరియర్ మెసేజ్.",
+        "ruleTip": "నిజమైన కొరియర్ మెసేజ్‌లు అధికారిక వెబ్‌సైట్‌ను మాత్రమే సూచిస్తాయి."
+      },
+      "kn": {
+        "message": "ಬ್ಲೂ ಡಾರ್ಟ್ AWB 492XXXXX21: ಅಪೊಲೊ ಫಾರ್ಮಸಿಯಿಂದ ನಿಮ್ಮ ಪಾರ್ಸಲ್ ರವಾನೆಯಾಗಿದೆ. bluedart.com ನಲ್ಲಿ ಟ್ರ್ಯಾಕ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಕೊರಿಯರ್ ಸಂದೇಶವಾಗಿದ್ದು, ಹಣವನ್ನು ಕೇಳುತ್ತಿಲ್ಲ.",
+        "ruleTip": "ನೈಜ ಕೊರಿಯರ್ ಸಂದೇಶಗಳಲ್ಲಿ ಅಧಿಕೃತ ಟ್ರ್ಯಾಕಿಂಗ್ ಸಂಖ್ಯೆ ಇರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "ப்ளூ டார்ட் AWB 492XXXXX21: உங்கள் பார்சல் அனுப்பப்பட்டுள்ளது. bluedart.com இல் கண்காணிக்கவும்.",
+        "explanation": "இது முறையான கூரியர் தகவல்.",
+        "ruleTip": "முறையான கூரியர் தகவல்கள் AWB எண்ணை மட்டுமே தரும்."
+      },
+      "ml": {
+        "message": "ബ്ലൂ ഡാർട്ട് AWB 492XXXXX21: നിങ്ങളുടെ പാർസൽ അയച്ചിട്ടുണ്ട്. bluedart.com ൽ ട്രാക്ക് ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ കൊറിയർ സന്ദേശമാണ്.",
+        "ruleTip": "യഥാർത്ഥ സന്ദേശങ്ങൾ ഔദ്യോഗിക വെബ്‌സൈറ്റ് മാത്രം നൽകുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-24",
+    "category": "courier_delivery",
+    "sender": "AX-AMZNIN",
+    "message": "Amazon: Your package with Blood Pressure Monitor is out for delivery today with associate Delivery Partner R.K. (OTP: 4182). Share OTP with delivery associate upon receiving package.",
+    "isReal": true,
+    "explanation": "This is a genuine delivery OTP meant to be shared only in person with the delivery agent when the box is placed in your hands.",
+    "ruleTip": "Delivery OTPs are for in-person handovers only. Never give delivery OTP over the phone to anyone.",
+    "translations": {
+      "hi": {
+        "message": "अमेज़न: बीपी मॉनिटर का आपका पार्सल आज डिलीवरी के लिए निकला है (ओटीपी: 4182)। पार्सल हाथ में मिलने पर डिलीवरी एजेंट को यह ओटीपी बताएं।",
+        "explanation": "यह वास्तविक डिलीवरी ओटीपी है जो सामान हाथ में मिलने पर ही एजेंट को आमने-सामने दिया जाता है।",
+        "ruleTip": "डिलीवरी ओटीपी केवल पार्सल मिलने पर दें। फोन पर किसी को डिलीवरी ओटीपी न बताएं।"
+      },
+      "te": {
+        "message": "అమెజాన్: మీ బీపీ మానిటర్ పార్శిల్ ఈరోజు డెలివరీకి వచ్చింది (OTP: 4182). పార్శిల్ చేతికి అందిన తర్వాత మాత్రమే ఈ OTP ని డెలివరీ బాయ్‌కి చెప్పండి.",
+        "explanation": "ఇది నిజమైన డెలివరీ OTP — పార్శిల్ చేతికి వచ్చిన తర్వాత మాత్రమే దీన్ని ఇవ్వాలి.",
+        "ruleTip": "డెలివరీ OTP ని ఎప్పుడూ ఫోన్‌లో ఎవరికీ చెప్పవద్దు. చేతికి పార్శిల్ వచ్చినప్పుడే ఇవ్వండి."
+      },
+      "kn": {
+        "message": "ಅಮೆಜಾನ್: ನಿಮ್ಮ ಬಿಪಿ ಮಾನಿಟರ್ ಪಾರ್ಸಲ್ ಡೆಲಿವರಿಗೆ ಬಂದಿದೆ (OTP: 4182). ಪಾರ್ಸಲ್ ಕೈಗೆ ತಲುಪಿದ ನಂತರ ಡೆಲಿವರಿ ಹುಡುಗನಿಗೆ ಈ OTP ನೀಡಿ.",
+        "explanation": "ಇದು ನೈಜ ಡೆಲಿವರಿ OTP ಆಗಿದ್ದು, ಸಾಮಗ್ರಿ ಕೈಗೆ ಬಂದ ಮೇಲಷ್ಟೇ ನೀಡಬೇಕು.",
+        "ruleTip": "ಡೆಲಿವರಿ OTP ಅನ್ನು ಫೋನ್‌ನಲ್ಲಿ ಯಾರಿಗೂ ತಿಳಿಸಬೇಡಿ, ನೇರವಾಗಿ ಮಾತ್ರ ನೀಡಿ."
+      },
+      "ta": {
+        "message": "அமேசான்: உங்கள் பார்சல் இன்று விநியோகிக்கப்பட உள்ளது (OTP: 4182). பார்சலை பெற்றவுடன் டெலிவரி நபரிடம் இந்த OTP ஐ கூறவும்.",
+        "explanation": "இது முறையான டெலிவரி OTP — பார்சல் கையில் கிடைத்த பின்பே தர வேண்டும்.",
+        "ruleTip": "டெலிவரி OTP ஐ போனில் யாருக்கும் சொல்லாதீர்கள்."
+      },
+      "ml": {
+        "message": "ആമസോൺ: നിങ്ങളുടെ പാഴ്സൽ ഇന്ന് ഡെലിവറി ചെയ്യും (OTP: 4182). പാഴ്സൽ ലഭിച്ച ശേഷം ഡെലിവറി ബോയിക്ക് ഈ OTP നൽകുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ഡെലിവറി OTP ആണ്.",
+        "ruleTip": "ഡെലിവറി OTP ഫോണിലൂടെ ആർക്കും നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-25",
+    "category": "courier_delivery",
+    "sender": "SMS from +91 97000-XXXXX",
+    "message": "DHL Express: Delivery driver was unable to reach your doorbell. Pay Rs 10 rescheduling charge or package will be destroyed in 24 hours: http://dhl-urgent-redeliver.info.example",
+    "isReal": false,
+    "explanation": "Courier services never threaten to destroy parcels in 24 hours or demand Rs 10 via links.",
+    "ruleTip": "Reputable couriers attempt delivery 3 times without charging rescheduling fees via random links.",
+    "translations": {
+      "hi": {
+        "message": "डीएचएल एक्सप्रेस: डिलीवरी एजेंट आपके घर की घंटी नहीं बजा सका। 10 रुपये रीशेड्यूल चार्ज भरें अन्यथा 24 घंटे में पार्सल नष्ट कर दिया जाएगा: http://dhl-urgent-redeliver.info.example",
+        "explanation": "कूरियर कंपनियां कभी 24 घंटे में सामान नष्ट करने की धमकी नहीं देतीं और न ही .info लिंक पर 10 रुपये मांगती हैं।",
+        "ruleTip": "कूरियर 3 बार मुफ्त डिलीवरी का प्रयास करते हैं। ऐसे लिंक से बचें।"
+      },
+      "te": {
+        "message": "DHL ఎక్స్‌ప్రెస్: డెలివరీ బాయ్ మీ ఇంటిని చేరుకోలేకపోయాడు. రూ. 10 ఫీజు చెల్లించండి లేదంటే 24 గంటల్లో పార్శిల్ నాశనం చేయబడుతుంది: http://dhl-urgent-redeliver.info.example",
+        "explanation": "కొరియర్ సంస్థలు పార్శిల్‌ను నాశనం చేస్తామని బెదిరించవు.",
+        "ruleTip": "అనుమానాస్పద .info లింకులను ఎప్పుడూ నమ్మవద్దు."
+      },
+      "kn": {
+        "message": "DHL ಎಕ್ಸ್‌ಪ್ರೆಸ್: ಡೋರ್‌ಬೆಲ್ ತಲುಪಲು ಸಾಧ್ಯವಾಗಿಲ್ಲ. ರೂ 10 ಮರು-ವೇಳಾಪಟ್ಟಿ ಶುಲ್ಕ ಪಾವತಿಸಿ, ಇಲ್ಲವಾದರೆ 24 ಗಂಟೆಯಲ್ಲಿ ಪಾರ್ಸಲ್ ನಾಶಪಡಿಸಲಾಗುವುದು: http://dhl-urgent-redeliver.info.example",
+        "explanation": "ಕೊರಿಯರ್ ಸಂಸ್ಥೆಗಳು ಪಾರ್ಸಲ್ ನಾಶಪಡಿಸುವುದಾಗಿ ಬೆದರಿಸುವುದಿಲ್ಲ.",
+        "ruleTip": "ಇಂತಹ ಬೆದರಿಕೆ ಲಿಂಕ್‌ಗಳನ್ನು ಕ್ಲಿಕ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "DHL எக்ஸ்பிரஸ்: உங்கள் வீட்டை அடைய முடியவில்லை. ரூ. 10 கட்டணம் செலுத்தாவிட்டால் 24 மணி நேரத்தில் பார்சல் அழிக்கப்படும்: http://dhl-urgent-redeliver.info.example",
+        "explanation": "கூரியர் நிறுவனங்கள் பார்சலை அழிப்பதாக மிரட்டாது.",
+        "ruleTip": "இத்தகைய போலி .info இணைப்புகளை தொடாதீர்கள்."
+      },
+      "ml": {
+        "message": "ഡിഎച്ച്എൽ എക്സ്പ്രസ്സ്: പാഴ്സൽ എത്തിക്കാൻ കഴിഞ്ഞില്ല. 10 രൂപ അടയ്ക്കാതിരുന്നാൽ 24 മണിക്കൂറിനുള്ളിൽ പാഴ്സൽ നശിപ്പിക്കും: http://dhl-urgent-redeliver.info.example",
+        "explanation": "പാഴ്സൽ നശിപ്പിക്കുമെന്ന് കൊറിയർ കമ്പനികൾ ഭീഷണിപ്പെടുത്തില്ല.",
+        "ruleTip": "വ്യാജ ലിങ്കുകളിൽ പണം അടയ്ക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-26",
+    "category": "courier_delivery",
+    "sender": "AD-DELHIV",
+    "message": "Delhivery: Shipment 78XXXXXX91 for your order from BigBasket has arrived at local hub Bangalore-South. Expected delivery today by 6 PM.",
+    "isReal": true,
+    "explanation": "Genuine status alert from verified Delhivery sender providing merchant name (BigBasket) and tracking ID without phishing links.",
+    "ruleTip": "Notice the trusted sender header AD-DELHIV matching the courier company name.",
+    "translations": {
+      "hi": {
+        "message": "डेल्हीवरी: बिगबास्केट से आपके ऑर्डर का पार्सल 78XXXXXX91 स्थानीय केंद्र पर पहुंच गया है। आज शाम 6 बजे तक डिलीवरी की उम्मीद है।",
+        "explanation": "यह डेल्हीवरी का वास्तविक संदेश है जिसमें दुकानदार का नाम और सही ट्रैकिंग आईडी है।",
+        "ruleTip": "असली संदेशों में भेजने वाले का नाम (हेडर) और मर्चेंट का नाम सही होता है।"
+      },
+      "te": {
+        "message": "Delhivery: బిగ్‌బాస్కెట్ నుండి మీ ఆర్డర్ పార్శిల్ 78XXXXXX91 స్థానిక కేంద్రానికి చేరుకుంది. ఈరోజు సాయంత్రం 6 గంటలకు డెలివరీ అవుతుంది.",
+        "explanation": "ఇది నిజమైన డెలివరీ సమాచారం.",
+        "ruleTip": "అధికారిక హెడర్ AD-DELHIV ని గమనించండి."
+      },
+      "kn": {
+        "message": "Delhivery: ಬಿಗ್‌ಬಾಸ್ಕೆಟ್‌ನಿಂದ ನಿಮ್ಮ ಆರ್ಡರ್ ಸ್ಥಳೀಯ ಹಬ್ ತಲುಪಿದೆ. ಇಂದು ಸಂಜೆ 6 ಗಂಟೆಗೆ ಡೆಲಿವರಿ ನಿರೀಕ್ಷಿಸಲಾಗಿದೆ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಕೊರಿಯರ್ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಸಂದೇಶದಲ್ಲಿ ವಿಶ್ವಾಸಾರ್ಹ ವಿವರಗಳಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "Delhivery: பிக்பாஸ்கெட் ஆர்டர் உள்ளூர் மையத்தை வந்தடைந்தது. இன்று மாலை 6 மணிக்குள் டெலிவரி செய்யப்படும்.",
+        "explanation": "இது முறையான டெலிவரி தகவல்.",
+        "ruleTip": "நம்பகமான நிறுவனத்தின் பெயரை கவனியுங்கள்."
+      },
+      "ml": {
+        "message": "ഡെൽഹിവെറി: ബിഗ്ബാസ്കറ്റ് ഓർഡർ ലോക്കൽ ഹബ്ബിൽ എത്തി. ഇന്ന് വൈകുന്നേരം 6 മണിക്ക് മുൻപ് ലഭിക്കും.",
+        "explanation": "ഇത് യഥാർത്ഥ ഡെലിവറി സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക അറിയിപ്പുകളെ തിരിച്ചറിയുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-27",
+    "category": "courier_delivery",
+    "sender": "SMS from 98450-XXXXX",
+    "message": "Customs Clearance Notice: International gift box sent from London is held at Delhi Airport. Pay Customs Duty Rs 3,450 to Google Pay number 98XXXXXX45 to clear customs.",
+    "isReal": false,
+    "explanation": "Indian Customs never asks you to pay duty to personal Google Pay numbers.",
+    "ruleTip": "Customs duty is never paid to individual phone numbers on Google Pay or PhonePe.",
+    "translations": {
+      "hi": {
+        "message": "सीमा शुल्क विभाग: लंदन से आया आपका उपहार पार्सल दिल्ली एयरपोर्ट पर रुका है। इसे छुड़ाने के लिए 3,450 रुपये कस्टम ड्यूटी इस गूगल पे नंबर 98XXXXXX45 पर भेजें।",
+        "explanation": "कस्टम विभाग कभी किसी व्यक्तिगत फोन नंबर पर गूगल पे से टैक्स नहीं मांगता।",
+        "ruleTip": "कस्टम ड्यूटी कभी भी किसी फोन नंबर पर यूपीआई या गूगल पे से नहीं भरी जाती।"
+      },
+      "te": {
+        "message": "కస్టమ్స్ నోటీసు: లండన్ నుండి వచ్చిన గిఫ్ట్ బాక్స్ ఢిల్లీ విమానాశ్రయంలో ఆగింది. కస్టమ్స్ డ్యూటీ రూ. 3,450 ఈ Google Pay నంబర్ 98XXXXXX45 కి పంపండి.",
+        "explanation": "కస్టమ్స్ అధికారులు వ్యక్తిగత Google Pay నంబర్లకు పన్నులు కట్టమని ఎప్పుడూ అడగరు.",
+        "ruleTip": "కస్టమ్స్ డ్యూటీని ఎవరికీ ఫోన్ నంబర్లపై చెల్లించవద్దు."
+      },
+      "kn": {
+        "message": "ಕಸ್ಟಮ್ಸ್ ನೋಟಿಸ್: ಲಂಡನ್‌ನಿಂದ ಬಂದ ಉಡುಗೊರೆ ಪಾರ್ಸಲ್ ದೆಹಲಿ ವಿಮಾನ ನಿಲ್ದಾಣದಲ್ಲಿದೆ. ರೂ 3,450 ಕಸ್ಟಮ್ಸ್ ತೆರಿಗೆಯನ್ನು Google Pay ನಂಬರ್ 98XXXXXX45 ಗೆ ಹಾಕಿ.",
+        "explanation": "ಕಸ್ಟಮ್ಸ್ ಇಲಾಖೆ ವೈಯಕ್ತಿಕ Google Pay ನಂಬರ್‌ಗೆ ತೆರಿಗೆ ಕಟ್ಟಲು ಎಂದಿಗೂ ಹೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಯಾವುದೇ ಪಾರ್ಸಲ್‌ಗೆ ವೈಯಕ್ತಿಕ ನಂಬರ್‌ಗೆ ತೆರಿಗೆ ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "சுங்கத்துறை அறிவிப்பு: லண்டனிலிருந்து வந்த பரிசு பார்சல் டெல்லி விமான நிலையத்தில் உள்ளது. சுங்க வரி ரூ. 3,450 ஐ Google Pay 98XXXXXX45 க்கு செலுத்தவும்.",
+        "explanation": "சுங்கத்துறை ஒருபோதும் தனிநபர் Google Pay எண்களுக்கு வரி கேட்காது.",
+        "ruleTip": "தனிநபர் எண்களுக்கு சுங்க வரி செலுத்தாதீர்கள்."
+      },
+      "ml": {
+        "message": "കസ്റ്റംസ് നോട്ടീസ്: ലണ്ടനിൽ നിന്നുള്ള ഗിഫ്റ്റ് ബോക്സ് ഡൽഹി എയർപോർട്ടിൽ തടഞ്ഞുവെച്ചിരിക്കുന്നു. കസ്റ്റംസ് ഡ്യൂട്ടി 3,450 രൂപ ഗൂഗിൾ പേ 98XXXXXX45 ലേക്ക് അയക്കുക.",
+        "explanation": "കസ്റ്റംസ് നികുതി വ്യക്തിഗത ഫോൺ നമ്പറുകളിലേക്ക് ചോദിക്കാറില്ല.",
+        "ruleTip": "കസ്റ്റംസ് ഡ്യൂട്ടി വ്യക്തികൾക്ക് അയച്ചു കൊടുക്കരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-28",
+    "category": "courier_delivery",
+    "sender": "AX-DTDCIN",
+    "message": "DTDC Courier: Consignment B89104829 successfully delivered to Security Guard / Gate on 04-Dec at 02:30 PM. Thank you for choosing DTDC.",
+    "isReal": true,
+    "explanation": "Standard post-delivery confirmation notice stating time, consignment number, and recipient drop location without soliciting money or personal data.",
+    "ruleTip": "Informational post-delivery confirmations that ask for nothing are genuine.",
+    "translations": {
+      "hi": {
+        "message": "डीटीडीसी कूरियर: पार्सल B89104829 आज 02:30 बजे सुरक्षा गार्ड/गेट पर सफलतापूर्वक डिलीवर कर दिया गया है। धन्यवाद।",
+        "explanation": "यह वास्तविक डिलीवरी पुष्टि संदेश है जो सिर्फ सूचना दे रहा है और कोई पैसा या लिंक नहीं मांग रहा।",
+        "ruleTip": "जो संदेश केवल सामान पहुंचने की सूचना देते हैं और कुछ नहीं मांगते, वे असली होते हैं।"
+      },
+      "te": {
+        "message": "DTDC కొరియర్: పార్శిల్ B89104829 సెక్యూరిటీ గార్డు వద్ద విజయవంతంగా డెలివరీ చేయబడింది. ధన్యవాదాలు.",
+        "explanation": "ఇది నిజమైన డెలివరీ కన్ఫర్మేషన్ సందేశం.",
+        "ruleTip": "ఎలాంటి డబ్బులు లేదా లింకులు అడగని సమాచార సందేశాలు సురక్షితమైనవి."
+      },
+      "kn": {
+        "message": "DTDC ಕೊರಿಯರ್: ನಿಮ್ಮ ಪಾರ್ಸಲ್ B89104829 ಅನ್ನು ಗೇಟ್ ಸೆಕ್ಯುರಿಟಿ ಗಾರ್ಡ್ ಬಳಿ ತಲುಪಿಸಲಾಗಿದೆ. ಧನ್ಯವಾದಗಳು.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಡೆಲಿವರಿ ದೃಢೀಕರಣ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಯಾವುದೇ ಲಿಂಕ್ ಅಥವಾ ಹಣ ಕೇಳದ ಮಾಹಿತಿ ಸಂದೇಶಗಳು ನೈಜವಾಗಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "DTDC கூரியர்: பார்சல் B89104829 பாதுகாப்பு காவலரிடம் ஒப்படைக்கப்பட்டது. நன்றி.",
+        "explanation": "இது முறையான தகவல் செய்தி.",
+        "ruleTip": "பணம் எதுவும் கேட்காத தகவல்கள் பாதுகாப்பானவை."
+      },
+      "ml": {
+        "message": "ഡിടിഡിസി കൊറിയർ: പാഴ്സൽ B89104829 സെക്യൂരിറ്റി ഗാർഡിന് കൈമാറി. നന്ദി.",
+        "explanation": "ഇത് യഥാർത്ഥ ഡെലിവറി സ്ഥിരീകരണ സന്ദേശമാണ്.",
+        "ruleTip": "പണം ചോദിക്കാത്ത വിവര സന്ദേശങ്ങൾ സുരക്ഷിതമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-29",
+    "category": "electricity_bills",
+    "sender": "DM-BESCOM",
+    "message": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM because your previous bill was not updated. Call Electricity Officer immediately at 91XXXXXX89.",
+    "isReal": false,
+    "explanation": "Electricity boards never disconnect power overnight without official postal notices, nor do they give personal mobile numbers for payment.",
+    "ruleTip": "Always pay utility bills only through official apps or physical bill counters.",
+    "translations": {
+      "hi": {
+        "message": "प्रिय उपभोक्ता, पिछला बिल जमा न होने के कारण आज रात 9:30 बजे बिजली काट दी जाएगी। तुरंत बिजली अधिकारी 91XXXXXX89 पर कॉल करें।",
+        "explanation": "बिजली विभाग रात में बिजली काटने की धमकी नहीं देता और न ही निजी मोबाइल नंबर देता है।",
+        "ruleTip": "बिजली बिल हमेशा आधिकारिक ऐप या सरकारी काउंटर पर ही भरें।"
+      },
+      "te": {
+        "message": "పాత బిల్లు అప్‌డేట్ కానందున ఈ రాత్రి 9:30 గంటలకు మీ విద్యుత్ కనెక్షన్ కట్ చేయబడుతుంది. వెంటనే అధికారిని 91XXXXXX89 లో సంప్రదించండి.",
+        "explanation": "విద్యుత్ శాఖ ఎప్పుడూ రాత్రిపూట కనెక్షన్ కట్ చేస్తామని మెసేజ్ చేయదు.",
+        "ruleTip": "కరెంట్ బిల్లులను ఎల్లప్పుడూ అధికారిక యాప్‌లలో మాత్రమే చెల్లించండి."
+      },
+      "kn": {
+        "message": "ಹಿಂದಿನ ಬಿಲ್ ಪಾವತಿಯಾಗದ ಕಾರಣ ಇಂದು ರಾತ್ರಿ 9:30 ಕ್ಕೆ ವಿದ್ಯುತ್ ಕಡಿತಗೊಳಿಸಲಾಗುವುದು. ಅಧಿಕಾರಿ 91XXXXXX89 ಗೆ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ವಿದ್ಯುತ್ ಮಂಡಳಿ ರಾತ್ರಿ ಕರೆಂಟ್ ಕಟ್ ಮಾಡುವುದಾಗಿ ಬೆದರಿಸುವುದಿಲ್ಲ.",
+        "ruleTip": "ಬಿಲ್‌ಗಳನ್ನು ಯಾವಾಗಲೂ ಅಧಿಕೃತ ಆ್ಯಪ್ ಅಥವಾ ಕಚೇರಿಗಳಲ್ಲಿ ಮಾತ್ರ ಪಾವತಿಸಿ."
+      },
+      "ta": {
+        "message": "முந்தைய பில் கட்டாததால் இன்று இரவு 9:30 மணிக்கு மின்சாரம் துண்டிக்கப்படும். மின் அதிகாரியை 91XXXXXX89 என்ற எண்ணில் உடனே அழைக்கவும்.",
+        "explanation": "மின்சார வாரியம் இரவில் மின்சாரத்தை துண்டிப்பதாக அச்சுறுத்தாது.",
+        "ruleTip": "எப்போதும் அதிகாரப்பூர்வ அரசு செயலிகளில் மட்டுமே பில் செலுத்துங்கள்."
+      },
+      "ml": {
+        "message": "മുൻപത്തെ ബിൽ അടയ്ക്കാത്തതിനാൽ ഇന്ന് രാത്രി 9:30 ന് വൈദ്യുതി വിച്ഛേദിക്കും. ഉദ്യോഗസ്ഥനെ 91XXXXXX89 എന്ന നമ്പറിൽ ഉടൻ വിളിക്കുക.",
+        "explanation": "വൈദ്യുതി ബോർഡ് രാത്രിയിൽ വൈദ്യുതി വിച്ഛേദിക്കുമെന്ന് ഭീഷണിപ്പെടുത്തില്ല.",
+        "ruleTip": "വൈദ്യുതി ബില്ലുകൾ എപ്പോഴും ഔദ്യോഗിക ആപ്പുകൾ വഴി മാത്രം അടയ്ക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-30",
+    "category": "electricity_bills",
+    "sender": "SMS from 99887-XXXXX",
+    "message": "Indane Gas: Your LPG cylinder subsidy will be terminated due to non-KYC. Download and install IndaneKYC.apk from http://indane-lpg-update.live.example to link Aadhaar.",
+    "isReal": false,
+    "explanation": "Downloading .apk files from SMS links installs dangerous Trojan malware on Android phones that intercepts your SMS OTPs.",
+    "ruleTip": "NEVER download or install .apk files received via SMS or WhatsApp.",
+    "translations": {
+      "hi": {
+        "message": "इंडेन गैस: ई-केवाईसी न होने पर आपकी गैस सब्सिडी बंद हो जाएगी। आधार लिंक करने के लिए http://indane-lpg-update.live.example से IndaneKYC.apk डाउनलोड करें।",
+        "explanation": "एसएमएस से .apk फाइल डाउनलोड करने से फोन में खतरनाक वायरस आ जाता है जो आपके बैंक ओटीपी चुराता है।",
+        "ruleTip": "एसएमएस या व्हाट्सएप पर आई .apk फाइल को कभी भी इंस्टॉल न करें।"
+      },
+      "te": {
+        "message": "ఇండేన్ గ్యాస్: KYC లేనందున గ్యాస్ సబ్సిడీ నిలిపివేయబడుతుంది. ఆధార్ లింక్ చేయడానికి IndaneKYC.apk ని ఇన్‌స్టాల్ చేయండి.",
+        "explanation": ".apk ఫైల్స్ డౌన్‌లోడ్ చేస్తే మీ ఫోన్‌లో వైరస్ వచ్చి బ్యాంక్ OTP లు దొంగిలించబడతాయి.",
+        "ruleTip": "SMS లేదా వాట్సాప్‌లో వచ్చే .apk ఫైళ్లను ఎప్పుడూ ఇన్‌స్టాల్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "ಇಂಡೇನ್ ಗ್ಯಾಸ್: ಸಬ್ಸಿಡಿ ರದ್ದಾಗುವುದನ್ನು ತಪ್ಪಿಸಲು IndaneKYC.apk ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ ಆಧಾರ್ ಲಿಂಕ್ ಮಾಡಿ.",
+        "explanation": ".apk ಫೈಲ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದರೆ ಫೋನ್‌ಗೆ ವೈರಸ್ ಬರುತ್ತದೆ ಮತ್ತು OTP ಕದಿಯಲ್ಪಡುತ್ತದೆ.",
+        "ruleTip": "SMS ಅಥವಾ WhatsApp ನಲ್ಲಿ ಬರುವ .apk ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "இண்டேன் கேஸ்: மானியம் ரத்தாகாமல் இருக்க IndaneKYC.apk செயலியை பதிவிறக்கம் செய்து ஆதார் இணைக்கவும்.",
+        "explanation": ".apk கோப்புகள் உங்கள் வங்கி OTP ஐ திருடும் வைரஸ்களைக் கொண்டுள்ளன.",
+        "ruleTip": "SMS மூலம் வரும் .apk செயலிகளை ஒருபோதும் நிறுவ வேண்டாம்."
+      },
+      "ml": {
+        "message": "ഇൻഡെയ്ൻ ഗ്യാസ്: സബ്‌സിഡി മുടങ്ങാതിരിക്കാൻ IndaneKYC.apk ഇൻസ്റ്റാൾ ചെയ്ത് ആധാർ ലിങ്ക് ചെയ്യുക.",
+        "explanation": ".apk ഫയലുകൾ ഫോണിൽ വൈറസ് കയറ്റി ബാങ്ക് ഒടിപി ചോർത്താൻ ഇടയാക്കും.",
+        "ruleTip": "എസ്എംഎസ് വഴി വരുന്ന .apk ഫയലുകൾ ഒരിക്കലും ഇൻസ്റ്റാൾ ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-31",
+    "category": "electricity_bills",
+    "sender": "AD-BESCOM",
+    "message": "BESCOM: Bill generated for Account ID 84920194 for Nov-2026. Bill Amt: Rs 640.00. Due Date: 18-Dec-2026. Pay online at bescom.karnataka.gov.in or BangaloreOne counters.",
+    "isReal": true,
+    "explanation": "This is a legitimate utility bill generation notification specifying account ID, due date, and directing to the official government portal karnataka.gov.in.",
+    "ruleTip": "Look for official government domains ending with .gov.in for state utilities.",
+    "translations": {
+      "hi": {
+        "message": "बेसकॉम: खाता 84920194 हेतु नवंबर-2026 का बिल जारी हुआ। राशि: 640 रुपये। अंतिम तिथि: 18-दिसंबर। bescom.karnataka.gov.in पर भुगतान करें।",
+        "explanation": "यह बिजली विभाग का प्रामाणिक बिल संदेश है जो आधिकारिक सरकारी पोर्टल karnataka.gov.in पर जाने को कह रहा है।",
+        "ruleTip": "सरकारी बिजली बोर्ड हमेशा .gov.in पते का उपयोग करते हैं।"
+      },
+      "te": {
+        "message": "BESCOM: ఖాతా 84920194 కి రూ. 640 బిల్లు వచ్చింది. చెల్లించడానికి ఆఖరు తేదీ 18-డిసెంబర్. bescom.karnataka.gov.in లో చెల్లించండి.",
+        "explanation": "ఇది అధికారిక ప్రభుత్వ పోర్టల్ karnataka.gov.in తో కూడిన నిజమైన బిల్లు హెచ్చరిక.",
+        "ruleTip": "రాష్ట్ర ప్రభుత్వ యుటిలిటీల కోసం .gov.in డొమైన్‌లను గమనించండి."
+      },
+      "kn": {
+        "message": "ಬೆಸ್ಕಾಂ: ಖಾತೆ 84920194 ಗೆ ನವೆಂಬರ್ ಬಿಲ್ ರೂ 640 ಬಂದಿದೆ. ಪಾವತಿಸಲು ಕೊನೆ ದಿನ 18-ಡಿಸೆಂಬರ್. bescom.karnataka.gov.in ನಲ್ಲಿ ಪಾವತಿಸಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ karnataka.gov.in ಒಳಗೊಂಡಿರುವ ನೈಜ ವಿದ್ಯುತ್ ಬಿಲ್ ಸಂದೇಶ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ಗಳು .gov.in ನಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "BESCOM: கணக்கு 84920194 க்கான மின்கட்டணம் ரூ. 640. கடைசி தேதி 18-டிசம்பர். bescom.karnataka.gov.in இல் செலுத்தவும்.",
+        "explanation": "இது முறையான மின்வாரிய தகவல் செய்தி.",
+        "ruleTip": "அரசு இணையதளங்கள் எப்போதும் .gov.in என்ற முகவரியைக் கொண்டிருக்கும்."
+      },
+      "ml": {
+        "message": "ബെസ്കോം: അക്കൗണ്ട് 84920194 ലെ കറന്റ് ബിൽ 640 രൂപ. അടയ്ക്കാനുള്ള തീയതി 18-ഡിസംബർ. bescom.karnataka.gov.in ൽ അടയ്ക്കുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക ഗവൺമെന്റ് പോർട്ടൽ ലിങ്കുള്ള യഥാർത്ഥ ബിൽ സന്ദേശമാണ്.",
+        "ruleTip": ".gov.in ഡൊമെയ്‌നുകൾ ഔദ്യോഗികമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-32",
+    "category": "electricity_bills",
+    "sender": "SMS from 93411-XXXXX",
+    "message": "Electricity bill paid successfully Rs 1,450. However Rs 1,450 was charged twice by server error. To claim refund of duplicate payment tap: http://bijli-bill-refund.site.example",
+    "isReal": false,
+    "explanation": "Duplicate electricity payments are automatically adjusted in your next bill without clicking refund links.",
+    "ruleTip": "Duplicate utility payments are always adjusted in the next bill automatically.",
+    "translations": {
+      "hi": {
+        "message": "बिजली बिल भुगतान 1,450 रुपये सफल। तकनीकी खराबी से 1,450 रुपये दो बार कट गए। अतिरिक्त पैसे वापस पाने के लिए टैप करें: http://bijli-bill-refund.site.example",
+        "explanation": "दोबारा पैसे कटने पर रिफंड का झांसा देकर बैंक खाली किया जाता है।",
+        "ruleTip": "बिजली के अतिरिक्त पैसे अगले महीने के बिल में खुद ही कम हो जाते हैं।"
+      },
+      "te": {
+        "message": "కరెంట్ బిల్లు రెండుసార్లు కట్ అయింది. అదనపు డబ్బును రీఫండ్ పొందడానికి http://bijli-bill-refund.site.example పై క్లిక్ చేయండి.",
+        "explanation": "రీఫండ్ పేరుతో వచ్చే లింకులు ఖాతాలోని డబ్బును కాజేయడానికి ఉద్దేశించినవి.",
+        "ruleTip": "అదనంగా కట్టిన కరెంట్ బిల్లు ఎప్పుడూ వచ్చే నెల బిల్లులో సర్దుబాటు చేయబడుతుంది."
+      },
+      "kn": {
+        "message": "ವಿದ್ಯುತ್ ಬಿಲ್ ಎರಡು ಬಾರಿ ಕಡಿತವಾಗಿದೆ. ಹೆಚ್ಚುವರಿ ಹಣ ಮರಳಿ ಪಡೆಯಲು http://bijli-bill-refund.site.example ಒತ್ತಿ.",
+        "explanation": "ರೀಫಂಡ್ ಲಿಂಕ್‌ಗಳು ಖಾತೆಯ ಹಣ ಕದಿಯುವ ಬಲೆಗಳಾಗಿವೆ.",
+        "ruleTip": "ಹೆಚ್ಚುವರಿ ಪಾವತಿಸಿದ ಬಿಲ್ ಮುಂದಿನ ತಿಂಗಳ ಬಿಲ್‌ನಲ್ಲಿ ತಾನಾಗಿಯೇ ಹೊಂದಾಣಿಕೆಯಾಗುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "மின்கட்டணம் தவறுதலாக இரண்டு முறை எடுக்கப்பட்டது. பணத்தை திரும்ப பெற http://bijli-bill-refund.site.example ஐ அழுத்தவும்.",
+        "explanation": "ரீஃபண்ட் என்ற பெயரில் வரும் போலி வலைத்தளம்.",
+        "ruleTip": "கூடுதலாக செலுத்திய தொகை அடுத்த மாத பில்லில் தானாக சரிசெய்யப்படும்."
+      },
+      "ml": {
+        "message": "വൈദ്യുതി ബിൽ രണ്ടുതവണ അടയ്ക്കപ്പെട്ടു. പണം തിരികെ ലഭിക്കാൻ http://bijli-bill-refund.site.example സന്ദർശിക്കുക.",
+        "explanation": "റീഫണ്ട് തട്ടിപ്പാണിത്.",
+        "ruleTip": "അധികമായി അടച്ച തുക അടുത്ത മാസത്തെ ബില്ലിൽ തനിയെ കുറവു ചെയ്യും."
+      }
+    }
+  },
+  {
+    "id": "quiz-33",
+    "category": "electricity_bills",
+    "sender": "AD-MAHADIS",
+    "message": "MSEDCL: Receipt for Consumer No 019XXXXX02. Payment of INR 890.00 received on 02-Dec via BBPS. Transaction ID: BBPS90184910. Thank you.",
+    "isReal": true,
+    "explanation": "Authentic receipt confirmation for a bill paid via Bharat Bill Payment System (BBPS) showing payment amount, consumer number, and transaction reference.",
+    "ruleTip": "BBPS transaction receipts confirming completed payments are safe informational notices.",
+    "translations": {
+      "hi": {
+        "message": "एमएसईडीसीएल: उपभोक्ता संख्या 019XXXXX02 हेतु बीबीपीएस (BBPS) से 890.00 रुपये का भुगतान प्राप्त हुआ। लेनदेन आईडी: BBPS90184910। धन्यवाद।",
+        "explanation": "यह बीबीपीएस द्वारा बिल भुगतान की प्रामाणिक रसीद सूचना है।",
+        "ruleTip": "सफल भुगतान की पुष्टि करने वाले रसीद संदेश सुरक्षित होते हैं।"
+      },
+      "te": {
+        "message": "MSEDCL: వినియోగదారు నంబర్ 019XXXXX02 కి BBPS ద్వారా రూ. 890 చెల్లింపు అందింది. ధన్యవాదాలు.",
+        "explanation": "ఇది అధికారిక బిల్లు రసీదు సందేశం.",
+        "ruleTip": "BBPS లావాదేవీ రసీదులు సురక్షితమైనవి."
+      },
+      "kn": {
+        "message": "MSEDCL: BBPS ಮೂಲಕ ರೂ 890 ಪಾವತಿಯಾಗಿದೆ. ರಸೀದಿ ಸಂಖ್ಯೆ BBPS90184910. ಧನ್ಯವಾದಗಳು.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಬಿಲ್ ಪಾವತಿ ರಸೀದಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಬಿಲ್ ಪಾವತಿಯ ದೃಢೀಕರಣ ಸಂದೇಶಗಳು ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "MSEDCL: BBPS மூலம் ரூ. 890 பில் தொகை பெறப்பட்டது. நன்றி.",
+        "explanation": "இது முறையான பில் ரசீது தகவல்.",
+        "ruleTip": "பணம் செலுத்தியதை உறுதிப்படுத்தும் ரசீதுகள் பாதுகாப்பானவை."
+      },
+      "ml": {
+        "message": "MSEDCL: BBPS വഴി 890 രൂപ ബിൽ തുക ലഭിച്ചു. നന്ദി.",
+        "explanation": "ഇത് യഥാർത്ഥ ബിൽ രസീത് സന്ദേശമാണ്.",
+        "ruleTip": "പേയ്‌മെന്റ് രസീത് സന്ദേശങ്ങൾ സുരക്ഷിതമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-34",
+    "category": "electricity_bills",
+    "sender": "AD-IGLCNG",
+    "message": "Indraprastha Gas Limited: Bill for BP No 90184910 for billing cycle Nov-2026 is Rs 520.00. Due date: 20-Dec-2026. Pay safely at iglonline.net or via authorized BBPS apps.",
+    "isReal": true,
+    "explanation": "Legitimate piped gas utility bill alert showing exact billing period, business partner ID, and authorized BBPS channels without demanding instant transfers.",
+    "ruleTip": "Authentic utility bills state a clear due date and direct to official portals or BBPS.",
+    "translations": {
+      "hi": {
+        "message": "इंद्रप्रस्थ गैस: बीपी नंबर 90184910 का बिल 520 रुपये है। अंतिम तिथि: 20-दिसंबर। iglonline.net या बीबीपीएस से भुगतान करें।",
+        "explanation": "यह गैस का वास्तविक बिल है जिसमें सही बिलिंग अवधि और बीबीपीएस का विकल्प दिया गया है।",
+        "ruleTip": "असली बिल में अंतिम तिथि और भुगतान के सही तरीके बताए जाते हैं।"
+      },
+      "te": {
+        "message": "ఇంద్రప్రస్థ గ్యాస్: నవంబర్ బిల్లు రూ. 520. చెల్లించడానికి ఆఖరు తేదీ డిసెంబర్ 20. iglonline.net లో చెల్లించండి.",
+        "explanation": "ఇది నిజమైన గ్యాస్ బిల్లు సమాచారం.",
+        "ruleTip": "అధికారిక బిల్లులు స్పష్టమైన గడువు తేదీని ఇస్తాయి."
+      },
+      "kn": {
+        "message": "ಇಂದ್ರಪ್ರಸ್ಥ ಗ್ಯಾಸ್: ನವೆಂಬರ್ ಬಿಲ್ ಮೊತ್ತ ರೂ 520. ಪಾವತಿಸಲು ಕೊನೆಯ ದಿನ 20-ಡಿಸೆಂಬರ್. iglonline.net ನಲ್ಲಿ ಪಾವತಿಸಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಗ್ಯಾಸ್ ಬಿಲ್ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಬಿಲ್‌ಗಳಲ್ಲಿ ಸ್ಪಷ್ಟ ದಿನಾಂಕವಿರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "இந்திரபிரஸ்தா கேஸ்: நவம்பர் மாத பில் ரூ. 520. கடைசி தேதி 20-டிசம்பர். iglonline.net இல் செலுத்தவும்.",
+        "explanation": "இது முறையான எரிவாயு பில் தகவல்.",
+        "ruleTip": "உண்மையான பில்லில் கடைசி தேதி இருக்கும்."
+      },
+      "ml": {
+        "message": "ഇന്ദ്രപ്രസ്ഥ ഗ്യാസ്: നവംബർ ബിൽ 520 രൂപ. അടയ്ക്കാനുള്ള തീയതി 20-ഡിസംബർ. iglonline.net ൽ അടയ്ക്കുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ഗ്യാസ് ബിൽ സന്ദേശമാണ്.",
+        "ruleTip": "യഥാർത്ഥ ബില്ലുകൾ കൃത്യമായ തീയതി നൽകുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-35",
+    "category": "qr_scams",
+    "sender": "WhatsApp Call from unknown profile with State Emblem",
+    "message": "Officer from State Electricity Board: Sir, your smart meter has faulty software. Open your Google Pay app and scan our QR code so we can recalibrate your meter online.",
+    "isReal": false,
+    "explanation": "Electricity smart meters are never repaired or updated by scanning a QR code on Google Pay.",
+    "ruleTip": "Scanning a QR code on PhonePe or GPay only does ONE thing: sends out your money.",
+    "translations": {
+      "hi": {
+        "message": "बिजली बोर्ड अधिकारी: सर, आपके स्मार्ट मीटर का सॉफ्टवेयर खराब है। ऑनलाइन सुधारने के लिए गूगल पे खोलें और हमारा क्यूआर कोड स्कैन करें।",
+        "explanation": "मीटर बिजली का उपकरण है, वह गूगल पे में क्यूआर कोड स्कैन करने से कभी ठीक नहीं होता।",
+        "ruleTip": "गूगल पे या फोनपे पर क्यूआर कोड स्कैन करने से सिर्फ आपके खाते से पैसे कटते हैं।"
+      },
+      "te": {
+        "message": "కరెంట్ ఆఫీసర్: మీ స్మార్ట్ మీటర్ సాఫ్ట్‌వేర్ పాడైంది. ఆన్‌లైన్‌లో సరిచేయడానికి Google Pay లో QR కోడ్ స్కాన్ చేయండి.",
+        "explanation": "QR కోడ్ స్కాన్ చేస్తే మీ ఖాతా నుండి డబ్బు పోతుంది తప్ప మీటర్ బాగుపడదు.",
+        "ruleTip": "QR కోడ్ స్కాన్ చేయడం అంటే ఎల్లప్పుడూ డబ్బు పంపడమే."
+      },
+      "kn": {
+        "message": "ವಿದ್ಯುತ್ ಅಧಿಕಾರಿ: ನಿಮ್ಮ ಸ್ಮಾರ್ಟ್ ಮೀಟರ್ ಸರಿಪಡಿಸಲು Google Pay ತೆರೆದು ನಮ್ಮ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+        "explanation": "ಮೀಟರ್ ಸರಿಪಡಿಸಲು QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡುವ ಅವಶ್ಯಕತೆ ಇಲ್ಲ.",
+        "ruleTip": "QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿದರೆ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಹೋಗುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "மின் அதிகாரி: உங்கள் ஸ்மார்ட் மீட்டரை சரிசெய்ய Google Pay இல் எங்கள் QR குறியீட்டை ஸ்கேன் செய்யவும்.",
+        "explanation": "QR குறியீட்டை ஸ்கேன் செய்வது உங்கள் பணத்தை பறிக்கும் சூழ்ச்சி.",
+        "ruleTip": "QR குறியீட்டை ஸ்கேன் செய்வது பணத்தை அனுப்ப மட்டுமே."
+      },
+      "ml": {
+        "message": "സ്മാർട്ട് മീറ്റർ ശരിയാക്കാൻ Google Pay തുറന്ന് ഞങ്ങളുടെ QR കോഡ് സ്കാൻ ചെയ്യുക.",
+        "explanation": "QR കോഡ് സ്കാൻ ചെയ്താൽ പണം നഷ്ടപ്പെടും.",
+        "ruleTip": "QR കോഡ് സ്കാൻ ചെയ്യുന്നത് പണം അയക്കാൻ മാത്രമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-36",
+    "category": "job_offers",
+    "sender": "Telegram Message from HR Team",
+    "message": "Work from Home Part-Time Job: Earn Rs 3,000 to Rs 8,000 daily simply by liking YouTube videos and rating hotels on Google Maps. No experience needed. Join Telegram channel: t-me-demo.example/easy-earn-india",
+    "isReal": false,
+    "explanation": "Task scams pay small amounts first to build trust, then steal large deposits from you.",
+    "ruleTip": "No legitimate company pays Rs 5,000 a day to click 'Like' on YouTube videos.",
+    "translations": {
+      "hi": {
+        "message": "वर्क फ्रॉम होम: यूट्यूब वीडियो लाइक करके और होटल को रेटिंग देकर रोजाना 3,000 से 8,000 रुपये कमाएं। किसी अनुभव की जरूरत नहीं। टेलीग्राम से जुड़ें।",
+        "explanation": "यह प्रसिद्ध 'टास्क स्कैम' है।",
+        "ruleTip": "यूट्यूब वीडियो लाइक करने के लिए कोई भी असली कंपनी 5,000 रुपये रोज नहीं देती।"
+      },
+      "te": {
+        "message": "వర్క్ ఫ్రమ్ హోమ్: యూట్యూబ్ వీడియోలను లైక్ చేయడం ద్వారా రోజుకు రూ. 3,000 నుండి రూ. 8,000 సంపాదించండి. టెలిగ్రామ్ ఛానెల్‌లో చేరండి.",
+        "explanation": "ఇది 'టాస్క్ స్కామ్' — మొదట్లో చిన్న మొత్తం ఇచ్చి, తర్వాత వేలాది రూపాయలు పెట్టుబడి పెట్టించి మోసం చేస్తారు.",
+        "ruleTip": "వీడియోలను లైక్ చేసినందుకు ఎవరూ రోజుకు వేల రూపాయలు ఇవ్వరు."
+      },
+      "kn": {
+        "message": "ಮನೆಯಿಂದಲೇ ಕೆಲಸ: ಯೂಟ್ಯೂಬ್ ವೀಡಿಯೊ ಲೈಕ್ ಮಾಡುವ ಮೂಲಕ ದಿನಕ್ಕೆ ರೂ 3,000 ರಿಂದ 8,000 ಗಳಿಸಿ. ಟೆಲಿಗ್ರಾಂ ಚಾನೆಲ್ ಸೇರಿ.",
+        "explanation": "ಇದು ಕುಖ್ಯಾತ 'ಟಾಸ್ಕ್ ಸ್ಕ್ಯಾಮ್'.",
+        "ruleTip": "ವೀಡಿಯೊ ಲೈಕ್ ಮಾಡಲು ಯಾರೂ ದಿನಕ್ಕೆ ಸಾವಿರಾರು ರೂಪಾಯಿ ನೀಡುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "வீட்டிலிருந்தே வேலை: யூடியூப் வீடியோக்களை லைக் செய்து தினமும் ரூ. 3,000 முதல் 8,000 வரை சம்பாதிக்கலாம். டெலிகிராமில் இணையவும்.",
+        "explanation": "இது 'டாஸ்க் மோசடி' — முதலில் சிறு தொகை தந்து ஏமாற்றி, பின்னர் பெரும் தொகையை பறித்து விடுவார்கள்.",
+        "ruleTip": "வீடியோ லைக் செய்வதற்கு யாரும் இவ்வளவு பணம் தர மாட்டார்கள்."
+      },
+      "ml": {
+        "message": "വർക്ക് ഫ്രം ഹോം: യൂട്യൂബ് വീഡിയോകൾ ലൈക്ക് ചെയ്ത് ദിവസവും 3,000 മുതൽ 8,000 രൂപ വരെ നേടൂ. ടെലിഗ്രാമിൽ ചേരൂ.",
+        "explanation": "ഇത് ടാസ്ക് തട്ടിപ്പാണ് — തുടക്കത്തിൽ ചെറിയ തുക തന്ന് വിശ്വസിപ്പിച്ച് പിന്നീട് പണം തട്ടും.",
+        "ruleTip": "വീഡിയോ ലൈക്ക് ചെയ്യാൻ ആരും ഇത്രയും പണം നൽകില്ല."
+      }
+    }
+  },
+  {
+    "id": "quiz-37",
+    "category": "job_offers",
+    "sender": "SMS from VK-AIRIND",
+    "message": "Air India Recruitment: Selected for Ground Staff Supervisor post (Salary: Rs 45,000/month). Deposit Rs 2,800 for uniform & medical verification to proceed: http://airindia-careers.site.example",
+    "isReal": false,
+    "explanation": "Airlines and reputed companies never charge candidates money for uniforms or medical exams via random SMS links.",
+    "ruleTip": "Real job recruiters NEVER ask candidates to pay money for interviews or uniforms.",
+    "translations": {
+      "hi": {
+        "message": "एयर इंडिया भर्ती: ग्राउंड स्टाफ पद हेतु चयन हुआ (वेतन: 45,000 रुपये/माह)। वर्दी और मेडिकल जांच के लिए 2,800 रुपये जमा करें: http://airindia-careers.site.example",
+        "explanation": "एयर इंडिया कभी भी वर्दी या मेडिकल जांच के नाम पर किसी से पैसे नहीं मांगती।",
+        "ruleTip": "सच्ची कंपनियां नौकरी या इंटरव्यू के लिए कभी भी पैसे नहीं मांगतीं।"
+      },
+      "te": {
+        "message": "ఎయిర్ ఇండియా రిక్రూట్‌మెంట్: గ్రౌండ్ స్టాఫ్ ఉద్యోగానికి ఎంపికయ్యారు (జీతం: రూ. 45,000). యూనిఫాం కోసం రూ. 2,800 చెల్లించండి.",
+        "explanation": "ఎయిర్‌లైన్స్ ఎప్పుడూ యూనిఫాం లేదా మెడికల్ పేరుతో డబ్బులు అడగవు.",
+        "ruleTip": "నిజమైన ఉద్యోగాలకు ఎప్పుడూ ముందుగా డబ్బులు కట్టాల్సిన అవసరం లేదు."
+      },
+      "kn": {
+        "message": "ಏರ್ ಇಂಡಿಯಾ ಉದ್ಯೋಗ: ಗ್ರೌಂಡ್ ಸ್ಟಾಫ್ ಕೆಲಸಕ್ಕೆ ಆಯ್ಕೆಯಾಗಿದ್ದೀರಿ (ವೇತನ: ರೂ 45,000). ಸಮವಸ್ತ್ರಕ್ಕಾಗಿ ರೂ 2,800 ಪಾವತಿಸಿ.",
+        "explanation": "ಯಾವುದೇ ವಿಮಾನಯಾನ ಸಂಸ್ಥೆ ಯೂನಿಫಾರ್ಮ್‌ಗಾಗಿ ಹಣ ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ನೈಜ ಉದ್ಯೋಗ ನೀಡುವವರು ಅಭ್ಯರ್ಥಿಗಳಿಂದ ಎಂದಿಗೂ ಹಣ ಪಡೆಯುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "ஏர் இந்தியா வேலைவாய்ப்பு: தரைப்படை மேற்பார்வையாளர் பணிக்கு தேர்வு (சம்பளம்: ரூ. 45,000). சீருடைக்காக ரூ. 2,800 செலுத்தவும்.",
+        "explanation": "விமான நிறுவனங்கள் ஒருபோதும் சீருடைக்கு பணம் கேட்காது.",
+        "ruleTip": "உண்மையான நிறுவனங்கள் வேலைக்கு பணம் கேட்பதில்லை."
+      },
+      "ml": {
+        "message": "എയർ ഇന്ത്യ റിക്രൂട്ട്മെന്റ്: ജോലിക്ക് തിരഞ്ഞെടുക്കപ്പെട്ടു (ശമ്പളം: 45,000 രൂപ). യൂണിഫോമിനായി 2,800 രൂപ അടയ്ക്കുക.",
+        "explanation": "യഥാർത്ഥ കമ്പനികൾ ജോലിക്ക് മുൻകൂറായി പണം ചോദിക്കില്ല.",
+        "ruleTip": "ജോലിക്കായി പണം നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-38",
+    "category": "job_offers",
+    "sender": "WhatsApp (+91 99000-XXXXX)",
+    "message": "Hello dear, I am Recruiter M. from Amazon Global HR. We have opening for data typing. Daily 2 hours typing work on your phone pays Rs 15,000 weekly. Pay registration deposit Rs 499 to start.",
+    "isReal": false,
+    "explanation": "Data entry and typing scams collect 'registration deposits' from thousands of victims before vanishing without providing any work.",
+    "ruleTip": "Never pay a 'registration deposit' or 'security deposit' to get freelance work.",
+    "translations": {
+      "hi": {
+        "message": "अमेज़न एचआर: डेटा टाइपिंग का काम। फोन पर रोजाना 2 घंटे टाइपिंग करके हर हफ्ते 15,000 रुपये कमाएं। शुरू करने के लिए 499 रुपये रजिस्ट्रेशन फीस दें।",
+        "explanation": "टाइपिंग और डेटा एंट्री के नाम पर 500 रुपये रजिस्ट्रेशन फीस लेकर ठग गायब हो जाते हैं।",
+        "ruleTip": "कोई भी काम शुरू करने के लिए कभी 'रजिस्ट्रेशन फीस' या सिक्योरिटी डिपॉजिट न दें।"
+      },
+      "te": {
+        "message": "అమెజాన్ హెచ్ఆర్: డేటా టైపింగ్ పని. రోజుకు 2 గంటలు పని చేసి వారానికి రూ. 15,000 సంపాదించండి. రూ. 499 రిజిస్ట్రేషన్ ఫీజు చెల్లించండి.",
+        "explanation": "రిజిస్ట్రేషన్ ఫీజు పేరుతో డబ్బులు వసూలు చేసి మోసం చేస్తారు.",
+        "ruleTip": "పని పొందడానికి ఎప్పుడూ రిజిస్ట్రేషన్ డిపాజిట్ చెల్లించవద్దు."
+      },
+      "kn": {
+        "message": "ಡೇಟಾ ಟೈಪಿಂಗ್ ಕೆಲಸ: ದಿನಕ್ಕೆ 2 ಗಂಟೆ ಕೆಲಸ ಮಾಡಿ ವಾರಕ್ಕೆ ರೂ 15,000 ಗಳಿಸಿ. ಪ್ರಾರಂಭಿಸಲು ರೂ 499 ನೋಂದಣಿ ಶುಲ್ಕ ಪಾವತಿಸಿ.",
+        "explanation": "ನೋಂದಣಿ ಶುಲ್ಕ ಪಡೆದು ವಂಚಿಸುವ ನಕಲಿ ಕೆಲಸದ ಜಾಲವಿದು.",
+        "ruleTip": "ಕೆಲಸ ಪಡೆಯಲು ಎಂದಿಗೂ ನೋಂದಣಿ ಠೇವಣಿ ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "டேட்டா டைப்பிங் வேலை: வாரத்திற்கு ரூ. 15,000 சம்பாதிக்கலாம். தொடங்க ரூ. 499 பதிவு கட்டணம் செலுத்தவும்.",
+        "explanation": "பதிவுக் கட்டணம் வசூலித்து ஏமாற்றும் போலி வேலை வாய்ப்பு.",
+        "ruleTip": "வேலைக்காக முன்பணம் செலுத்தாதீர்கள்."
+      },
+      "ml": {
+        "message": "ഡാറ്റാ ടൈപ്പിംഗ് ജോലി: ആഴ്ചയിൽ 15,000 രൂപ നേടാം. തുടങ്ങാൻ 499 രൂപ രജിസ്ട്രേഷൻ ഫീസ് അടയ്ക്കുക.",
+        "explanation": "രജിസ്ട്രേഷൻ ഫീസ് വാങ്ങി പറ്റിക്കുന്ന തട്ടിപ്പാണിത്.",
+        "ruleTip": "ജോലി ലഭിക്കാൻ രജിസ്ട്രേഷൻ ഫീസ് നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-39",
+    "category": "job_offers",
+    "sender": "SMS from VM-INDPOST",
+    "message": "Indian Postal Department GDS Bharti 2026: Direct selection based on 10th marks. No exam required. Download joining letter & pay Rs 1,150 stamp duty: http://indiapost-bharti.site.example",
+    "isReal": false,
+    "explanation": "Government jobs are never issued through direct SMS links with instant joining letters requiring 'stamp duty' payment.",
+    "ruleTip": "Official postal vacancies are hosted only on indiapost.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "भारतीय डाक विभाग जीडीएस भर्ती 2026: 10वीं के अंकों के आधार पर सीधा चयन। कोई परीक्षा नहीं। जॉइनिंग लेटर डाउनलोड करें और 1,150 रुपये स्टांप शुल्क भरें: http://indiapost-bharti.site.example",
+        "explanation": "सरकारी नौकरी कभी भी सीधे एसएमएस लिंक पर स्टांप शुल्क मांगकर नहीं दी जाती।",
+        "ruleTip": "डाक विभाग की सभी भर्तियां केवल indiapost.gov.in पर आती हैं।"
+      },
+      "te": {
+        "message": "తపాలా శాఖలో ఉద్యోగం: పరీక్ష లేకుండా నేరుగా ఎంపిక. జాయినింగ్ లెటర్ కోసం రూ. 1,150 స్టాంప్ డ్యూటీ చెల్లించండి.",
+        "explanation": "ప్రభుత్వ ఉద్యోగాలను ఎవరూ SMS లింకులలో డబ్బులు తీసుకుని ఇవ్వరు.",
+        "ruleTip": "అధికారిక రిక్రూట్‌మెంట్ indiapost.gov.in లో మాత్రమే ఉంటుంది."
+      },
+      "kn": {
+        "message": "ಅಂಚೆ ಇಲಾಖೆ ನೇರ ನೇಮಕಾತಿ: ಪರೀಕ್ಷೆ ಇಲ್ಲದೆ ಆಯ್ಕೆ. ಜಾಯಿನಿಂಗ್ ಲೆಟರ್‌ಗಾಗಿ ರೂ 1,150 ಸ್ಟ್ಯಾಂಪ್ ಡ್ಯೂಟಿ ಪಾವತಿಸಿ.",
+        "explanation": "ಸರ್ಕಾರಿ ಉದ್ಯೋಗ ನೀಡಲು SMS ನಲ್ಲಿ ಹಣ ಕೇಳುವುದು ವಂಚನೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ indiapost.gov.in ನಲ್ಲಿ ಮಾತ್ರ ಉದ್ಯೋಗ ಮಾಹಿತಿ ನೋಡಿ."
+      },
+      "ta": {
+        "message": "அஞ்சல் துறை வேலை: தேர்வு இல்லாமல் நேரடி நியமனம். உத்தரவு கடிதத்திற்கு ரூ. 1,150 முத்திரை வரி செலுத்தவும்.",
+        "explanation": "அரசு வேலைகளை SMS இணைப்புகள் மூலம் பணத்திற்கு விற்க முடியாது.",
+        "ruleTip": "அதிகாரப்பூர்வ indiapost.gov.in தளத்தை மட்டுமே நம்புங்கள்."
+      },
+      "ml": {
+        "message": "പോസ്റ്റൽ വകുപ്പ് ജോലി: പരീക്ഷയില്ലാതെ നേരിട്ടുള്ള നിയമനം. അപ്പോയിന്റ്മെന്റ് ലെറ്ററിനായി 1,150 രൂപ അടയ്ക്കുക.",
+        "explanation": "സർക്കാർ ജോലികൾ എസ്എംഎസ് വഴി പണം വാങ്ങി നൽകില്ല.",
+        "ruleTip": "ഔദ്യോഗിക സൈറ്റ് indiapost.gov.in മാത്രം ഉപയോഗിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-40",
+    "category": "job_offers",
+    "sender": "Telegram Message from Forex Crypto Trader",
+    "message": "Earn 200% daily returns! Invest Rs 5,000 today and receive Rs 15,000 by 6 PM using automated algorithmic trading. Guaranteed by government-registered company.",
+    "isReal": false,
+    "explanation": "No genuine investment can double or triple your money in a few hours.",
+    "ruleTip": "Any scheme promising to double your money in hours is a 100% scam.",
+    "translations": {
+      "hi": {
+        "message": "रोजाना 200% मुनाफा! आज 5,000 रुपये लगाएं और शाम 6 बजे तक 15,000 रुपये पाएं। सरकार द्वारा मान्यता प्राप्त कंपनी।",
+        "explanation": "चंद घंटों में पैसे दोगुने या तीन गुने करने का वादा करने वाली सभी योजनाएं पोंजी फ्रॉड होती हैं।",
+        "ruleTip": "पैसे दोगुने करने का झांसा देने वाली हर स्कीम धोखा होती है।"
+      },
+      "te": {
+        "message": "రోజూ 200% రాబడి! ఈరోజు రూ. 5,000 పెడితే సాయంత్రానికి రూ. 15,000 పొందండి. ప్రభుత్వ గుర్తింపు పొందిన సంస్థ.",
+        "explanation": "కొన్ని గంటల్లో డబ్బును రెట్టింపు చేస్తామని చెప్పే పథకాలు మోసపూరితమైనవి.",
+        "ruleTip": "డబ్బును రెట్టింపు చేస్తామనే ఏ పథకాన్నీ నమ్మవద్దు."
+      },
+      "kn": {
+        "message": "ದಿನಕ್ಕೆ 200% ಲಾಭ! ಇಂದು ರೂ 5,000 ಹೂಡಿಕೆ ಮಾಡಿ ಸಂಜೆಗೆ ರೂ 15,000 ಪಡೆಯಿರಿ. ಸರ್ಕಾರದ ಮಾನ್ಯತೆ ಪಡೆದ ಸಂಸ್ಥೆ.",
+        "explanation": "ಕೆಲವೇ ಗಂಟೆಗಳಲ್ಲಿ ಹಣ ದ್ವಿಗುಣಗೊಳಿಸುವ ಆಮಿಷಗಳು ಸಂಪೂರ್ಣ ಸುಳ್ಳು.",
+        "ruleTip": "ಹಣ ದ್ವಿಗುಣಗೊಳಿಸುವ ಯೋಜನೆಗಳು ಯಾವಾಗಲೂ ವಂಚನೆಯಾಗಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "தினசரி 200% லாபம்! இன்று ரூ. 5,000 முதலீடு செய்து மாலையில் ரூ. 15,000 பெறுங்கள்.",
+        "explanation": "சில மணி நேரத்தில் பணத்தை இரட்டிப்பாக்கும் திட்டங்கள் மோசடியானவை.",
+        "ruleTip": "பணத்தை இரட்டிப்பாக்கும் எந்த திட்டத்தையும் நம்பாதீர்கள்."
+      },
+      "ml": {
+        "message": "ദിവസവും 200% ലാഭം! 5,000 രൂപ നിക്ഷേപിച്ച് വൈകുന്നേരം 15,000 രൂപ നേടൂ.",
+        "explanation": "മണിക്കൂറുകൾക്കുള്ളിൽ പണം ഇരട്ടിയാക്കുമെന്ന വാഗ്ദാനം തട്ടിപ്പാണ്.",
+        "ruleTip": "പണം ഇരട്ടിയാക്കൽ പദ്ധതികളിൽ വീഴരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-41",
+    "category": "job_offers",
+    "sender": "WhatsApp Message from unknown sender",
+    "message": "Tata Consultancy Services (TCS) Walk-in Interview: Offer Letter attached. Pay Rs 3,500 gate pass and laptop clearance charge to Account 918294019.",
+    "isReal": false,
+    "explanation": "TCS, Infosys, and major IT companies never issue offer letters over WhatsApp or demand 'gate pass' fees before joining.",
+    "ruleTip": "IT companies have strict zero-fee recruitment policies.",
+    "translations": {
+      "hi": {
+        "message": "टीसीएस (TCS) नौकरी: ऑफर लेटर संलग्न है। गेट पास और लैपटॉप सुरक्षा शुल्क के रूप में 3,500 रुपये जमा करें।",
+        "explanation": "टीसीएस या इंफोसिस कभी भी व्हाट्सएप पर ऑफर लेटर नहीं भेजते और न ही गेट पास के पैसे मांगते हैं।",
+        "ruleTip": "बड़ी कंपनियां नौकरी के लिए कभी भी एक रुपया भी नहीं लेतीं।"
+      },
+      "te": {
+        "message": "TCS ఇంటర్వ్యూ: ఆఫర్ లెటర్ వచ్చింది. గేట్ పాస్ మరియు ల్యాప్‌టాప్ క్లియరెన్స్ కోసం రూ. 3,500 చెల్లించండి.",
+        "explanation": "TCS వంటి కంపెనీలు వాట్సాప్‌లో ఆఫర్ లెటర్లు పంపి డబ్బులు అడగవు.",
+        "ruleTip": "ప్రముఖ ఐటీ కంపెనీలు ఉద్యోగాల కోసం ఎప్పుడూ డబ్బులు వసూలు చేయవు."
+      },
+      "kn": {
+        "message": "TCS ಉದ್ಯೋಗ: ಆಫರ್ ಲೆಟರ್ ಕಳುಹಿಸಲಾಗಿದೆ. ಗೇಟ್ ಪಾಸ್ ಶುಲ್ಕವಾಗಿ ರೂ 3,500 ಪಾವತಿಸಿ.",
+        "explanation": "TCS ಕಂಪನಿ ಎಂದಿಗೂ WhatsApp ನಲ್ಲಿ ಹಣ ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ದೊಡ್ಡ ಕಂಪನಿಗಳು ಕೆಲಸಕ್ಕಾಗಿ ಹಣ ಪಡೆಯುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "TCS பணி நியமனம்: ஆஃபர் லெட்டர் இணைக்கப்பட்டுள்ளது. கேட் பாஸ் கட்டணமாக ரூ. 3,500 செலுத்தவும்.",
+        "explanation": "TCS போன்ற நிறுவனங்கள் வாட்ஸ்அப்பில் பணம் கேட்காது.",
+        "ruleTip": "ஐடி நிறுவனங்கள் வேலைக்காக பணம் வாங்குவதில்லை."
+      },
+      "ml": {
+        "message": "ടിസിഎസ് ജോലി: ഓഫർ ലെറ്റർ അയച്ചിട്ടുണ്ട്. ഗേറ്റ് പാസ് ഫീസായി 3,500 രൂപ അടയ്ക്കുക.",
+        "explanation": "പ്രമുഖ കമ്പനികൾ പണം ആവശ്യപ്പെട്ട് ഓഫർ ലെറ്റർ അയക്കില്ല.",
+        "ruleTip": "ജോലിക്കായി പണം ചോദിക്കുന്നത് തട്ടിപ്പാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-42",
+    "category": "job_offers",
+    "sender": "AD-NCSGOV",
+    "message": "National Career Service (Ministry of Labour): Mega Job Fair for Senior Citizens and Retirees on 15-Dec at National College Grounds. Entry is completely FREE. Details on ncs.gov.in.",
+    "isReal": true,
+    "explanation": "Legitimate Government of India National Career Service (NCS) notice for free public job fair directing to the official government portal ncs.gov.in.",
+    "ruleTip": "Notice the official ministry portal ncs.gov.in and explicit mention that entry is completely free.",
+    "translations": {
+      "hi": {
+        "message": "राष्ट्रीय करियर सेवा: वरिष्ठ नागरिकों हेतु 15 दिसंबर को नेशनल कॉलेज मैदान में रोजगार मेला। प्रवेश बिल्कुल मुफ़्त है। विवरण ncs.gov.in पर देखें।",
+        "explanation": "यह भारत सरकार के श्रम मंत्रालय का वास्तविक नोटिस है जो मुफ़्त रोजगार मेले की सूचना दे रहा है।",
+        "ruleTip": "सरकारी पोर्टल ncs.gov.in को देखें और यह पूरी तरह निःशुल्क है।"
+      },
+      "te": {
+        "message": "నేషనల్ కెరీర్ సర్వీస్: రిటైర్డ్ వ్యక్తుల కోసం డిసెంబర్ 15 న ఉచిత ఉద్యోగ మేళా. వివరాలకు ncs.gov.in చూడండి.",
+        "explanation": "ఇది భారత ప్రభుత్వ అధికారిక జాబ్ మేళా సమాచారం.",
+        "ruleTip": "ప్రభుత్వ పోర్టల్ ncs.gov.in ని గమనించండి."
+      },
+      "kn": {
+        "message": "ರಾಷ್ಟ್ರೀಯ ವೃತ್ತಿ ಸೇವೆ: ನಿವೃತ್ತರಿಗಾಗಿ ಡಿಸೆಂಬರ್ 15 ರಂದು ಉಚಿತ ಉದ್ಯೋಗ ಮೇಳ. ವಿವರ ncs.gov.in ನಲ್ಲಿದೆ.",
+        "explanation": "ಇದು ಭಾರತ ಸರ್ಕಾರದ ಅಧಿಕೃತ ಉದ್ಯೋಗ ಮೇಳ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ ncs.gov.in ಗಮನಿಸಿ."
+      },
+      "ta": {
+        "message": "தேசிய தொழில் சேவை: ஓய்வு பெற்றவர்களுக்கான இலவச வேலைவாய்ப்பு முகாம் டிசம்பர் 15 அன்று நடக்கிறது. விவரங்கள் ncs.gov.in இல் உள்ளன.",
+        "explanation": "இது முறையான அரசு வேலைவாய்ப்பு முகாம் தகவல்.",
+        "ruleTip": "அரசு தளம் ncs.gov.in என்பதை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "നാഷണൽ കരിയർ സർവീസ്: മുതിർന്ന പൗരന്മാർക്കായി ഡിസംബർ 15 ന് സൗജന്യ തൊഴിൽ മേള. ncs.gov.in ൽ വിവരങ്ങൾ കാണുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക തൊഴിൽ മേള സന്ദേശമാണ്.",
+        "ruleTip": "സർക്കാർ സൈറ്റ് ncs.gov.in ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-43",
+    "category": "upi_collect",
+    "sender": "PhonePe Notification",
+    "message": "Local Kirana Store requested Rs 1,800 from you. Tap 'Pay' and enter your 6-digit UPI PIN to approve payment for your grocery order.",
+    "isReal": true,
+    "explanation": "This is a normal payment request from the store where you placed your order.",
+    "ruleTip": "Always verify the merchant name and amount before entering your PIN on collect requests.",
+    "translations": {
+      "hi": {
+        "message": "फोनपे: रमेश स्टोर ने आपसे 1,800 रुपये का अनुरोध किया है। किराने के सामान का भुगतान करने के लिए 'पे' दबाएं और अपना यूपीआई पिन डालें।",
+        "explanation": "यह आपके द्वारा ऑर्डर किए गए सामान के लिए दुकानदार द्वारा भेजा गया वास्तविक भुगतान अनुरोध है।",
+        "ruleTip": "यूपीआई पिन डालने से पहले हमेशा दुकानदार का नाम और राशि की जांच करें।"
+      },
+      "te": {
+        "message": "PhonePe: రమేష్ స్టోర్ మీ నుండి రూ. 1,800 అభ్యర్థించింది. చెల్లించడానికి 'Pay' నొక్కి మీ UPI PIN నమోదు చేయండి.",
+        "explanation": "ఇది మీరు ఆర్డర్ చేసిన వస్తువుల కోసం వ్యాపారి పంపిన నిజమైన అభ్యర్థన.",
+        "ruleTip": "PIN నమోదు చేసే ముందు వ్యాపారి పేరు మరియు మొత్తాన్ని సరిచూసుకోండి."
+      },
+      "kn": {
+        "message": "PhonePe: ರಮೇಶ್ ಸ್ಟೋರ್ ನಿಮ್ಮಿಂದ ರೂ 1,800 ಪಾವತಿ ಕೋರಿದೆ. 'Pay' ಒತ್ತಿ ನಿಮ್ಮ UPI PIN ನಮೂದಿಸಿ.",
+        "explanation": "ಇದು ವ್ಯಾಪಾರಿಯಿಂದ ಬಂದ ಅಧಿಕೃತ ಪಾವತಿ ವಿನಂತಿಯಾಗಿದೆ.",
+        "ruleTip": "PIN ನಮೂದಿಸುವ ಮುನ್ನ ಅಂಗಡಿಯ ಹೆಸರು ಮತ್ತು ಮೊತ್ತವನ್ನು ಖಚಿತಪಡಿಸಿಕೊಳ್ಳಿ."
+      },
+      "ta": {
+        "message": "PhonePe: ரமேஷ் ஸ்டோர் உங்களிடம் ரூ. 1,800 கோரியுள்ளது. செலுத்த 'Pay' ஐ அழுத்தி UPI PIN ஐ உள்ளிடவும்.",
+        "explanation": "இது வணிகரிடமிருந்து வந்த முறையான கட்டணக் கோரிக்கை.",
+        "ruleTip": "PIN எண்ணை உள்ளிடுவதற்கு முன் கடையின் பெயரை சரிபார்க்கவும்."
+      },
+      "ml": {
+        "message": "ഫോൺപേ: രമേഷ് സ്റ്റോർ 1,800 രൂപ ആവശ്യപ്പെട്ടു. പണമടയ്ക്കാൻ 'Pay' അമർത്തി UPI PIN നൽകുക.",
+        "explanation": "ഇത് കടയുടമയിൽ നിന്നുള്ള യഥാർത്ഥ പേയ്‌മെന്റ് അഭ്യർത്ഥനയാണ്.",
+        "ruleTip": "പിൻ നൽകുന്നതിന് മുൻപ് തുകയും കടയുടെ പേരും പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-44",
+    "category": "upi_collect",
+    "sender": "Unknown Buyer on OLX",
+    "message": "Sir I want to send you Rs 3,000 for your old cooler. I sent a collect request on PhonePe. Click 'Accept' and enter your PIN so Rs 3,000 will be added to your account.",
+    "isReal": false,
+    "explanation": "A collect request takes money out of your bank account, and you never enter a PIN to receive money.",
+    "ruleTip": "You NEVER enter your UPI PIN to receive money.",
+    "translations": {
+      "hi": {
+        "message": "सर, मैं कूलर के 3,000 रुपये भेजना चाहता हूँ। मैंने फोनपे पर रिक्वेस्ट भेजी है। 'एक्सेप्ट' दबाकर पिन डालें ताकि 3,000 रुपये आपके खाते में आ जाएं।",
+        "explanation": "कलेक्ट रिक्वेस्ट आपके खाते से पैसे काटती है।",
+        "ruleTip": "पैसे पाने के लिए कभी भी अपना यूपीआई पिन न डालें।"
+      },
+      "te": {
+        "message": "మీ కూలర్ కోసం రూ. 3,000 పంపడానికి రిక్వెస్ట్ పంపాను. మీ ఖాతాలో డబ్బులు చేరడానికి PIN నమోదు చేయండి.",
+        "explanation": "కలెక్ట్ రిక్వెస్ట్ మీ ఖాతా నుండి డబ్బును కట్ చేస్తుంది.",
+        "ruleTip": "డబ్బులు అందుకోవడానికి ఎప్పుడూ UPI PIN నమోదు చేయవద్దు."
+      },
+      "kn": {
+        "message": "ರೂ 3,000 ನಿಮ್ಮ ಖಾತೆಗೆ ಬರಲು PhonePe ನಲ್ಲಿ ರಿಕ್ವೆಸ್ಟ್ ಒಪ್ಪಿ ನಿಮ್ಮ PIN ಹಾಕಿ.",
+        "explanation": "ಕಲೆಕ್ಟ್ ರಿಕ್ವೆಸ್ಟ್ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹಣ ಕಡಿತಗೊಳಿಸುತ್ತದೆ.",
+        "ruleTip": "ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ PIN ನಮೂದಿಸಬೇಡಿ."
+      },
+      "ta": {
+        "message": "ரூ. 3,000 உங்கள் கணக்கில் சேர PhonePe கோரிக்கையை ஏற்று உங்கள் PIN ஐ உள்ளிடவும்.",
+        "explanation": "PIN எண்ணை உள்ளிட்டால் உங்கள் கணக்கிலிருந்து பணம் எடுக்கப்படும்.",
+        "ruleTip": "பணம் பெற ஒருபோதும் PIN எண்ணை உள்ளிடாதீர்கள்."
+      },
+      "ml": {
+        "message": "3,000 രൂപ അക്കൗണ്ടിൽ വരാൻ PhonePe റിക്വസ്റ്റ് സ്വീകരിച്ച് പിൻ നൽകുക.",
+        "explanation": "പിൻ നൽകിയാൽ നിങ്ങളുടെ പണം നഷ്ടപ്പെടും.",
+        "ruleTip": "പണം സ്വീകരിക്കാൻ പിൻ നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-45",
+    "category": "upi_collect",
+    "sender": "AD-GOOGLEPAY",
+    "message": "Google Pay: You paid INR 45.00 to Chai Point via UPI (Txn ID: 902XXXXX49). Bank Ref: 489XXXXX02. Available balance in SBI A/c XX1092: INR 18,240.",
+    "isReal": true,
+    "explanation": "Authentic Google Pay transaction confirmation for a tea stall payment detailing transaction ID, bank reference, and updated balance.",
+    "ruleTip": "Legitimate payment receipts provide complete bank reference numbers and merchant identity.",
+    "translations": {
+      "hi": {
+        "message": "गूगल पे: आपने चाय पॉइंट को यूपीआई द्वारा 45 रुपये का भुगतान किया। लेन-देन आईडी: 902XXXXX49। शेष राशि: 18,240 रुपये।",
+        "explanation": "यह गूगल पे द्वारा चाय के भुगतान की प्रामाणिक रसीद है जिसमें सही बैंक संदर्भ संख्या दी गई है।",
+        "ruleTip": "असली रसीदों में लेनदेन आईडी और मर्चेंट का नाम साफ दिखाई देता है।"
+      },
+      "te": {
+        "message": "Google Pay: మీరు చాయ్ పాయింట్‌కి రూ. 45 చెల్లించారు. లావాదేవీ విజయవంతమైంది. నిల్వ: రూ. 18,240.",
+        "explanation": "ఇది నిజమైన చెల్లింపు రసీదు సందేశం.",
+        "ruleTip": "అధికారిక రసీదులు పూర్తి లావాదేవీ వివరాలను కలిగి ఉంటాయి."
+      },
+      "kn": {
+        "message": "Google Pay: ನೀವು ಚಾಯ್ ಪಾಯಿಂಟ್‌ಗೆ ರೂ 45 ಪಾವತಿಸಿದ್ದೀರಿ. ಬ್ಯಾಂಕ್ ಉಲ್ಲೇಖ: 489XXXXX02. ಬಾಕಿ: ರೂ 18,240.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಪಾವತಿ ರಸೀದಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ರಸೀದಿಯಲ್ಲಿ ಬ್ಯಾಂಕ್ ರೆಫರೆನ್ಸ್ ಸಂಖ್ಯೆ ಇರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "Google Pay: சாய் பாயிண்டிற்கு ரூ. 45 செலுத்தப்பட்டது. இருப்பு: ரூ. 18,240.",
+        "explanation": "இது முறையான கட்டண ரசீது.",
+        "ruleTip": "அதிகாரப்பூர்வ ரசீதுகளில் முழு விவரங்களும் இருக்கும்."
+      },
+      "ml": {
+        "message": "ഗൂഗിൾ പേ: ചായ് പോയിന്റിന് 45 രൂപ നൽകി. അക്കൗണ്ട് ബാലൻസ്: 18,240 രൂപ.",
+        "explanation": "ഇത് യഥാർത്ഥ പേയ്‌മെന്റ് രസീതാണ്.",
+        "ruleTip": "ഔദ്യോഗിക രസീതുകൾ കൃത്യമായ വിവരങ്ങൾ നൽകുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-46",
+    "category": "qr_scams",
+    "sender": "Unknown WhatsApp message with barcode image",
+    "message": "Army Officer posting: I am transferred to your city. I want to buy your wooden bed. Scan this Indian Army Canteen QR code to receive Rs 12,000 instantly into your bank account.",
+    "isReal": false,
+    "explanation": "Scammers pretend to be army officers and send QR codes that take money from your account.",
+    "ruleTip": "No one (including army canteen) sends a QR code to credit money to you.",
+    "translations": {
+      "hi": {
+        "message": "सेना अधिकारी: मेरा आपके शहर में तबादला हुआ है। मुझे आपका पलंग खरीदना है। अपने खाते में 12,000 रुपये पाने के लिए यह सेना कैंटीन का क्यूआर कोड स्कैन करें।",
+        "explanation": "यह फर्जी सेना अधिकारी बनकर ठगने वाला फ्रॉड है।",
+        "ruleTip": "कोई भी व्यक्ति (सेना सहित) आपको पैसे भेजने के लिए क्यूआर कोड नहीं भेजता।"
+      },
+      "te": {
+        "message": "ఆర్మీ ఆఫీసర్: మీ మంచం కొనాలనుకుంటున్నాను. మీ ఖాతాలో రూ. 12,000 జమ కావడానికి ఈ మిలిటరీ QR కోడ్‌ను స్కాన్ చేయండి.",
+        "explanation": "ఆర్మీ పేరుతో నమ్మించి మోసం చేసే ముఠా ఇది.",
+        "ruleTip": "డబ్బులు పంపడానికి మాత్రమే QR కోడ్ వాడతారు, అందుకోవడానికి కాదు."
+      },
+      "kn": {
+        "message": "ಆರ್ಮಿ ಅಧಿಕಾರಿ: ನಿಮ್ಮ ಮಂಚ ಖರೀದಿಸಲು ರೂ 12,000 ಪಡೆಯಲು ಈ ಮಿಲಿಟರಿ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ.",
+        "explanation": "ಸೈನ್ಯದ ಅಧಿಕಾರಿಗಳಂತೆ ನಟಿಸಿ QR ಕೋಡ್ ಮೂಲಕ ಹಣ ದೋಚುವ ವಂಚನೆ.",
+        "ruleTip": "ಹಣ ಪಡೆಯಲು ಯಾರೂ QR ಕೋಡ್ ಕಳುಹಿಸುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "இராணுவ அதிகாரி: உங்கள் கட்டிலை வாங்க ரூ. 12,000 பெற இந்த ராணுவ QR குறியீட்டை ஸ்கேன் செய்யவும்.",
+        "explanation": "ராணுவ அதிகாரி போல் நடித்து ஏமாற்றும் கும்பல்.",
+        "ruleTip": "பணம் பெற QR குறியீட்டை ஸ்கேன் செய்யக் கூடாது."
+      },
+      "ml": {
+        "message": "ആർമി ഓഫീസർ: കട്ടിൽ വാങ്ങാൻ 12,000 രൂപ ലഭിക്കാൻ ഈ മിലിട്ടറി QR കോഡ് സ്കാൻ ചെയ്യുക.",
+        "explanation": "പട്ടാളക്കാരുടെ പേരിൽ നടത്തുന്ന തട്ടിപ്പാണിത്.",
+        "ruleTip": "പണം ലഭിക്കാൻ QR കോഡ് സ്കാൻ ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-47",
+    "category": "upi_collect",
+    "sender": "PhonePe Collect Request from 'Govt_Tax_Refund_Dept'",
+    "message": "Pay Rs 2,999 to Govt_Tax_Refund_Dept. Note attached: 'Enter PIN to approve incoming refund of Rs 25,000 into your account'.",
+    "isReal": false,
+    "explanation": "Fraudsters set their VPA username as 'Govt_Tax_Refund' and put misleading notes to trick elderly users into entering their PIN on a debit request.",
+    "ruleTip": "Read the top banner: if it says 'Pay' or 'Requested from you', money is leaving your account.",
+    "translations": {
+      "hi": {
+        "message": "Govt_Tax_Refund_Dept को 2,999 रुपये का भुगतान करें। नोट: '25,000 रुपये का रिफंड पाने के लिए पिन डालें'।",
+        "explanation": "धोखेबाज अपना नाम 'टैक्स रिफंड विभाग' रखकर पैसे काटने की रिक्वेस्ट भेजते हैं ताकि बुजुर्ग धोखे से पिन डाल दें।",
+        "ruleTip": "हमेशा देखें: अगर स्क्रीन पर 'Pay' लिखा है तो पैसा आपके खाते से कटेगा।"
+      },
+      "te": {
+        "message": "Govt_Tax_Refund_Dept కి రూ. 2,999 చెల్లించండి. నోట్: 'రూ. 25,000 రీఫండ్ పొందడానికి PIN నమోదు చేయండి'.",
+        "explanation": "ప్రభుత్వ విభాగం పేరుతో మోసగాళ్ళు పంపిన పేమెంట్ రిక్వెస్ట్ ఇది.",
+        "ruleTip": "'Pay' అని ఉంటే మీ ఖాతా నుండి డబ్బులు కట్ అవుతాయని అర్థం."
+      },
+      "kn": {
+        "message": "Govt_Tax_Refund_Dept ಗೆ ರೂ 2,999 ಪಾವತಿಸಿ. ರೂ 25,000 ಮರಳಿ ಪಡೆಯಲು PIN ಹಾಕಿ.",
+        "explanation": "ಸರ್ಕಾರದ ಹೆಸರು ದುರುಪಯೋಗಪಡಿಸಿಕೊಂಡು ಹಣ ಕದಿಯುವ ತಂತ್ರ.",
+        "ruleTip": "'Pay' ಎಂದಿದ್ದರೆ ಹಣ ನಿಮ್ಮ ಖಾತೆಯಿಂದ ಹೋಗುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "Govt_Tax_Refund_Dept க்கு ரூ. 2,999 செலுத்தவும். ரூ. 25,000 திரும்ப பெற PIN உள்ளிடவும்.",
+        "explanation": "அரசு துறையின் பெயரை பயன்படுத்தி பணம் பறிக்கும் ஏமாற்று வேலை.",
+        "ruleTip": "'Pay' என்று இருந்தால் உங்கள் பணம் எடுக்கப்படும் என்று அர்த்தம்."
+      },
+      "ml": {
+        "message": "Govt_Tax_Refund_Dept ന് 2,999 രൂപ നൽകുക. 25,000 രൂപ റീഫണ്ട് ലഭിക്കാൻ പിൻ നൽകുക.",
+        "explanation": "സർക്കാർ വകുപ്പിന്റെ വ്യാജ പേരിൽ അയച്ച പണം തട്ടൽ റിക്വസ്റ്റാണിത്.",
+        "ruleTip": "'Pay' എന്ന് കണ്ടാൽ നിങ്ങളുടെ പണം പോകുമെന്നറിയുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-48",
+    "category": "upi_collect",
+    "sender": "AD-NPCIUP",
+    "message": "NPCI UPI Alert: Device registration initiated for UPI on your number. If this was not requested by you, immediately disable UPI via your bank branch or helpline 1930.",
+    "isReal": true,
+    "explanation": "Real National Payments Corporation of India (NPCI) security notification alerting user of new device registration without asking for PIN or links.",
+    "ruleTip": "If you receive unexpected device registration alerts, inform your bank immediately.",
+    "translations": {
+      "hi": {
+        "message": "एनपीसीआई यूपीआई अलर्ट: आपके नंबर पर यूपीआई डिवाइस पंजीकरण शुरू हुआ। यदि यह आपने नहीं किया, तो तुरंत अपनी शाखा या 1930 पर संपर्क करें।",
+        "explanation": "यह एनपीसीआई का वास्तविक सुरक्षा संदेश है जो नए फोन पर यूपीआई चालू होने पर सतर्क करता है।",
+        "ruleTip": "यदि आपने नया फोन नहीं लिया और यह संदेश आए, तो तुरंत बैंक और 1930 को बताएं।"
+      },
+      "te": {
+        "message": "NPCI UPI అలర్ట్: మీ నంబర్‌పై కొత్త పరికరంలో UPI నమోదు ప్రారంభమైంది. ఇది మీరు కాకపోతే వెంటనే 1930 కి కాల్ చేయండి.",
+        "explanation": "ఇది NPCI నుండి వచ్చిన నిజమైన భద్రతా హెచ్చరిక.",
+        "ruleTip": "మీరు చేయని రిజిస్ట్రేషన్ అలర్ట్ వస్తే వెంటనే బ్యాంకును సంప్రదించండి."
+      },
+      "kn": {
+        "message": "NPCI UPI ಎಚ್ಚರಿಕೆ: ನಿಮ್ಮ ನಂಬರ್‌ನಲ್ಲಿ ಹೊಸ ಸಾಧನದಲ್ಲಿ UPI ನೋಂದಣಿ ಆರಂಭವಾಗಿದೆ. ನೀವಲ್ಲದಿದ್ದರೆ ತಕ್ಷಣ 1930 ಗೆ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಇದು NPCI ನಿಂದ ಬಂದ ಅಧಿಕೃತ ಭದ್ರತಾ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಪರಿಚಿತ ಸಾಧನ ನೋಂದಣಿ ಕಂಡುಬಂದರೆ ತಕ್ಷಣ ಬ್ಯಾಂಕ್ ಸಂಪರ್ಕಿಸಿ."
+      },
+      "ta": {
+        "message": "NPCI UPI எச்சரிக்கை: புதிய சாதனத்தில் UPI பதிவு தொடங்கியுள்ளது. நீங்கள் செய்யவில்லை எனில் உடனே 1930 ஐ அழைக்கவும்.",
+        "explanation": "இது முறையான பாதுகாப்பு எச்சரிக்கை செய்தி.",
+        "ruleTip": "தெரியாத சாதன பதிவு எச்சரிக்கை வந்தால் உடனே வங்கிக்கு தெரிவிக்கவும்."
+      },
+      "ml": {
+        "message": "NPCI UPI സുരക്ഷാ മുന്നറിയിപ്പ്: പുതിയ ഡിവൈസിൽ UPI രജിസ്ട്രേഷൻ ആരംഭിച്ചു. നിങ്ങളല്ലെങ്കിൽ 1930 ൽ വിളിക്കുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക സുരക്ഷാ മുന്നറിയിപ്പാണ്.",
+        "ruleTip": "അറിയാത്ത രജിസ്ട്രേഷൻ ശ്രദ്ധയിൽപ്പെട്ടാൽ ഉടൻ ബാങ്കിൽ അറിയിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-49",
+    "category": "upi_collect",
+    "sender": "SMS from 98111-XXXXX",
+    "message": "You have won a scratch reward in Google Pay! To claim Rs 1,999 directly into your bank, click http://gpay-rewards-claim.net.example and choose your bank.",
+    "isReal": false,
+    "explanation": "Google Pay rewards appear only inside the official app and never through external websites.",
+    "ruleTip": "Claim rewards only inside your genuine Google Pay app, never on websites.",
+    "translations": {
+      "hi": {
+        "message": "आपने गूगल पे में स्क्रैच इनाम जीता है! 1,999 रुपये सीधे खाते में पाने के लिए http://gpay-rewards-claim.net.example पर क्लिक करें और बैंक चुनें।",
+        "explanation": "गूगल पे के इनाम केवल गूगल पे ऐप के अंदर ही दिखते हैं।",
+        "ruleTip": "इनाम हमेशा सीधे ऐप में देखें, किसी वेबसाइट पर नहीं।"
+      },
+      "te": {
+        "message": "మీరు Google Pay లో బహుమతి గెలుచుకున్నారు! రూ. 1,999 పొందడానికి http://gpay-rewards-claim.net.example పై క్లిక్ చేయండి.",
+        "explanation": "Google Pay రివార్డులు యాప్ లోపల మాత్రమే ఉంటాయి, బయటి వెబ్‌సైట్లలో ఉండవు.",
+        "ruleTip": "అధికారిక యాప్‌లో మాత్రమే రివార్డులను చూడండి."
+      },
+      "kn": {
+        "message": "ನೀವು Google Pay ನಲ್ಲಿ ಬಹುಮಾನ ಗೆದ್ದಿದ್ದೀರಿ! ಹಣ ಪಡೆಯಲು http://gpay-rewards-claim.net.example ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        "explanation": "Google Pay ಬಹುಮಾನಗಳು ಆ್ಯಪ್ ಒಳಗಷ್ಟೇ ಸಿಗುತ್ತವೆ, ವೆಬ್‌ಸೈಟ್‌ಗಳಲ್ಲಿ ಅಲ್ಲ.",
+        "ruleTip": "ಅಧಿಕೃತ ಆ್ಯಪ್‌ನಲ್ಲಿ ಮಾತ್ರ ಬಹುಮಾನ ಪರಿಶೀಲಿಸಿ."
+      },
+      "ta": {
+        "message": "Google Pay இல் நீங்கள் பரிசு வென்றுள்ளீர்கள்! ரூ. 1,999 பெற http://gpay-rewards-claim.net.example ஐ அழுத்தவும்.",
+        "explanation": "Google Pay பரிசுகள் செயலியின் உள்ளே மட்டுமே இருக்கும்.",
+        "ruleTip": "செயலியின் உள்ளே மட்டுமே பரிசுகளை பார்க்கவும்."
+      },
+      "ml": {
+        "message": "ഗൂഗിൾ പേയിൽ സമ്മാനം ലഭിച്ചു! 1,999 രൂപ ലഭിക്കാൻ http://gpay-rewards-claim.net.example സന്ദർശിക്കുക.",
+        "explanation": "ഗൂഗിൾ പേ സമ്മാനങ്ങൾ ആപ്പിൽ മാത്രമേ കാണിക്കൂ.",
+        "ruleTip": "ഔദ്യോഗിക ആപ്പിൽ മാത്രം റിവാർഡുകൾ പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-50",
+    "category": "qr_scams",
+    "sender": "Phone Call from unknown caller",
+    "message": "Sir, I sent Rs 5,000 to your number by mistake instead of my father. I will send you a QR code now. Scan it and enter PIN 5000 so the money is sent back to me.",
+    "isReal": false,
+    "explanation": "Entering PIN 5000 will NOT 'refund' money; it will debit Rs 5,000 from YOUR account and transfer it to the scammer.",
+    "ruleTip": "Never scan a QR code or type a PIN based on someone claiming 'wrong transfer'. Check your passbook first.",
+    "translations": {
+      "hi": {
+        "message": "सर, मैंने गलती से आपके नंबर पर 5,000 रुपये भेज दिए। मैं क्यूआर कोड भेज रहा हूँ। उसे स्कैन करके पिन 5000 डालें ताकि पैसे वापस आ जाएं।",
+        "explanation": "पिन डालने से आपके खाते से 5,000 रुपये कट जाएंगे।",
+        "ruleTip": "गलती से पैसे आने का दावा करने वाले के कहने पर कभी क्यूआर स्कैन न करें या पिन न डालें। पहले बैंक पासबुक जांचें।"
+      },
+      "te": {
+        "message": "సర్, పొరపాటున మీ నంబర్‌కు రూ. 5,000 పంపాను. నేను పంపే QR కోడ్ స్కాన్ చేసి PIN నమోదు చేయండి.",
+        "explanation": "పిన్ నొక్కితే మీ ఖాతా నుండి డబ్బు పోతుంది.",
+        "ruleTip": "తప్పుగా డబ్బులు పంపామనే వారి మాటలు నమ్మి QR కోడ్ స్కాన్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "ತಪ್ಪಾಗಿ ನಿಮ್ಮ ನಂಬರ್‌ಗೆ ರೂ 5,000 ಕಳುಹಿಸಿದ್ದೇನೆ. ಮರಳಿ ಕಳುಹಿಸಲು ನಾನು ಕಳುಹಿಸುವ QR ಕೋಡ್ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ PIN ಹಾಕಿ.",
+        "explanation": "PIN ಹಾಕಿದರೆ ನಿಮ್ಮ ಖಾತೆಯಿಂದಲೇ ಹಣ ಹೋಗುತ್ತದೆ.",
+        "ruleTip": "ತಪ್ಪಾಗಿ ಹಣ ಬಂದಿದೆ ಎಂದವರ ಮಾತನ್ನು ನಂಬಿ QR ಸ್ಕ್ಯಾನ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "தவறுதலாக உங்கள் எண்ணிற்கு ரூ. 5,000 அனுப்பிவிட்டேன். திரும்ப அனுப்ப நான் தரும் QR குறியீட்டை ஸ்கேன் செய்து PIN போடவும்.",
+        "explanation": "PIN போட்டால் உங்கள் பணமே திருடப்படும்.",
+        "ruleTip": "தவறாக பணம் அனுப்பிவிட்டதாக கூறுபவர்களின் QR குறியீட்டை ஸ்கேன் செய்யாதீர்கள்."
+      },
+      "ml": {
+        "message": "തെറ്റായി നിങ്ങളുടെ നമ്പറിലേക്ക് 5,000 രൂപ അയച്ചു. തിരികെ അയക്കാൻ QR കോഡ് സ്കാൻ ചെയ്ത് പിൻ അടിക്കുക.",
+        "explanation": "പിൻ നൽകിയാൽ നിങ്ങളുടെ പണം നഷ്ടപ്പെടും.",
+        "ruleTip": "തെറ്റായി പണം അയച്ചെന്ന കോളുകൾ വിശ്വസിച്ച് QR കോഡ് സ്കാൻ ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-51",
+    "category": "fake_customer_care",
+    "sender": "Google Search Result snippet",
+    "message": "Google Pay Customer Care 24x7 Toll-Free Helpline: 09123-XXXXX. Call immediately for lost payments or failed transactions.",
+    "isReal": false,
+    "explanation": "Scammers upload fake customer care mobile numbers on Google Maps and search ads to dupe elderly people into installing screen-sharing software.",
+    "ruleTip": "Never call phone numbers found on Google search. Always use in-app help inside Google Pay or PhonePe.",
+    "translations": {
+      "hi": {
+        "message": "गूगल पे ग्राहक सेवा 24x7 टोल-फ्री हेल्पलाइन: 09123-XXXXX। फंसे हुए पैसे वापस पाने के लिए तुरंत कॉल करें।",
+        "explanation": "धोखेबाज गूगल सर्च पर फर्जी हेल्पलाइन नंबर डाल देते हैं ताकि फोन करने पर आपका बैंक खाता खाली कर सकें।",
+        "ruleTip": "गूगल सर्च पर मिले फोन नंबरों पर कभी कॉल न करें। हमेशा ऐप के अंदर दिए गए हेल्प विकल्प का उपयोग करें।"
+      },
+      "te": {
+        "message": "Google Pay కస్టమర్ కేర్ హెల్ప్‌లైన్: 09123-XXXXX. సమస్యల పరిష్కారం కోసం వెంటనే కాల్ చేయండి.",
+        "explanation": "గూగుల్ సెర్చ్‌లో వచ్చే చాలా కస్టమర్ కేర్ నంబర్లు మోసగాళ్ళు సృష్టించినవి.",
+        "ruleTip": "గూగుల్ సెర్చ్‌లో కనిపించే నంబర్లకు ఎప్పుడూ కాల్ చేయవద్దు. యాప్‌లోనే సహాయం తీసుకోండి."
+      },
+      "kn": {
+        "message": "Google Pay ಸಹಾಯವಾಣಿ ಸಂಖ್ಯೆ: 09123-XXXXX. ಹಣ ಸಿಲುಕಿಕೊಂಡಿದ್ದರೆ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಗೂಗಲ್‌ನಲ್ಲಿ ಸಿಗುವ ಬಹುತೇಕ ಗ್ರಾಹಕ ಸೇವಾ ಸಂಖ್ಯೆಗಳು ವಂಚಕರದ್ದಾಗಿರುತ್ತವೆ.",
+        "ruleTip": "ಗೂಗಲ್‌ನಲ್ಲಿ ಹುಡುಕಿದ ಸಂಖ್ಯೆಗಳಿಗೆ ಕರೆ ಮಾಡಬೇಡಿ. ಆ್ಯಪ್ ಒಳಗಿರುವ ಸಹಾಯ ಆಯ್ಕೆ ಬಳಸಿ."
+      },
+      "ta": {
+        "message": "Google Pay வாடிக்கையாளர் சேவை எண்: 09123-XXXXX. உடனே அழைக்கவும்.",
+        "explanation": "கூகுள் தேடலில் வரும் பல எண்கள் மோசடி நபர்களின் எண்கள்.",
+        "ruleTip": "கூகுளில் தேடும் எண்களை அழைக்காதீர்கள். செயலியின் உள்ளே உள்ள உதவியை நாடுங்கள்."
+      },
+      "ml": {
+        "message": "ഗൂഗിൾ പേ കസ്റ്റമർ കെയർ നമ്പർ: 09123-XXXXX. പണം തിരികെ ലഭിക്കാൻ ഉടൻ വിളിക്കുക.",
+        "explanation": "ഗൂഗിളിൽ കാണുന്ന ഇത്തരം നമ്പറുകൾ തട്ടിപ്പുകാരുടേതാണ്.",
+        "ruleTip": "ഗൂഗിളിൽ നിന്ന് ലഭിക്കുന്ന നമ്പറുകളിൽ വിളിക്കരുത്. ആപ്പിലെ സഹായം ഉപയോഗിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-52",
+    "category": "fake_customer_care",
+    "sender": "AD-SBICRD",
+    "message": "SBI Card: For lost card reporting or queries, our official 24x7 customer helpline is 1860-180-1290 or 1800-180-1290. Never share your card PIN with our phone representatives.",
+    "isReal": true,
+    "explanation": "Authentic customer care helpline advisory from SBI Card listing verified official 1800 toll-free numbers and reiterating safety advice.",
+    "ruleTip": "Legitimate bank helplines begin with 1800 or 1860, never with personal 10-digit mobile numbers.",
+    "translations": {
+      "hi": {
+        "message": "एसबीआई कार्ड: कार्ड खो जाने पर आधिकारिक 24x7 हेल्पलाइन 1800-180-1290 है। हमारे फोन प्रतिनिधियों को भी अपना कार्ड पिन कभी न बताएं।",
+        "explanation": "यह एसबीआई कार्ड की वास्तविक आधिकारिक हेल्पलाइन सूचना है।",
+        "ruleTip": "असली बैंक हेल्पलाइन हमेशा 1800 या 1860 से शुरू होती हैं, किसी 10 अंकों के मोबाइल नंबर से नहीं।"
+      },
+      "te": {
+        "message": "SBI కార్డ్: కార్డు పోయినట్లయితే అధికారిక హెల్ప్‌లైన్ 1800-180-1290. ఎవరికీ కార్డ్ PIN చెప్పవద్దు.",
+        "explanation": "ఇది అధికారిక 1800 టోల్-ఫ్రీ నంబర్‌తో కూడిన నిజమైన సందేశం.",
+        "ruleTip": "అధికారిక బ్యాంక్ హెల్ప్‌లైన్‌లు 1800 తో ప్రారంభమవుతాయి."
+      },
+      "kn": {
+        "message": "SBI ಕಾರ್ಡ್: ಕಾರ್ಡ್ ಕಳೆದುಹೋದರೆ ಅಧಿಕೃತ ಸಹಾಯವಾಣಿ 1800-180-1290. ಯಾರಿಗೂ PIN ತಿಳಿಸಬೇಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಸಹಾಯವಾಣಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸಹಾಯವಾಣಿಗಳು 1800 ನಿಂದ ಪ್ರಾರಂಭವಾಗುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "SBI கார்டு: கார்டு தொலைந்தால் அதிகாரப்பூர்வ உதவி எண் 1800-180-1290. யாருக்கும் PIN ஐ கூறாதீர்கள்.",
+        "explanation": "இது முறையான வங்கி உதவி எண் தகவல்.",
+        "ruleTip": "அதிகாரப்பூர்வ எண்கள் 1800 இல் தொடங்கும்."
+      },
+      "ml": {
+        "message": "എസ്ബിഐ കാർഡ്: കാർഡ് നഷ്ടപ്പെട്ടാൽ ഔദ്യോഗിക ഹെൽപ്പ്‌ലൈൻ 1800-180-1290. ആർക്കും പിൻ നൽകരുത്.",
+        "explanation": "ഇത് ഔദ്യോഗിക ബാങ്ക് ഹെൽപ്പ്‌ലൈൻ സന്ദേശമാണ്.",
+        "ruleTip": "യഥാർത്ഥ ഹെൽപ്പ്‌ലൈനുകൾ 1800 ൽ ആരംഭിക്കുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-53",
+    "category": "fake_customer_care",
+    "sender": "SMS from 91223-XXXXX",
+    "message": "IRCTC Refund Support: Your train ticket cancellation refund of Rs 1,120 failed. Call refund executive immediately at 91XXXXXX78 to receive refund via WhatsApp link.",
+    "isReal": false,
+    "explanation": "IRCTC refunds go automatically to your bank account and never arrive via WhatsApp links.",
+    "ruleTip": "Train ticket refunds always credit directly to your original payment card or UPI ID.",
+    "translations": {
+      "hi": {
+        "message": "आईआरसीटीसी रिफंड: आपका 1,120 रुपये का ट्रेन टिकट रिफंड अटक गया है। व्हाट्सएप लिंक से रिफंड पाने के लिए 91XXXXXX78 पर कॉल करें।",
+        "explanation": "आईआरसीटीसी का रिफंड सीधे उसी खाते में आता है जिससे टिकट बुक हुआ था।",
+        "ruleTip": "ट्रेन का रिफंड सीधे आपके खाते में आता है, इसके लिए किसी नंबर पर बात नहीं करनी होती।"
+      },
+      "te": {
+        "message": "IRCTC రీఫండ్: మీ రైలు టికెట్ రీఫండ్ రాలేదు. వాట్సాప్ లింక్ ద్వారా రీఫండ్ పొందడానికి 91XXXXXX78 కి కాల్ చేయండి.",
+        "explanation": "IRCTC రీఫండ్‌లు నేరుగా మీ బ్యాంక్ ఖాతాకే వస్తాయి, వాట్సాప్ ద్వారా రావు.",
+        "ruleTip": "రైలు టికెట్ రీఫండ్ నేరుగా మీ ఖాతాలో జమవుతుంది."
+      },
+      "kn": {
+        "message": "IRCTC ರೀಫಂಡ್: ರದ್ದಾದ ರೈಲು ಟಿಕೆಟ್ ಹಣ ಪಡೆಯಲು WhatsApp ಲಿಂಕ್‌ಗಾಗಿ 91XXXXXX78 ಗೆ ಕರೆ ಮಾಡಿ.",
+        "explanation": "IRCTC ಹಣ ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆಯಾಗುತ್ತದೆ, WhatsApp ಮೂಲಕ ಅಲ್ಲ.",
+        "ruleTip": "ಟಿಕೆಟ್ ರೀಫಂಡ್ ಹಣ ನೇರವಾಗಿ ಖಾತೆಗೆ ಬರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "IRCTC ரீஃபண்ட்: ரயில் டிக்கெட் பணத்தை பெற வாட்ஸ்அப் இணைப்பிற்கு 91XXXXXX78 ஐ அழைக்கவும்.",
+        "explanation": "IRCTC பணம் நேரடியாக உங்கள் வங்கி கணக்கிற்கு மட்டுமே வரும்.",
+        "ruleTip": "ரயில் டிக்கெட் பணம் தானாகவே கணக்கில் சேரும்."
+      },
+      "ml": {
+        "message": "IRCTC റീഫണ്ട്: ട്രെയിൻ ടിക്കറ്റ് റീഫണ്ട് ലഭിക്കാൻ WhatsApp ലിങ്കിനായി 91XXXXXX78 ൽ വിളിക്കുക.",
+        "explanation": "ഐആർസിടിസി റീഫണ്ട് നേരിട്ട് അക്കൗണ്ടിലേക്ക് വരും.",
+        "ruleTip": "റീഫണ്ട് പണം തനിയെ അക്കൗണ്ടിൽ എത്തും."
+      }
+    }
+  },
+  {
+    "id": "quiz-54",
+    "category": "fake_customer_care",
+    "sender": "AD-HDFCBK",
+    "message": "HDFC Bank Alert: For your safety, the official phone banking numbers for senior citizens in your city are available on hdfcbank.com/contact-us. Bank staff will never ask for your NetBanking password.",
+    "isReal": true,
+    "explanation": "Authentic informational bulletin from official bank sender pointing directly to verified contact page on hdfcbank.com.",
+    "ruleTip": "Always bookmark your bank's verified contact webpage for emergency phone numbers.",
+    "translations": {
+      "hi": {
+        "message": "एचडीएफसी बैंक: वरिष्ठ नागरिकों के लिए आधिकारिक फोन बैंकिंग नंबर hdfcbank.com/contact-us पर उपलब्ध हैं। बैंक कर्मचारी कभी पासवर्ड नहीं पूछते।",
+        "explanation": "यह बैंक का वास्तविक सूचना संदेश है जो सीधे आधिकारिक वेबसाइट पर जाने की सलाह देता है।",
+        "ruleTip": "आपातकालीन नंबरों के लिए हमेशा अपनी बैंक की असली वेबसाइट देखें।"
+      },
+      "te": {
+        "message": "HDFC బ్యాంక్: సీనియర్ సిటిజన్ల కోసం అధికారిక నంబర్లు hdfcbank.com/contact-us లో అందుబాటులో ఉన్నాయి.",
+        "explanation": "ఇది అధికారిక వెబ్‌సైట్ వివరాలతో కూడిన నిజమైన సమాచారం.",
+        "ruleTip": "అధికారిక వెబ్‌సైట్ నుండి మాత్రమే ఫోన్ నంబర్లను తీసుకోండి."
+      },
+      "kn": {
+        "message": "HDFC ಬ್ಯಾಂಕ್: ಹಿರಿಯ ನಾಗರಿಕರಿಗಾಗಿ ಅಧಿಕೃತ ಫೋನ್ ಬ್ಯಾಂಕಿಂಗ್ ಸಂಖ್ಯೆಗಳು hdfcbank.com/contact-us ನಲ್ಲಿ ಲಭ್ಯವಿದೆ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ವಿಳಾಸ ನೀಡುವ ನೈಜ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಬ್ಯಾಂಕ್‌ನ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್‌ನಿಂದ ಮಾತ್ರ ಫೋನ್ ನಂಬರ್ ಪಡೆಯಿರಿ."
+      },
+      "ta": {
+        "message": "HDFC வங்கி: மூத்த குடிமக்களுக்கான அதிகாரப்பூர்வ எண்கள் hdfcbank.com/contact-us இல் உள்ளன.",
+        "explanation": "இது முறையான தகவல் செய்தி.",
+        "ruleTip": "வங்கியின் அதிகாரப்பூர்வ இணையதளத்தில் மட்டுமே எண்களைப் பார்க்கவும்."
+      },
+      "ml": {
+        "message": "HDFC ബാങ്ക്: മുതിർന്ന പൗരന്മാർക്കുള്ള ഔദ്യോഗിക ഫോൺ നമ്പറുകൾ hdfcbank.com/contact-us ൽ ലഭ്യമാണ്.",
+        "explanation": "ഇത് ഔദ്യോഗിക വിവര സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക വെബ്സൈറ്റിൽ നിന്ന് മാത്രം നമ്പറുകൾ എടുക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-55",
+    "category": "fake_customer_care",
+    "sender": "Phone Call from +91 94000-XXXXX",
+    "message": "Hello Ma'am, I am from Swiggy / Zomato support. Your food order could not be delivered. Please download 'RustDesk Remote Control' app so I can refund Rs 420 to your bank account.",
+    "isReal": false,
+    "explanation": "Food delivery apps NEVER require customers to download screen-mirroring apps like RustDesk to process refunds.",
+    "ruleTip": "Food delivery refunds are credited back to your payment mode directly inside the Swiggy/Zomato app.",
+    "translations": {
+      "hi": {
+        "message": "नमस्ते मैम, मैं स्विगी/ज़ोमैटो सपोर्ट से बोल रहा हूँ। आपका खाना नहीं पहुंच सका। 420 रुपये का रिफंड पाने के लिए 'RustDesk' रिमोट ऐप डाउनलोड करें।",
+        "explanation": "रिफंड देने के लिए कोई भी कंपनी फोन स्क्रीन शेयर करने वाला ऐप (RustDesk) डाउनलोड करने को नहीं कहती।",
+        "ruleTip": "रिफंड हमेशा सीधे ऐप में आता है, इसके लिए कोई ऐप डाउनलोड न करें।"
+      },
+      "te": {
+        "message": "స్విగ్గీ సపోర్ట్: మీ ఫుడ్ డెలివరీ కాలేదు. రూ. 420 రీఫండ్ పొందడానికి 'RustDesk' యాప్‌ను డౌన్‌లోడ్ చేయండి.",
+        "explanation": "రీఫండ్ కోసం స్క్రీన్ షేరింగ్ యాప్‌లను డౌన్‌లోడ్ చేయమని కంపెనీలు అడగవు.",
+        "ruleTip": "రీఫండ్ నేరుగా మీ యాప్‌లోనే వస్తుంది."
+      },
+      "kn": {
+        "message": "ಸ್ವಿಗ್ಗಿ ಬೆಂಬಲ: ರೂ 420 ಮರಳಿ ಪಡೆಯಲು 'RustDesk' ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.",
+        "explanation": "ಹಣ ಮರಳಿಸಲು ಯಾವುದೇ ಕಂಪನಿ ಸ್ಕ್ರೀನ್ ಶೇರಿಂಗ್ ಆ್ಯಪ್ ಹಾಕಲು ಹೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ರೀಫಂಡ್ ಹಣ ನೇರವಾಗಿ ಆ್ಯಪ್‌ನಲ್ಲೇ ಬರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "ஸ்விகி ஆதரவு: ரூ. 420 திரும்ப பெற 'RustDesk' செயலியை பதிவிறக்கவும்.",
+        "explanation": "பணத்தை திரும்ப தர எந்த நிறுவனமும் செயலி நிறுவ சொல்லாது.",
+        "ruleTip": "பணம் தானாகவே உங்கள் கணக்கில் வந்துவிடும்."
+      },
+      "ml": {
+        "message": "സ്വിഗ്ഗി സപ്പോർട്ട്: 420 രൂപ റീഫണ്ട് ലഭിക്കാൻ 'RustDesk' ആപ്പ് ഡൗൺലോഡ് ചെയ്യുക.",
+        "explanation": "റീഫണ്ടിനായി സ്ക്രീൻ ഷെയറിംഗ് ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യരുത്.",
+        "ruleTip": "റീഫണ്ട് നേരിട്ട് അക്കൗണ്ടിലേക്ക് വരും."
+      }
+    }
+  },
+  {
+    "id": "quiz-56",
+    "category": "fake_customer_care",
+    "sender": "AD-AIRTEL",
+    "message": "Airtel Customer Care: Dial 121 (toll-free from your Airtel SIM) for prepaid balance, plan queries and service requests, or dial 198 for complaints.",
+    "isReal": true,
+    "explanation": "Authentic telecom customer service information citing standard national short codes 121 and 198.",
+    "ruleTip": "National telecom helplines are short 3-digit codes (121, 198) dialed directly from your SIM.",
+    "translations": {
+      "hi": {
+        "message": "एयरटेल ग्राहक सेवा: बैलेंस और प्लान की जानकारी के लिए 121 पर और शिकायतों के लिए 198 पर डायल करें।",
+        "explanation": "यह एयरटेल का प्रामाणिक संदेश है जो राष्ट्रीय 3-अंकों के हेल्पलाइन नंबर (121, 198) की जानकारी दे रहा है।",
+        "ruleTip": "दूरसंचार कंपनियों के आधिकारिक हेल्पलाइन नंबर हमेशा 3 अंकों के (121, 198) होते हैं।"
+      },
+      "te": {
+        "message": "ఎయిర్‌టెల్ కస్టమర్ కేర్: బ్యాలెన్స్ వివరాల కోసం 121, ఫిర్యాదుల కోసం 198 కి డయల్ చేయండి.",
+        "explanation": "ఇది అధికారిక 3 అంకెల టెలికాం హెల్ప్‌లైన్ సందేశం.",
+        "ruleTip": "టెలికాం హెల్ప్‌లైన్‌లు ఎల్లప్పుడూ 3 అంకెల కోడ్‌లు (121, 198)."
+      },
+      "kn": {
+        "message": "ಏರ್‌ಟೆಲ್ ಗ್ರಾಹಕ ಸೇವೆ: ಬ್ಯಾಲೆನ್ಸ್ ವಿಚಾರಣೆಗೆ 121 ಮತ್ತು ದೂರುಗಳಿಗಾಗಿ 198 ಗೆ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಟೆಲಿಕಾಂ ಸಹಾಯವಾಣಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಟೆಲಿಕಾಂ ಸಂಖ್ಯೆಗಳು 3 ಅಂಕಿಯದ್ದಾಗಿರುತ್ತವೆ (121, 198)."
+      },
+      "ta": {
+        "message": "ஏர்டெல் வாடிக்கையாளர் சேவை: தகவல்களுக்கு 121 மற்றும் புகார்களுக்கு 198 ஐ அழைக்கவும்.",
+        "explanation": "இது முறையான தொலைத்தொடர்பு உதவி எண்.",
+        "ruleTip": "அதிகாரப்பூர்வ தொலைத்தொடர்பு எண்கள் 121, 198 ஆகும்."
+      },
+      "ml": {
+        "message": "എയർടെൽ കസ്റ്റമർ കെയർ: വിവരങ്ങൾക്ക് 121 ലും പരാതികൾക്ക് 198 ലും വിളിക്കുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക ടെലികോം സന്ദേശമാണ്.",
+        "ruleTip": "ടെലികോം ഹെൽപ്പ്‌ലൈനുകൾ 3 അക്ക കോഡുകളാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-57",
+    "category": "whatsapp_forwards",
+    "sender": "WhatsApp Message from unknown contact",
+    "message": "Wedding Invitation! My daughter Family Friend P. is getting married on 12-Dec. Please bless the couple. Tap to open wedding card: Wedding_Card_Invitation.apk",
+    "isReal": false,
+    "explanation": "Wedding cards are photos or PDFs, never .apk files that install phone viruses.",
+    "ruleTip": "Never tap to open files ending in .apk. They install spyware that steals your bank passwords.",
+    "translations": {
+      "hi": {
+        "message": "शादी का निमंत्रण! मेरी बेटी प्रिया का विवाह 12 दिसंबर को तय हुआ है। वर-वधू को आशीर्वाद दें। शादी का कार्ड खोलें: Wedding_Card_Invitation.apk",
+        "explanation": "यह खतरनाक 'वेडिंग कार्ड वायरस' है।",
+        "ruleTip": ".apk फाइल पर कभी क्लिक न करें। यह आपके फोन में जासूसी सॉफ्टवेयर डाल देती है।"
+      },
+      "te": {
+        "message": "పెళ్లి ఆహ్వానం! నా కూతురు పెళ్లికి రండి. పెళ్లి పత్రికను తెరవడానికి క్లిక్ చేయండి: Wedding_Card_Invitation.apk",
+        "explanation": "ఇది ప్రమాదకరమైన వైరస్ — పెళ్లి పత్రికలు ఎప్పుడూ .apk ఫైళ్లుగా ఉండవు.",
+        "ruleTip": ".apk తో ముగిసే ఫైళ్లను ఎప్పుడూ తెరవవద్దు."
+      },
+      "kn": {
+        "message": "ಮದುವೆಯ ಆಮಂತ್ರಣ! ಮದುವೆ ಪತ್ರಿಕೆ ನೋಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ: Wedding_Card_Invitation.apk",
+        "explanation": "ಇದು ವಂಚನೆಯ ವೈರಸ್ — ಮದುವೆ ಪತ್ರಿಕೆಗಳು ಎಂದಿಗೂ .apk ಫೈಲ್ ಆಗಿರುವುದಿಲ್ಲ.",
+        "ruleTip": ".apk ಫೈಲ್‌ಗಳನ್ನು ಎಂದಿಗೂ ತೆರೆಯಬೇಡಿ."
+      },
+      "ta": {
+        "message": "திருமண அழைப்பிதழ்! பத்திரிகையை பார்க்க கிளிக் செய்க: Wedding_Card_Invitation.apk",
+        "explanation": "இது ஆபத்தான வைரஸ் — திருமண பத்திரிகைகள் ஒருபோதும் .apk கோப்பாக இருக்காது.",
+        "ruleTip": ".apk கோப்புகளை ஒருபோதும் திறக்காதீர்கள்."
+      },
+      "ml": {
+        "message": "വിവാഹ ക്ഷണക്കത്ത്! വിവാഹ കാർഡ് കാണാൻ ക്ലിക്ക് ചെയ്യുക: Wedding_Card_Invitation.apk",
+        "explanation": "ഇത് അപകടകരമായ വൈറസാണ് — വിവാഹ കാർഡുകൾ ഒരിക്കലും .apk ഫയലുകൾ ആയിരിക്കില്ല.",
+        "ruleTip": ".apk ഫയലുകളിൽ ക്ലിക്ക് ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-58",
+    "category": "whatsapp_forwards",
+    "sender": "Family WhatsApp Group",
+    "message": "Forwarded Many Times: UNESCO declared Indian National Anthem Jana Gana Mana as best anthem in the world! NASA confirms chanting Om from space cures cancer. Forward to 10 groups to prove your patriotism.",
+    "isReal": false,
+    "explanation": "UNESCO and NASA never issue such viral certificates, so do not forward fake claims.",
+    "ruleTip": "Do not forward unverified medical claims or viral chain forwards.",
+    "translations": {
+      "hi": {
+        "message": "कई बार फॉरवर्ड किया गया: यूनेस्को ने 'जन गण मन' को विश्व का सर्वश्रेष्ठ राष्ट्रगान घोषित किया! नासा ने पुष्टि की। 10 ग्रुप में भेजें।",
+        "explanation": "यह फर्जी फॉरवर्ड संदेश है।",
+        "ruleTip": "बिना जांचे-परखे किसी भी फॉरवर्ड किए गए संदेश को आगे न भेजें।"
+      },
+      "te": {
+        "message": "UNESCO మన జాతీయ గీతాన్ని ప్రపంచంలోనే అత్యుత్తమమైనదిగా ప్రకటించింది! 10 గ్రూపులకు ఫార్వర్డ్ చేయండి.",
+        "explanation": "ఇది నకిలీ వాట్సాప్ ఫార్వర్డ్ మెసేజ్.",
+        "ruleTip": "ధృవీకరించని ఫార్వర్డ్ మెసేజ్‌లను ఇతరులకు పంపవద్దు."
+      },
+      "kn": {
+        "message": "UNESCO ನಮ್ಮ ರಾಷ್ಟ್ರಗೀತೆಯನ್ನು ವಿಶ್ವದಲ್ಲೇ ಅತ್ಯುತ್ತಮ ಎಂದು ಘೋಷಿಸಿದೆ! 10 ಗ್ರೂಪ್‌ಗಳಿಗೆ ಫಾರ್ವರ್ಡ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಸುಳ್ಳು ವದಂತಿಗಳನ್ನು ಹರಡುವ ನಕಲಿ ಫಾರ್ವರ್ಡ್ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಪರಿಶೀಲಿಸದ ಫಾರ್ವರ್ಡ್ ಸಂದೇಶಗಳನ್ನು ಇತರರಿಗೆ ಕಳುಹಿಸಬೇಡಿ."
+      },
+      "ta": {
+        "message": "யுனெஸ்கோ நமது தேசிய கீதத்தை உலகின் சிறந்த கீதமாக அறிவித்துள்ளது! 10 குழுக்களுக்கு பகிரவும்.",
+        "explanation": "இது முற்றிலும் பொய்யான வாட்ஸ்அப் செய்தி.",
+        "ruleTip": "உறுதிப்படுத்தப்படாத பார்வேர்டு செய்திகளை பகிராதீர்கள்."
+      },
+      "ml": {
+        "message": "യുനെസ്കോ നമ്മുടെ ദേശീയഗാനത്തെ ലോകത്തെ ഏറ്റവും മികച്ചതായി തിരഞ്ഞെടുത്തു! 10 ഗ്രൂപ്പുകളിലേക്ക് അയക്കുക.",
+        "explanation": "ഇത് വ്യാജ വാട്ട്‌സ്ആപ്പ് പ്രചാരണമാണ്.",
+        "ruleTip": "സ്ഥിരീകരിക്കാത്ത സന്ദേശങ്ങൾ ഫോർവേഡ് ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-59",
+    "category": "whatsapp_forwards",
+    "sender": "Verified Business: Apollo Pharmacy",
+    "message": "Apollo Pharmacy: Your medicine order AP90284 has been packed. Total: Rs 480. Invoice attached in official PDF format. View prescription orders in Apollo 24|7 app.",
+    "isReal": true,
+    "explanation": "Legitimate WhatsApp message from a green-tick verified business account with official PDF receipt without asking for credentials.",
+    "ruleTip": "Notice the green verified business badge on WhatsApp for reputed pharmacy and hospital networks.",
+    "translations": {
+      "hi": {
+        "message": "अपोलो फार्मेसी: आपकी दवाएं पैक हो गई हैं। कुल: 480 रुपये। रसीद आधिकारिक पीडीएफ में संलग्न है। अपोलो ऐप में देखें।",
+        "explanation": "यह ग्रीन-टिक सत्यापित बिजनेस खाते से आया असली संदेश है जिसमें सही बिल पीडीएफ है।",
+        "ruleTip": "व्हाट्सएप पर प्रतिष्ठित अस्पतालों और कंपनियों के नाम के आगे हरा टिक (वेरिफाइड बैज) देखें।"
+      },
+      "te": {
+        "message": "అపోలో ఫార్మసీ: మీ మందుల ఆర్డర్ ప్యాక్ చేయబడింది. మొత్తం: రూ. 480. రసీదు PDF రూపంలో జతచేయబడింది.",
+        "explanation": "ఇది గ్రీన్-టిక్ వెరిఫైడ్ వ్యాపార ఖాతా నుండి వచ్చిన నిజమైన సందేశం.",
+        "ruleTip": "వాట్సాప్‌లో అధికారిక వ్యాపారాలకు ఉండే గ్రీన్ టిక్ మార్కును గమనించండి."
+      },
+      "kn": {
+        "message": "ಅಪೊಲೊ ಫಾರ್ಮಸಿ: ನಿಮ್ಮ ಔಷಧಿಯ ಆರ್ಡರ್ ಸಿದ್ಧವಾಗಿದೆ. ಬಿಲ್ PDF ರೂಪದಲ್ಲಿದೆ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಗ್ರೀನ್ ಟಿಕ್ ಹೊಂದಿರುವ ಖಾತೆಯಿಂದ ಬಂದ ನೈಜ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ವಾಟ್ಸಾಪ್‌ನಲ್ಲಿ ಅಧಿಕೃತ ಸಂಸ್ಥೆಗಳ ಹೆಸರಿನ ಪಕ್ಕದಲ್ಲಿರುವ ಹಸಿರು ಟಿಕ್ ಗುರುತನ್ನು ಗಮನಿಸಿ."
+      },
+      "ta": {
+        "message": "அப்பல்லோ பார்மசி: உங்கள் மருந்துகள் தயாராக உள்ளன. ரசீது PDF வடிவில் உள்ளது.",
+        "explanation": "இது சரிபார்க்கப்பட்ட வணிக கணக்கிலிருந்து வந்த முறையான செய்தி.",
+        "ruleTip": "வாட்ஸ்அப்பில் பச்சை நிற சரிபார்ப்பு குறியீட்டை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "അപ്പോളോ ഫാർമസി: നിങ്ങളുടെ മരുന്ന് ഓർഡർ പാക്ക് ചെയ്തു. രസീത് PDF ആയി അയച്ചിരിക്കുന്നു.",
+        "explanation": "ഇത് ഗ്രീൻ ടിക്ക് ഉള്ള ഔദ്യോഗിക ബിസിനസ്സ് അക്കൗണ്ടിൽ നിന്നുള്ള സന്ദേശമാണ്.",
+        "ruleTip": "വാട്ട്‌സ്ആപ്പിലെ ഗ്രീൻ ടിക്ക് വെരിഫിക്കേഷൻ ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-60",
+    "category": "whatsapp_forwards",
+    "sender": "Unknown WhatsApp contact with police DP",
+    "message": "Mumbai Crime Branch: Your mobile phone number was found involved in 14 illegal hawala transactions. Call Officer V.R. on WhatsApp video call now or FIR will be registered within 30 minutes.",
+    "isReal": false,
+    "explanation": "Police, CBI, or ED never issue arrest threats or summon citizens over WhatsApp video calls.",
+    "ruleTip": "Police send written summons by physical mail, never video calls on WhatsApp.",
+    "translations": {
+      "hi": {
+        "message": "मुंबई क्राइम ब्रांच: आपका नंबर हवाला लेन-देन में पाया गया है। अभी डीएसपी से व्हाट्सएप वीडियो कॉल पर बात करें अन्यथा 30 मिनट में एफआईआर दर्ज होगी।",
+        "explanation": "पुलिस या सीबीआई कभी भी व्हाट्सएप वीडियो कॉल पर धमकी नहीं देती और न ही ऐसे अरेस्ट करती है।",
+        "ruleTip": "पुलिस हमेशा घर पर लिखित नोटिस भेजती है, व्हाट्सएप पर वीडियो कॉल नहीं करती।"
+      },
+      "te": {
+        "message": "క్రైమ్ బ్రాంచ్: మీ నంబర్ హవాలా కేసులో ఇరుక్కుంది. 30 నిమిషాల్లో వాట్సాప్ వీడియో కాల్‌లో మాట్లాడండి లేదంటే FIR నమోదు చేస్తాం.",
+        "explanation": "పోలీసులు ఎప్పుడూ వాట్సాప్ వీడియో కాల్స్ ద్వారా సమన్లు ఇవ్వరు.",
+        "ruleTip": "పోలీసులు నేరుగా లిఖితపూర్వక నోటీసులు ఇస్తారు, వీడియో కాల్స్ చేయరు."
+      },
+      "kn": {
+        "message": "ಕ್ರೈಮ್ ಬ್ರಾಂಚ್: ನಿಮ್ಮ ನಂಬರ್ ಹವಾಲಾ ದಂಧೆಯಲ್ಲಿ ಭಾಗಿಯಾಗಿದೆ. ತಕ್ಷಣ WhatsApp ವೀಡಿಯೊ ಕಾಲ್ ಮಾಡಿ, ಇಲ್ಲವಾದರೆ FIR ದಾಖಲಿಸಲಾಗುವುದು.",
+        "explanation": "ಪೊಲೀಸರು ಎಂದಿಗೂ WhatsApp ವೀಡಿಯೊ ಕಾಲ್ ಮೂಲಕ ಬೆದರಿಕೆ ಹಾಕುವುದಿಲ್ಲ.",
+        "ruleTip": "ಪೊಲೀಸರು ಲಿಖಿತ ನೋಟಿಸ್ ನೀಡುತ್ತಾರೆ, ವೀಡಿಯೊ ಕಾಲ್ ಮಾಡುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "குற்றப்பிரிவு காவல்துறை: உங்கள் எண் சட்டவிரோத செயலில் ஈடுபட்டது. 30 நிமிடத்தில் வாட்ஸ்அப் வீடியோ காலில் பேசவும்.",
+        "explanation": "காவல்துறை வாட்ஸ்அப் வீடியோ கால் மூலம் விசாரிக்காது.",
+        "ruleTip": "காவல்துறை நேரடி நோட்டீஸ் மட்டுமே அனுப்பும்."
+      },
+      "ml": {
+        "message": "ക്രൈംബ്രാഞ്ച്: നിങ്ങളുടെ നമ്പർ ഹവാല ഇടപാടിൽ ഉൾപ്പെട്ടു. ഉടൻ WhatsApp വീഡിയോ കോൾ ചെയ്യുക.",
+        "explanation": "പോലീസ് വീഡിയോ കോളിലൂടെ അറസ്റ്റ് ചെയ്യില്ല.",
+        "ruleTip": "പോലീസ് രേഖാമൂലമുള്ള നോട്ടീസ് അയക്കും, വീഡിയോ കോൾ ചെയ്യില്ല."
+      }
+    }
+  },
+  {
+    "id": "quiz-61",
+    "category": "whatsapp_forwards",
+    "sender": "Verified Business: MakeMyTrip",
+    "message": "MakeMyTrip: Booking Confirmed for Hotel Royal Orchid Bangalore. Check-in: 10-Dec. View booking voucher, hotel address and directions in MMT app.",
+    "isReal": true,
+    "explanation": "Authentic booking confirmation message from a verified green-tick hospitality provider giving factual check-in details without asking for money.",
+    "ruleTip": "Official travel booking alerts contain confirmed hotel voucher details without demanding additional payments.",
+    "translations": {
+      "hi": {
+        "message": "मेकमाईट्रिप: होटल रॉयल ऑर्किड बैंगलोर में आपकी बुकिंग पक्की हुई। चेक-इन: 10-दिसंबर। होटल का पता ऐप में देखें।",
+        "explanation": "यह सत्यापित मेकमाईट्रिप खाते से आई वास्तविक होटल बुकिंग सूचना है।",
+        "ruleTip": "असली बुकिंग संदेश होटल का पता और वाउचर देते हैं, कोई अतिरिक्त पैसा नहीं मांगते।"
+      },
+      "te": {
+        "message": "MakeMyTrip: హోటల్ బుకింగ్ కన్ఫర్మ్ అయింది. చెక్-ఇన్: 10-డిసెంబర్. వివరాలను యాప్‌లో చూడండి.",
+        "explanation": "ఇది అధికారిక వ్యాపార ఖాతా నుండి వచ్చిన నిజమైన హోటల్ బుకింగ్ సందేశం.",
+        "ruleTip": "నిజమైన బుకింగ్ మెసేజ్‌లు ఎలాంటి అదనపు డబ్బులు అడగవు."
+      },
+      "kn": {
+        "message": "MakeMyTrip: ಹೋಟೆಲ್ ಬುಕಿಂಗ್ ಖಚಿತವಾಗಿದೆ. ಚೆಕ್-ಇನ್: 10-ಡಿಸೆಂಬರ್. ವಿವರಗಳನ್ನು ಆ್ಯಪ್‌ನಲ್ಲಿ ನೋಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಟ್ರಾವೆಲ್ ಸಂಸ್ಥೆಯಿಂದ ಬಂದ ನೈಜ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಬುಕಿಂಗ್ ಸಂದೇಶಗಳು ಹೆಚ್ಚುವರಿ ಹಣ ಕೇಳುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "MakeMyTrip: ஹோட்டல் முன்பதிவு உறுதியானது. விவரங்களை செயலியில் பார்க்கவும்.",
+        "explanation": "இது முறையான முன்பதிவு தகவல்.",
+        "ruleTip": "முறையான முன்பதிவு தகவல்கள் கூடுதல் பணம் கேட்காது."
+      },
+      "ml": {
+        "message": "മേക്മൈട്രിപ്പ്: ഹോട്ടൽ ബുക്കിംഗ് സ്ഥിരീകരിച്ചു. വിവരങ്ങൾ ആപ്പിൽ കാണുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ഹോട്ടൽ ബുക്കിംഗ് സന്ദേശമാണ്.",
+        "ruleTip": "യഥാർത്ഥ സന്ദേശങ്ങൾ കൂടുതൽ പണം ആവശ്യപ്പെടില്ല."
+      }
+    }
+  },
+  {
+    "id": "quiz-62",
+    "category": "whatsapp_forwards",
+    "sender": "Unknown Number with young child's crying voice note",
+    "message": "Voice Note attached: 'Dadi please help me! Police caught me in car racing, they are asking for Rs 20,000 to let me go. Don't tell Papa, transfer money now to this number'.",
+    "isReal": false,
+    "explanation": "AI voice cloning and panic extortion scams use fake voice notes to terrify grandparents into sending emergency money.",
+    "ruleTip": "Always hang up and call your grandchild or their parents directly on their known regular phone number.",
+    "translations": {
+      "hi": {
+        "message": "आवाज संदेश: 'दादी मुझे बचा लो! पुलिस ने मुझे पकड़ लिया है और छोड़ने के 20,000 रुपये मांग रहे हैं। पापा को मत बताना, तुरंत पैसे भेजो'।",
+        "explanation": "यह आवाज की नकल (AI वॉयस क्लोनिंग) करके दादा-दादी से पैसे ठगने वाला फ्रॉड है।",
+        "ruleTip": "तुरंत अपने पोते/पोती या उनके माता-पिता को उनके असली फोन नंबर पर कॉल करके सच पता करें।"
+      },
+      "te": {
+        "message": "వాయిస్ మెసేజ్: 'నానమ్మ నన్ను కాపాడు! పోలీసులు నన్ను పట్టుకున్నారు, వదిలేయడానికి రూ. 20,000 అడుగుతున్నారు. నాన్నకి చెప్పకుండా డబ్బులు పంపు'.",
+        "explanation": "ఇది AI వాయిస్ క్లోనింగ్ ద్వారా భయపెట్టి డబ్బులు గుంజే మోసం.",
+        "ruleTip": "వెంటనే మీ పిల్లలకు లేదా మనవడికి తెలిసిన అసలు నంబర్‌కు ఫోన్ చేసి నిజం తెలుసుకోండి."
+      },
+      "kn": {
+        "message": "ಧ್ವನಿ ಸಂದೇಶ: 'ಅಜ್ಜಿ ನನ್ನನ್ನು ಕಾಪಾಡು! ಪೊಲೀಸರು ಹಿಡಿದಿದ್ದಾರೆ, ಬಿಡಲು ರೂ 20,000 ಕೇಳುತ್ತಿದ್ದಾರೆ. ಅಪ್ಪನಿಗೆ ಹೇಳದೆ ಹಣ ಕಳುಹಿಸು'.",
+        "explanation": "ಇದು ಕೃತಕ ಬುದ್ಧಿಮತ್ತೆ (AI) ಮೂಲಕ ಧ್ವನಿ ಸೃಷ್ಟಿಸಿ ವೃದ್ಧರನ್ನು ಹೆದರಿಸಿ ಹಣ ದೋಚುವ ಕುತಂತ್ರ.",
+        "ruleTip": "ತಕ್ಷಣ ನಿಮ್ಮ ಕುಟುಂಬದವರ ಸಾಮಾನ್ಯ ಫೋನ್ ನಂಬರ್‌ಗೆ ಕರೆ ಮಾಡಿ ಸತ್ಯಾಸತ್ಯತೆ ಪರಿಶೀಲಿಸಿ."
+      },
+      "ta": {
+        "message": "குரல் செய்தி: 'பாட்டி என்னை காப்பாற்றுங்கள்! காவல்துறை பிடித்துள்ளது, விடுக்க ரூ. 20,000 கேட்கிறார்கள். அப்பாவிடம் சொல்லாமல் பணம் அனுப்பவும்'.",
+        "explanation": "இது குரலை போலியாக மாற்றி மிரட்டி பணம் பறிக்கும் நவீன மோசடி.",
+        "ruleTip": "உடனே உங்கள் பேரக்குழந்தையின் வழக்கமான எண்ணிற்கு அழைத்து உறுதி செய்யுங்கள்."
+      },
+      "ml": {
+        "message": "വോയ്സ് മെസ്സേജ്: 'മുത്തശ്ശി എന്നെ രക്ഷിക്കൂ! പോലീസ് പിടികൂടി, വിട്ടയക്കാൻ 20,000 രൂപ ചോദിക്കുന്നു. അച്ഛനോട് പറയാതെ പണം അയക്കൂ'.",
+        "explanation": "ശബ്ദം അനുകരിച്ച് ഭയപ്പെടുത്തി പണം തട്ടുന്ന സംഘമാണിത്.",
+        "ruleTip": "ഉടൻ തന്നെ അവരുടെ യഥാർത്ഥ ഫോൺ നമ്പറിലേക്ക് തിരിച്ചുവിളിച്ച് ഉറപ്പുവരുത്തുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-63",
+    "category": "whatsapp_forwards",
+    "sender": "Verified Business: BookMyShow",
+    "message": "BookMyShow: Tickets confirmed for Classical Sitar Concert at Chowdiah Memorial Hall, Bangalore on 14-Dec. Seat: Balcony-E12. Booking ID: WXZ9012. Enjoy the performance!",
+    "isReal": true,
+    "explanation": "Authentic entertainment booking ticket delivered via verified business WhatsApp containing confirmed seat numbers and venue.",
+    "ruleTip": "Legitimate ticketing updates show specific hall and seat details without suspicious external payment links.",
+    "translations": {
+      "hi": {
+        "message": "बुकमाईशो: 14 दिसंबर को बैंगलोर में शास्त्रीय सितार संगीत कार्यक्रम के लिए टिकट पक्के हुए। सीट: बालकनी-E12। बुकिंग आईडी: WXZ9012।",
+        "explanation": "यह सत्यापित बुकमाईशो बिजनेस खाते से आई वास्तविक टिकट सूचना है।",
+        "ruleTip": "असली टिकट संदेशों में सीट संख्या और हॉल का नाम साफ लिखा होता है।"
+      },
+      "te": {
+        "message": "BookMyShow: శాస్త్రీయ సంగీత కచేరీకి టికెట్లు కన్ఫర్మ్ అయ్యాయి. సీటు: బాల్కనీ-E12. బుకింగ్ ID: WXZ9012.",
+        "explanation": "ఇది అధికారిక బుకింగ్ సందేశం.",
+        "ruleTip": "నిజమైన టికెట్ మెసేజ్‌లలో సీటు మరియు వేదిక వివరాలు స్పష్టంగా ఉంటాయి."
+      },
+      "kn": {
+        "message": "BookMyShow: ಶಾಸ್ತ್ರೀಯ ಸಂಗೀತ ಕಾರ್ಯಕ್ರಮಕ್ಕೆ ಟಿಕೆಟ್ ಕನ್ಫರ್ಮ್ ಆಗಿದೆ. ಸೀಟು: ಬಾಲ್ಕನಿ-E12. ಬುಕಿಂಗ್ ಐಡಿ: WXZ9012.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಸಂಸ್ಥೆಯಿಂದ ಬಂದ ನೈಜ ಟಿಕೆಟ್ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಟಿಕೆಟ್ ಸಂದೇಶಗಳಲ್ಲಿ ನಿಖರವಾದ ಸೀಟು ಸಂಖ್ಯೆ ಇರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "BookMyShow: இசை நிகழ்ச்சிக்கு டிக்கெட் உறுதியானது. இருக்கை: பால்கனி-E12.",
+        "explanation": "இது முறையான டிக்கெட் தகவல்.",
+        "ruleTip": "உண்மையான செய்திகளில் இருக்கை எண் தெளிவாக இருக்கும்."
+      },
+      "ml": {
+        "message": "ബുക്ക്മൈഷോ: സംഗീത കച്ചേരിക്ക് ടിക്കറ്റ് ബുക്കിംഗ് സ്ഥിരീകരിച്ചു. സീറ്റ്: ബാൽക്കണി-E12.",
+        "explanation": "ഇത് യഥാർത്ഥ ടിക്കറ്റ് സന്ദേശമാണ്.",
+        "ruleTip": "സീറ്റ് നമ്പറും വേദിയും കൃത്യമായി കാണിക്കും."
+      }
+    }
+  },
+  {
+    "id": "quiz-64",
+    "category": "whatsapp_forwards",
+    "sender": "Verified Business: Tata Power / DGVCL",
+    "message": "Tata Power Delhi: Scheduled power maintenance in your sector on 08-Dec from 10:00 AM to 01:00 PM for transformer servicing. We regret the inconvenience.",
+    "isReal": true,
+    "explanation": "Authentic informational utility maintenance alert specifying advance date and time without threatening disconnection or soliciting money.",
+    "ruleTip": "Maintenance notices giving advance hours without asking for payments are genuine public utility notices.",
+    "translations": {
+      "hi": {
+        "message": "टाटा पावर: ट्रांसफार्मर मरम्मत हेतु आपके इलाके में 08 दिसंबर को सुबह 10 से दोपहर 1 बजे तक बिजली बंद रहेगी। असुविधा के लिए खेद है।",
+        "explanation": "यह बिजली रखरखाव की वास्तविक पूर्व सूचना है जो कोई पैसा नहीं मांग रही।",
+        "ruleTip": "जो संदेश केवल बिजली बंद रहने का समय बताते हैं और पैसे नहीं मांगते, वे असली होते हैं।"
+      },
+      "te": {
+        "message": "టాటా పవర్: ట్రాన్స్‌ఫార్మర్ మరమ్మతుల కోసం డిసెంబర్ 8న ఉదయం 10 నుండి మధ్యాహ్నం 1 గంట వరకు విద్యుత్ సరఫరా నిలిపివేయబడుతుంది.",
+        "explanation": "ఇది నిజమైన ముందస్తు నిర్వహణ సమాచార సందేశం.",
+        "ruleTip": "డబ్బులు అడగని ముందస్తు నిర్వహణ సమాచారాలు నమ్మదగినవి."
+      },
+      "kn": {
+        "message": "ಟಾಟಾ ಪವರ್: ರಿಪೇರಿ ಕೆಲಸಕ್ಕಾಗಿ ಡಿಿಸೆಂಬರ್ 8 ರಂದು ಬೆಳಿಗ್ಗೆ 10 ರಿಂದ ಮಧ್ಯಾಹ್ನ 1 ರವರೆಗೆ ವಿದ್ಯುತ್ ಇರುವುದಿಲ್ಲ.",
+        "explanation": "ಇದು ನೈಜ ಮುನ್ಸೂಚನಾ ಸಂದೇಶವಾಗಿದ್ದು, ಹಣ ಕೇಳುತ್ತಿಲ್ಲ.",
+        "ruleTip": "ಹಣ ಕೇಳದ ಮುಂಜಾಗ್ರತಾ ಸಂದೇಶಗಳು ನೈಜವಾಗಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "டாடா பவர்: பராமரிப்பு பணிகளுக்காக டிசம்பர் 8 அன்று காலை 10 முதல் 1 மணி வரை மின்சாரம் இருக்காது.",
+        "explanation": "இது முறையான பராமரிப்பு அறிவிப்பு.",
+        "ruleTip": "பணம் கேட்காத முன்னறிவிப்புகள் உண்மையானவை."
+      },
+      "ml": {
+        "message": "ടാറ്റാ പവർ: അറ്റകുറ്റപ്പണികൾക്കായി ഡിസംബർ 8 ന് രാവിലെ 10 മുതൽ ഉച്ചയ്ക്ക് 1 വരെ വൈദ്യുതി മുടങ്ങും.",
+        "explanation": "ഇത് മുൻകൂട്ടിയുള്ള യഥാർത്ഥ വിവര സന്ദേശമാണ്.",
+        "ruleTip": "പണം ചോദിക്കാത്ത അറിയിപ്പുകൾ സുരക്ഷിതമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-65",
+    "category": "loan_apps",
+    "sender": "SMS from 91029-XXXXX",
+    "message": "Instant Pre-Approved Personal Loan of Rs 5,00,000! Zero interest for 1 year, no CIBIL check, no documents. Download FastCashLoan.apk to credit money in 5 minutes: http://fast-loan-app.site.example",
+    "isReal": false,
+    "explanation": "Illegal loan apps installed via .apk steal your contacts and photos to blackmail you.",
+    "ruleTip": "Never install loan apps from SMS links or outside the Google Play Store.",
+    "translations": {
+      "hi": {
+        "message": "5,00,000 रुपये का तत्काल लोन मंजूर! 1 साल तक शून्य ब्याज, कोई दस्तावेज नहीं। 5 मिनट में पैसे पाने के लिए FastCashLoan.apk डाउनलोड करें: http://fast-loan-app.site.example",
+        "explanation": "यह अवैध फर्जी लोन ऐप का जाल है।",
+        "ruleTip": "एसएमएस लिंक से कभी कोई लोन ऐप डाउनलोड न करें।"
+      },
+      "te": {
+        "message": "రూ. 5,00,000 తక్షణ లోన్ ఆమోదించబడింది! ఎలాంటి పత్రాలు లేకుండా 5 నిమిషాల్లో డబ్బుల కోసం FastCashLoan.apk ఇన్‌స్టాల్ చేయండి.",
+        "explanation": "ఇది నకిలీ లోన్ యాప్ — ఫోటోలను దొంగిలించి బ్లాక్‌మెయిల్ చేసే ప్రమాదం ఉంది.",
+        "ruleTip": "SMS లింకుల నుండి లోన్ యాప్‌లను ఎప్పుడూ డౌన్‌లోడ్ చేయవద్దు."
+      },
+      "kn": {
+        "message": "ರೂ 5,00,000 ತಕ್ಷಣದ ಸಾಲ ಮಂಜೂರಾಗಿದೆ! ದಾಖಲೆಗಳಿಲ್ಲದೆ ಹಣ ಪಡೆಯಲು FastCashLoan.apk ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಬ್ಲ್ಯಾಕ್‌ಮೇಲ್ ಮಾಡುವ ನಕಲಿ ಲೋನ್ ಆ್ಯಪ್ ಆಗಿದೆ.",
+        "ruleTip": "SMS ನಲ್ಲಿ ಬರುವ ಲೋನ್ ಆ್ಯಪ್‌ಗಳನ್ನು ಎಂದಿಗೂ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "ரூ. 5,00,000 உடனடி கடன் ஒப்புதல்! ஆவணங்கள் தேவையில்லை. FastCashLoan.apk செயலியை நிறுவவும்.",
+        "explanation": "புகைப்படங்களை திருடி மிரட்டும் போலி கடன் செயலி இது.",
+        "ruleTip": "SMS இணைப்புகளிலிருந்து கடன் செயலிகளை பதிவிறக்கம் செய்யாதீர்கள்."
+      },
+      "ml": {
+        "message": "രേഖകളില്ലാതെ 5,00,000 രൂപ ലോൺ! 5 മിനിറ്റിൽ പണം ലഭിക്കാൻ FastCashLoan.apk ഇൻസ്റ്റാൾ ചെയ്യുക.",
+        "explanation": "ഫോട്ടോകൾ ചോർത്തി ബ്ലാക്ക്മെയിൽ ചെയ്യുന്ന വ്യാജ ലോൺ ആപ്പാണിത്.",
+        "ruleTip": "എസ്എംഎസ് ലിങ്കുകളിൽ നിന്ന് ലോൺ ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-66",
+    "category": "loan_apps",
+    "sender": "AD-BAJAJF",
+    "message": "Bajaj Finserv: EMI of INR 2,150.00 for your consumer durable loan (A/c ending 4901) was successfully debited on 02-Dec via ECS. Statement available on bajajfinserv.in.",
+    "isReal": true,
+    "explanation": "Authentic monthly EMI debit confirmation citing masked loan account and directing to the verified official portal bajajfinserv.in.",
+    "ruleTip": "Official NBFC loan statements direct to registered portals (.in or .com) and cite masked account numbers.",
+    "translations": {
+      "hi": {
+        "message": "बजाज फिनसर्व: आपके लोन खाता 4901 की ईएमआई 2,150.00 रुपये ईसीएस (ECS) द्वारा कट गई है। विवरण bajajfinserv.in पर देखें।",
+        "explanation": "यह बजाज फिनसर्व का वास्तविक मासिक किस्त (EMI) कटने का आधिकारिक संदेश है।",
+        "ruleTip": "असली संदेशों में खाता संख्या आधी छिपी होती है और आधिकारिक वेबसाइट दी जाती है।"
+      },
+      "te": {
+        "message": "బజాజ్ ఫిన్‌సర్వ్: మీ లోన్ ఖాతా 4901 కి సంబంధించిన రూ. 2,150 EMI విజయవంతంగా కట్ అయింది.",
+        "explanation": "ఇది అధికారిక EMI చెల్లింపు సందేశం.",
+        "ruleTip": "అధికారిక వెబ్‌సైట్ bajajfinserv.in ని గమనించండి."
+      },
+      "kn": {
+        "message": "ಬಜಾಜ್ ಫಿನ್‌ಸರ್ವ್: ನಿಮ್ಮ ಸಾಲದ ಖಾತೆ 4901 ರ EMI ರೂ 2,150 ಕಡಿತವಾಗಿದೆ. ವಿವರ bajajfinserv.in ನಲ್ಲಿದೆ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಸಾಲದ ಕಂತು ಪಾವತಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಸಂದೇಶದಲ್ಲಿ ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ ಹೆಸರು ಇರುತ್ತದೆ."
+      },
+      "ta": {
+        "message": "பஜாஜ் ஃபின்சர்வ்: உங்கள் லோன் கணக்கு 4901 க்கான EMI ரூ. 2,150 கழிக்கப்பட்டது.",
+        "explanation": "இது முறையான EMI தகவல் செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ bajajfinserv.in தளத்தை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "ബജാജ് ഫിൻസെർവ്: നിങ്ങളുടെ ലോൺ അക്കൗണ്ട് 4901 ലെ EMI 2,150 രൂപ വിജയകരമായി ഡെബിറ്റ് ചെയ്തു.",
+        "explanation": "ഇത് യഥാർത്ഥ ലോൺ ഇടപാട് സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക വെബ്സൈറ്റ് വിലാസം പരിശോധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-67",
+    "category": "loan_apps",
+    "sender": "WhatsApp Call (+91 97222-XXXXX)",
+    "message": "Recovery Agent from Dhani / CashApp: You owe Rs 4,800. If not paid in 1 hour, we will send your Aadhaar photo and phone gallery contacts to your relatives with 'Defaulter' label.",
+    "isReal": false,
+    "explanation": "Fake loan apps steal your contact list and illegally threaten people to extort money.",
+    "ruleTip": "Report illegal loan harassment immediately to Cyber Crime helpline 1930 and national police portal cybercrime.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "लोन रिकवरी एजेंट: आपका 4,800 रुपये बकाया है। 1 घंटे में न चुकाने पर आपके आधार और फोन की फोटो आपके सभी रिश्तेदारों को भेजकर बदनाम करेंगे।",
+        "explanation": "यह फर्जी लोन ऐप वालों की अवैध धमकी है।",
+        "ruleTip": "ऐसी धमकियों से न डरें। तुरंत 1930 साइबर हेल्पलाइन और पुलिस को शिकायत करें।"
+      },
+      "te": {
+        "message": "లోన్ రికవరీ ఏజెంట్: రూ. 4,800 గంటలో చెల్లించకపోతే మీ ఆధార్ ఫోటోను బంధువులకు పంపి పరువు తీస్తాం.",
+        "explanation": "నకిలీ లోన్ యాప్‌ల వేధింపులివి.",
+        "ruleTip": "వెంటనే సైబర్ క్రైమ్ హెల్ప్‌లైన్ 1930 కి ఫిర్యాదు చేయండి."
+      },
+      "kn": {
+        "message": "ಲೋನ್ ರಿಕವರಿ ಏಜೆಂಟ್: 1 ಗಂಟೆಯಲ್ಲಿ ರೂ 4,800 ಕಟ್ಟದಿದ್ದರೆ ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಸಂಬಂಧಿಕರಿಗೆ ಕಳುಹಿಸಿ ಮಾನ ಹರಾಜು ಹಾಕುತ್ತೇವೆ.",
+        "explanation": "ಇದು ನಕಲಿ ಲೋನ್ ಆ್ಯಪ್‌ಗಳ ಅಕ್ರಮ ಬೆದರಿಕೆ.",
+        "ruleTip": "ಹೆದರಬೇಡಿ. ತಕ್ಷಣ ಸೈಬರ್ ಪೊಲೀಸ್ 1930 ಗೆ ದೂರು ನೀಡಿ."
+      },
+      "ta": {
+        "message": "கடன் வசூலிப்பாளர்: 1 மணி நேரத்தில் ரூ. 4,800 கட்டாவிட்டால் உங்கள் புகைப்படங்களை உறவினர்களுக்கு அனுப்பி அவமானப்படுத்துவோம்.",
+        "explanation": "போலி கடன் செயலிகளின் அச்சுறுத்தல் இது.",
+        "ruleTip": "உடனே 1930 சைபர் க்ரைம் உதவி எண்ணை அழைத்து புகாரளிக்கவும்."
+      },
+      "ml": {
+        "message": "ലോൺ റിക്കവറി ഏജന്റ്: 1 മണിക്കൂറിനുള്ളിൽ 4,800 രൂപ അടച്ചില്ലെങ്കിൽ ഫോട്ടോകൾ ബന്ധുക്കൾക്ക് അയക്കും.",
+        "explanation": "വ്യാജ ലോൺ ആപ്പുകളുടെ ഭീഷണിയാണിത്.",
+        "ruleTip": "1930 എന്ന സൈബർ ക്രൈം നമ്പറിൽ ഉടൻ പരാതിപ്പെടുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-68",
+    "category": "loan_apps",
+    "sender": "AD-SBIHLN",
+    "message": "State Bank of India: Your Home Loan Account ending 8912 interest certificate for FY 2025-26 is ready. Download from onlinesbi.sbi or SBI YONO app for tax filing.",
+    "isReal": true,
+    "explanation": "Legitimate home loan provisional tax interest certificate notice directing to official banking portal onlinesbi.sbi.",
+    "ruleTip": "Tax and loan certificates are securely downloaded inside official banking portals.",
+    "translations": {
+      "hi": {
+        "message": "एसबीआई: आपके होम लोन खाता 8912 का ब्याज प्रमाण पत्र तैयार है। टैक्स छूट हेतु onlinesbi.sbi या योनो (YONO) ऐप से डाउनलोड करें।",
+        "explanation": "यह एसबीआई का प्रामाणिक गृह ऋण ब्याज प्रमाण पत्र संदेश है।",
+        "ruleTip": "लोन और टैक्स प्रमाण पत्र हमेशा आधिकारिक ऐप या बैंक की वेबसाइट से ही निकालें।"
+      },
+      "te": {
+        "message": "SBI: మీ హోమ్ లోన్ ఖాతా 8912 వడ్డీ సర్టిఫికెట్ సిద్ధంగా ఉంది. onlinesbi.sbi నుండి డౌన్‌లోడ్ చేసుకోండి.",
+        "explanation": "ఇది నిజమైన బ్యాంక్ సమాచార సందేశం.",
+        "ruleTip": "సర్టిఫికెట్లను అధికారిక బ్యాంక్ పోర్టల్ నుండి మాత్రమే పొందండి."
+      },
+      "kn": {
+        "message": "SBI: ನಿಮ್ಮ ಗೃಹ ಸಾಲದ ಬಡ್ಡಿ ಪ್ರಮಾಣಪತ್ರ ಸಿದ್ಧವಾಗಿದೆ. onlinesbi.sbi ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಸಾಲದ ಮಾಹಿತಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಬ್ಯಾಂಕ್ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ."
+      },
+      "ta": {
+        "message": "SBI: உங்கள் வீட்டுக் கடன் வட்டி சான்றிதழ் தயாராக உள்ளது. onlinesbi.sbi இல் பதிவிறக்கவும்.",
+        "explanation": "இது முறையான வங்கி தகவல் செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ தளத்திலிருந்து மட்டுமே சான்றிதழ்களை பெறவும்."
+      },
+      "ml": {
+        "message": "എസ്ബിഐ: നിങ്ങളുടെ ഭവന വായ്പ പലിശ സർട്ടിഫിക്കറ്റ് തയ്യാറാണ്. onlinesbi.sbi ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ബാങ്ക് അറിയിപ്പാണ്.",
+        "ruleTip": "ഔദ്യോഗിക ബാങ്കിംഗ് പോർട്ടലുകൾ മാത്രം ഉപയോഗിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-69",
+    "category": "loan_apps",
+    "sender": "AD-SIDBIO",
+    "message": "SIDBI: PMMY Mudra loan awareness workshop for small business entrepreneurs at MSME DI Hall, Rajajinagar on 12-Dec. Zero registration fees. Official portal: udyamimitra.in.",
+    "isReal": true,
+    "explanation": "Authentic SIDBI awareness workshop notification mentioning zero registration fees and directing to verified government portal udyamimitra.in.",
+    "ruleTip": "Genuine government enterprise workshops never charge registration fees.",
+    "translations": {
+      "hi": {
+        "message": "सिडबी (SIDBI): छोटे व्यापारियों हेतु 12 दिसंबर को एमएसएमई हॉल में मुद्रा लोन जागरूकता कार्यशाला। कोई पंजीकरण शुल्क नहीं। आधिकारिक पोर्टल: udyamimitra.in।",
+        "explanation": "यह सिडबी द्वारा आयोजित निःशुल्क कार्यशाला की वास्तविक सूचना है।",
+        "ruleTip": "सरकारी जागरूकता शिविर पूरी तरह निःशुल्क होते हैं।"
+      },
+      "te": {
+        "message": "SIDBI: చిన్న వ్యాపారుల కోసం డిసెంబర్ 12న ముద్రా లోన్ వర్క్‌షాప్. ప్రవేశం పూర్తిగా ఉచితం. అధికారిక పోర్టల్: udyamimitra.in.",
+        "explanation": "ఇది అధికారిక SIDBI అవగాహన సదస్సు సందేశం.",
+        "ruleTip": "ప్రభుత్వ సదస్సులు పూర్తిగా ఉచితంగా నిర్వహించబడతాయి."
+      },
+      "kn": {
+        "message": "SIDBI: ಸಣ್ಣ ಉದ್ಯಮಿಗಳಿಗಾಗಿ ಡಿಸೆಂಬರ್ 12 ರಂದು ಮುದ್ರಾ ಸಾಲ ಮಾಹಿತಿ ಕಾರ್ಯಾಗಾರ. ಯಾವುದೇ ಶುಲ್ಕವಿಲ್ಲ. ಅಧಿಕೃತ ಪೋರ್ಟಲ್: udyamimitra.in.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಸಿಡ್ಬಿ ಮಾಹಿತಿ ಕಾರ್ಯಾಗಾರ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಸರ್ಕಾರಿ ಮಾಹಿತಿ ಕಾರ್ಯಾಗಾರಗಳು ಉಚಿತವಾಗಿರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "SIDBI: சிறு வணிகர்களுக்கான முத்ரா கடன் விழிப்புணர்வு முகாம் டிசம்பர் 12 அன்று நடக்கிறது. கட்டணம் இல்லை. தளம்: udyamimitra.in.",
+        "explanation": "இது முறையான SIDBI தகவல் செய்தி.",
+        "ruleTip": "அரசு விழிப்புணர்வு முகாம்கள் முற்றிலும் இலவசம்."
+      },
+      "ml": {
+        "message": "SIDBI: മുദ്ര ലോൺ ബോധവൽക്കരണ ശില്പശാല ഡിസംബർ 12 ന്. രജിസ്ട്രേഷൻ തികച്ചും സൗജന്യം. ഔദ്യോഗിക സൈറ്റ്: udyamimitra.in.",
+        "explanation": "ഇത് ഔദ്യോഗിക SIDBI സന്ദേശമാണ്.",
+        "ruleTip": "സർക്കാർ ശിൽപ്പശാലകൾ സൗജന്യമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-70",
+    "category": "loan_apps",
+    "sender": "AD-CIBILC",
+    "message": "TransUnion CIBIL: Your monthly credit score is 782 (Good). 0 new enquiries in past 30 days. Access full credit report securely on official portal cibil.com.",
+    "isReal": true,
+    "explanation": "Authentic monthly CIBIL score update directing directly to verified credit bureau domain cibil.com without phishing links.",
+    "ruleTip": "Official credit score updates point to cibil.com or experian.in.",
+    "translations": {
+      "hi": {
+        "message": "सिबिल (CIBIL): आपका क्रेडिट स्कोर 782 (अच्छा) है। पिछले 30 दिनों में कोई नई पूछताछ नहीं। पूरी रिपोर्ट cibil.com पर देखें।",
+        "explanation": "यह सिबिल ब्यूरो की वास्तविक मासिक सूचना है जो आधिकारिक वेबसाइट cibil.com पर जाने को कह रही है।",
+        "ruleTip": "असली क्रेडिट स्कोर संदेश हमेशा cibil.com का उल्लेख करते हैं।"
+      },
+      "te": {
+        "message": "CIBIL: మీ క్రెడిట్ స్కోరు 782. పూర్తి నివేదిక కోసం అధికారిక పోర్టల్ cibil.com ని సందర్శించండి.",
+        "explanation": "ఇది నిజమైన క్రెడిట్ స్కోరు సమాచారం.",
+        "ruleTip": "అధికారిక CIBIL వెబ్‌సైట్ cibil.com మాత్రమే."
+      },
+      "kn": {
+        "message": "CIBIL: ನಿಮ್ಮ ಕ್ರೆಡಿಟ್ ಸ್ಕೋರ್ 782 ಆಗಿದೆ. ಸಂಪೂರ್ಣ ವರದಿಗಾಗಿ cibil.com ಗೆ ಭೇಟಿ ನೀಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಕ್ರೆಡಿಟ್ ಸ್ಕೋರ್ ಮಾಹಿತಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ cibil.com ವೆಬ್‌ಸೈಟ್ ಮಾತ್ರ ಬಳಸಿ."
+      },
+      "ta": {
+        "message": "CIBIL: உங்கள் கிரெடிட் ஸ்கோர் 782. முழு அறிக்கையை cibil.com இல் பார்க்கவும்.",
+        "explanation": "இது முறையான CIBIL தகவல் செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ தளம் cibil.com மட்டுமே."
+      },
+      "ml": {
+        "message": "സിബിൽ: നിങ്ങളുടെ ക്രെഡിറ്റ് സ്കോർ 782. പൂർണ്ണ റിപ്പോർട്ടിനായി cibil.com സന്ദർശിക്കുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ക്രെഡിറ്റ് സ്കോർ വിവരമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക സിബിൽ പോർട്ടൽ cibil.com മാത്രം."
+      }
+    }
+  },
+  {
+    "id": "quiz-71",
+    "category": "sim_aadhaar",
+    "sender": "SMS from +91 96111-XXXXX",
+    "message": "Airtel SIM Verification Notice: Your SIM card will be deactivated within 24 hours as your Aadhaar biometric e-KYC has expired. Call Telecom Officer immediately at 96XXXXXX34 to verify.",
+    "isReal": false,
+    "explanation": "Telecom providers NEVER disconnect SIM cards within 24 hours based on an SMS to a personal mobile number.",
+    "ruleTip": "SIM verification is done in person at company stores (Airtel Store, Jio Store), never over the phone.",
+    "translations": {
+      "hi": {
+        "message": "एयरटेल सिम नोटिस: आधार बायोमेट्रिक खत्म होने के कारण आपकी सिम 24 घंटे में बंद हो जाएगी। तुरंत टेलीकॉम अधिकारी 96XXXXXX34 पर कॉल करें।",
+        "explanation": "टेलीकॉम कंपनियां कभी भी 24 घंटे में सिम बंद करने की धमकी नहीं देतीं।",
+        "ruleTip": "सिम सत्यापन हमेशा कंपनी के आधिकारिक स्टोर पर जाकर होता है, कभी फोन कॉल पर नहीं।"
+      },
+      "te": {
+        "message": "ఎయిర్‌టెల్ సిమ్ నోటీసు: ఆధార్ KYC ముగిసినందున మీ సిమ్ 24 గంటల్లో నిలిపివేయబడుతుంది. వెంటనే 96XXXXXX34 కి కాల్ చేయండి.",
+        "explanation": "టెలికాం సంస్థలు ఫోన్ కాల్స్‌లో సిమ్ వెరిఫికేషన్ చేయవు.",
+        "ruleTip": "సిమ్ ధృవీకరణ ఎల్లప్పుడూ అధికారిక దుకాణాలలో నేరుగా జరుగుతుంది."
+      },
+      "kn": {
+        "message": "ಏರ್‌ಟೆಲ್ ಸಿಮ್ ಎಚ್ಚರಿಕೆ: ಆಧಾರ್ ಲಿಂಕ್ ಆಗದ ಕಾರಣ 24 ಗಂಟೆಯಲ್ಲಿ ಸಿಮ್ ಬಂದ್ ಆಗುತ್ತದೆ. ಅಧಿಕಾರಿ 96XXXXXX34 ಗೆ ತಕ್ಷಣ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಯಾವುದೇ ಕಂಪನಿ ಫೋನ್ ಕರೆಯಲ್ಲಿ ಸಿಮ್ ಪರಿಶೀಲನೆ ಮಾಡುವುದಿಲ್ಲ.",
+        "ruleTip": "ಸಿಮ್ ಪರಿಶೀಲನೆಗಾಗಿ ನೇರವಾಗಿ ಏರ್‌ಟೆಲ್ ಕೇಂದ್ರಕ್ಕೆ ಭೇಟಿ ನೀಡಿ."
+      },
+      "ta": {
+        "message": "ஏர்டெல் சிம் அறிவிப்பு: ஆதார் முடிவடைந்ததால் 24 மணி நேரத்தில் சிம் துண்டிக்கப்படும். உடனே 96XXXXXX34 ஐ அழைக்கவும்.",
+        "explanation": "தொலைத்தொடர்பு நிறுவனங்கள் போனில் சிம் சரிபார்ப்பு செய்வதில்லை.",
+        "ruleTip": "சிம் சரிபார்ப்பிற்கு நிறுவனத்தின் கடைக்கு நேரில் செல்லவும்."
+      },
+      "ml": {
+        "message": "എയർടെൽ സിം നോട്ടീസ്: 24 മണിക്കൂറിനുള്ളിൽ നിങ്ങളുടെ സിം കാർഡ് ബ്ലോക്ക് ചെയ്യപ്പെടും. ഉദ്യോഗസ്ഥനെ 96XXXXXX34 ൽ വിളിക്കുക.",
+        "explanation": "ടെലികോം കമ്പനികൾ ഫോണിലൂടെ സിം വെരിഫിക്കേഷൻ നടത്തില്ല.",
+        "ruleTip": "സിം വെരിഫിക്കേഷൻ നേരിട്ട് സ്റ്റോറുകളിൽ മാത്രം ചെയ്യുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-72",
+    "category": "sim_aadhaar",
+    "sender": "AD-UIDAIG",
+    "message": "Aadhaar: OTP for authentication of Aadhaar ending with 4019 is 891048. Valid for 10 minutes. If not requested by you, lock your biometrics at resident.uidai.gov.in or mAadhaar app.",
+    "isReal": true,
+    "explanation": "Authentic UIDAI Aadhaar authentication OTP citing official government portal resident.uidai.gov.in and reminding how to lock biometrics.",
+    "ruleTip": "Notice the official sender header AD-UIDAIG and government domain resident.uidai.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "आधार: आधार 4019 के सत्यापन हेतु ओटीपी 891048 है। यदि आपने यह नहीं मांगा, तो resident.uidai.gov.in या एमआधार ऐप पर बायोमेट्रिक्स लॉक करें।",
+        "explanation": "यह यूआईडीएआई (UIDAI) का वास्तविक आधार प्रमाणीकरण ओटीपी संदेश है।",
+        "ruleTip": "सरकारी यूआईडीएआई का आधिकारिक डोमेन हमेशा resident.uidai.gov.in होता है।"
+      },
+      "te": {
+        "message": "ఆధార్: ఆధార్ 4019 ధృవీకరణ కోసం OTP 891048. ఇది మీరు కాకపోతే resident.uidai.gov.in లో బయోమెట్రిక్స్‌ను లాక్ చేయండి.",
+        "explanation": "ఇది అధికారిక UIDAI నుండి వచ్చిన నిజమైన OTP హెచ్చరిక.",
+        "ruleTip": "అధికారిక ప్రభుత్వ డొమైన్ resident.uidai.gov.in ని గమనించండి."
+      },
+      "kn": {
+        "message": "ಆಧಾರ್: ಆಧಾರ್ 4019 ಪರಿಶೀಲನೆಗೆ OTP 891048. ನೀವಲ್ಲದಿದ್ದರೆ resident.uidai.gov.in ನಲ್ಲಿ ಬಯೋಮೆಟ್ರಿಕ್ಸ್ ಲಾಕ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ UIDAI ಸಂಸ್ಥೆಯಿಂದ ಬಂದ ನೈಜ OTP ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ resident.uidai.gov.in ಮಾತ್ರ."
+      },
+      "ta": {
+        "message": "ஆதார்: ஆதார் 4019 சரிபார்ப்பிற்கான OTP 891048. நீங்கள் செய்யவில்லை எனில் resident.uidai.gov.in இல் பூட்டவும்.",
+        "explanation": "இது முறையான UIDAI ஆதார் OTP செய்தி.",
+        "ruleTip": "அரசு தளம் resident.uidai.gov.in என்பதை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "ആധാർ: ആധാർ 4019 സ്ഥിരീകരണത്തിനുള്ള ഒടിപി 891048. നിങ്ങളല്ലെങ്കിൽ resident.uidai.gov.in ൽ ബയോമെട്രിക്സ് ലോക്ക് ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ യുഐഡിഎഐ ആധാർ ഒടിപി സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക പോർട്ടൽ resident.uidai.gov.in ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-73",
+    "category": "sim_aadhaar",
+    "sender": "SMS from 98200-XXXXX",
+    "message": "Aadhaar Card Alert: Your Aadhaar card has been locked by UIDAI due to suspicious international activity. Click http://uidai-unlock-biometric.com.example to pay Rs 50 unlock fee.",
+    "isReal": false,
+    "explanation": "Aadhaar unlock is completely free on uidai.gov.in and never costs Rs 50 on external sites.",
+    "ruleTip": "Aadhaar biometrics are unlocked completely free on uidai.gov.in, never on .com sites.",
+    "translations": {
+      "hi": {
+        "message": "आधार अलर्ट: संदिग्ध गतिविधियों के कारण आपका आधार लॉक कर दिया गया है। 50 रुपये अनलॉक फीस देकर चालू करने के लिए http://uidai-unlock-biometric.com.example पर क्लिक करें।",
+        "explanation": "आधार को अनलॉक करने के लिए सरकार कभी 50 रुपये फीस नहीं लेती।",
+        "ruleTip": "आधार बायोमेट्रिक uidai.gov.in पर बिल्कुल मुफ्त लॉक और अनलॉक होता है।"
+      },
+      "te": {
+        "message": "ఆధార్ అలర్ట్: మీ ఆధార్ లాక్ చేయబడింది. రూ. 50 ఫీజు చెల్లించి అన్‌లాక్ చేయడానికి http://uidai-unlock-biometric.com.example పై క్లిక్ చేయండి.",
+        "explanation": "ఆధార్ అన్‌లాక్ చేయడానికి ప్రభుత్వం ఎలాంటి ఫీజు తీసుకోదు.",
+        "ruleTip": "ఆధార్ అన్‌లాక్ ఎల్లప్పుడూ uidai.gov.in లో పూర్తిగా ఉచితం."
+      },
+      "kn": {
+        "message": "ಆಧಾರ್ ಎಚ್ಚರಿಕೆ: ನಿಮ್ಮ ಆಧಾರ್ ಲಾಕ್ ಆಗಿದೆ. ರೂ 50 ಶುಲ್ಕ ಪಾವತಿಸಿ ಅನ್‌ಲಾಕ್ ಮಾಡಲು http://uidai-unlock-biometric.com.example ಕ್ಲಿಕ್ ಮಾಡಿ.",
+        "explanation": "ಆಧಾರ್ ಅನ್‌ಲಾಕ್ ಮಾಡಲು ಸರ್ಕಾರ ಯಾವುದೇ ಶುಲ್ಕ ಪಡೆಯುವುದಿಲ್ಲ.",
+        "ruleTip": "ಆಧಾರ್ ಅನ್‌ಲಾಕ್ ಸೇವೆ uidai.gov.in ನಲ್ಲಿ ಸಂಪೂರ್ಣ ಉಚಿತ."
+      },
+      "ta": {
+        "message": "ஆதார் எச்சரிக்கை: உங்கள் ஆதார் முடக்கப்பட்டது. அன்லாக் செய்ய ரூ. 50 கட்டணம் செலுத்த கிளிக் செய்க: http://uidai-unlock-biometric.com.example",
+        "explanation": "ஆதாரை அன்லாக் செய்ய அரசு எந்த கட்டணமும் வசூலிப்பதில்லை.",
+        "ruleTip": "ஆதார் சேவைகள் uidai.gov.in தளத்தில் முற்றிலும் இலவசம்."
+      },
+      "ml": {
+        "message": "ആധാർ അലർട്ട്: നിങ്ങളുടെ ആധാർ ലോക്കായി. 50 രൂപ അടച്ച് അൺലോക്ക് ചെയ്യാൻ http://uidai-unlock-biometric.com.example സന്ദർശിക്കുക.",
+        "explanation": "ആധാർ അൺലോക്ക് ചെയ്യാൻ സർക്കാർ പണം ഈടാക്കില്ല.",
+        "ruleTip": "ആധാർ സേവനങ്ങൾ uidai.gov.in ൽ തികച്ചും സൗജന്യമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-74",
+    "category": "sim_aadhaar",
+    "sender": "AD-JIOINF",
+    "message": "Jio Alert: International Roaming service has been deactivated on your Jio SIM 98450XXXXX as requested. To reactivate, visit MyJio app or jio.com.",
+    "isReal": true,
+    "explanation": "Standard telecom service confirmation for roaming deactivation directing to official jio.com.",
+    "ruleTip": "Legitimate telecom service updates direct to official provider apps without asking for passwords.",
+    "translations": {
+      "hi": {
+        "message": "जियो अलर्ट: आपके अनुरोध पर अंतरराष्ट्रीय रोमिंग सेवा बंद कर दी गई है। पुनः चालू करने के लिए MyJio ऐप या jio.com पर जाएं।",
+        "explanation": "यह जियो का वास्तविक सेवा सूचना संदेश है जो आधिकारिक ऐप या वेबसाइट पर जाने को कह रहा है।",
+        "ruleTip": "असली संदेश कभी भी पासवर्ड या पिन नहीं मांगते।"
+      },
+      "te": {
+        "message": "జియో అలర్ట్: మీ విజ్ఞప్తి మేరకు అంతర్జాతీయ రోమింగ్ నిలిపివేయబడింది. వివరాలకు MyJio యాప్ చూడండి.",
+        "explanation": "ఇది నిజమైన టెలికాం సేవా సందేశం.",
+        "ruleTip": "అధికారిక టెలికాం మెసేజ్‌లు MyJio యాప్‌ను మాత్రమే సూచిస్తాయి."
+      },
+      "kn": {
+        "message": "ಜಿಯೋ ಎಚ್ಚರಿಕೆ: ನಿಮ್ಮ ಕೋರಿಕೆಯಂತೆ ಅಂತರರಾಷ್ಟ್ರೀಯ ರೋಮಿಂಗ್ ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ. ವಿವರಗಳಿಗೆ MyJio ಆ್ಯಪ್ ನೋಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಜಿಯೋ ಸೇವಾ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ನೈಜ ಸಂದೇಶಗಳು ಅಧಿಕೃತ ಆ್ಯಪ್ ಅನ್ನು ಮಾತ್ರ ಸೂಚಿಸುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "ஜியோ எச்சரிக்கை: உங்கள் கோரிக்கையின்படி சர்வதேச ரோமிங் முடக்கப்பட்டது. MyJio செயலியை பார்க்கவும்.",
+        "explanation": "இது முறையான சேவை தகவல் செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ MyJio செயலியை மட்டுமே பயன்படுத்தவும்."
+      },
+      "ml": {
+        "message": "ജിയോ അലർട്ട്: അന്താരാഷ്ട്ര റോമിംഗ് സേവനം നിർജ്ജീവമാക്കി. വിവരങ്ങൾക്ക് MyJio ആപ്പ് കാണുക.",
+        "explanation": "ഇത് യഥാർത്ഥ സേവന സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക MyJio ആപ്പ് മാത്രം ഉപയോഗിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-75",
+    "category": "sim_aadhaar",
+    "sender": "SMS from +91 91100-XXXXX",
+    "message": "DOT Telecom Warning: Your mobile number is involved in bulk spam SMS and will be blocked today by Department of Telecommunications. Contact DOT Verification Officer at 91XXXXXX23.",
+    "isReal": false,
+    "explanation": "Fraudsters impersonate telecom officers with fake blocking threats to frighten you into paying.",
+    "ruleTip": "Department of Telecommunications (DOT) never asks citizens to call personal mobile numbers.",
+    "translations": {
+      "hi": {
+        "message": "दूरसंचार विभाग (DOT) चेतावनी: आपका नंबर स्पैम संदेशों में शामिल है और आज बंद कर दिया जाएगा। तुरंत जांच अधिकारी 91XXXXXX23 पर बात करें।",
+        "explanation": "धोखेबाज दूरसंचार विभाग का अधिकारी बनकर डराते हैं ताकि पैसे वसूल सकें।",
+        "ruleTip": "दूरसंचार विभाग कभी किसी व्यक्तिगत फोन नंबर पर बात करने को नहीं कहता।"
+      },
+      "te": {
+        "message": "DOT టెలికాం హెచ్చరిక: మీ నంబర్ స్పామ్ మెసేజ్‌లలో ఉన్నందున ఈరోజే బ్లాక్ చేయబడుతుంది. వెంటనే అధికారిని 91XXXXXX23 లో సంప్రదించండి.",
+        "explanation": "టెలికాం శాఖ పేరుతో భయపెట్టి డబ్బులు గుంజే మోసం.",
+        "ruleTip": "DOT అధికారులు ఎప్పుడూ వ్యక్తిగత మొబైల్ నంబర్లకు ఫోన్ చేయమని చెప్పరు."
+      },
+      "kn": {
+        "message": "ಟೆಲಿಕಾಂ ಇಲಾಖೆ ಎಚ್ಚರಿಕೆ: ನಿಮ್ಮ ನಂಬರ್ ಬ್ಲಾಕ್ ಮಾಡಲಾಗುವುದು. ತಕ್ಷಣ ತನಿಖಾಧಿಕಾರಿ 91XXXXXX23 ಗೆ ಕರೆ ಮಾಡಿ.",
+        "explanation": "ಸರ್ಕಾರದ ಹೆಸರು ದುರುಪಯೋಗಪಡಿಸಿಕೊಂಡು ಹೆದರಿಸಿ ಹಣ ದೋಚುವ ಕುತಂತ್ರ.",
+        "ruleTip": "ಸರ್ಕಾರಿ ಇಲಾಖೆ ಎಂದಿಗೂ ವೈಯಕ್ತಿಕ ನಂಬರ್‌ಗೆ ಕರೆ ಮಾಡಲು ಹೇಳುವುದಿಲ್ಲ."
+      },
+      "ta": {
+        "message": "தொலைத்தொடர்பு துறை எச்சரிக்கை: உங்கள் எண் முடக்கப்பட உள்ளது. உடனே அதிகாரி 91XXXXXX23 ஐ அழைக்கவும்.",
+        "explanation": "அரசு துறையின் பெயரை பயன்படுத்தி மிரட்டும் மோசடி.",
+        "ruleTip": "தொலைத்தொடர்பு துறை தனிநபர் எண்களை தர மாட்டாது."
+      },
+      "ml": {
+        "message": "ടെലികോം വകുപ്പ് മുന്നറിയിപ്പ്: നിങ്ങളുടെ നമ്പർ ബ്ലോക്ക് ചെയ്യും. ഉടൻ ഉദ്യോഗസ്ഥനെ 91XXXXXX23 ൽ വിളിക്കുക.",
+        "explanation": "ഭയപ്പെടുത്തി പണം തട്ടാനുള്ള വ്യാജ സന്ദേശമാണിത്.",
+        "ruleTip": "ടെലികോം വകുപ്പ് വ്യക്തിഗത നമ്പറുകളിൽ വിളിക്കാൻ ആവശ്യപ്പെടില്ല."
+      }
+    }
+  },
+  {
+    "id": "quiz-76",
+    "category": "sim_aadhaar",
+    "sender": "AD-BSNLIN",
+    "message": "BSNL Mobile: Dear Customer, your prepaid plan of Rs 397 (Validity: 150 Days) will expire on 15-Dec-2026. Recharge on bsnl.co.in or visit customer service center to stay connected.",
+    "isReal": true,
+    "explanation": "Authentic plan expiry reminder from government-owned BSNL pointing to its official portal bsnl.co.in.",
+    "ruleTip": "Notice the official telecom domain bsnl.co.in.",
+    "translations": {
+      "hi": {
+        "message": "बीएसएनएल: प्रिय ग्राहक, आपका 397 रुपये का प्लान 15-दिसंबर को समाप्त होगा। bsnl.co.in पर या सेवा केंद्र जाकर रिचार्ज करें।",
+        "explanation": "यह बीएसएनएल का प्रामाणिक प्लान समाप्ति संदेश है जो आधिकारिक वेबसाइट bsnl.co.in पर जाने को कह रहा है।",
+        "ruleTip": "सरकारी बीएसएनएल का आधिकारिक पता हमेशा bsnl.co.in होता है।"
+      },
+      "te": {
+        "message": "BSNL: మీ రూ. 397 ప్లాన్ డిసెంబర్ 15 న ముగుస్తుంది. bsnl.co.in లో రీఛార్జ్ చేసుకోండి.",
+        "explanation": "ఇది అధికారిక BSNL ప్లాన్ సమాచార సందేశం.",
+        "ruleTip": "అధికారిక BSNL వెబ్‌సైట్ bsnl.co.in మాత్రమే."
+      },
+      "kn": {
+        "message": "BSNL: ನಿಮ್ಮ ರೂ 397 ಪ್ಲಾನ್ ಡಿಸೆಂಬರ್ 15 ಕ್ಕೆ ಮುಕ್ತಾಯವಾಗಲಿದೆ. bsnl.co.in ನಲ್ಲಿ ರೀಚಾರ್ಜ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ BSNL ಸೇವಾ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ bsnl.co.in ಮಾತ್ರ ಬಳಸಿ."
+      },
+      "ta": {
+        "message": "BSNL: உங்கள் ரூ. 397 திட்டம் டிசம்பர் 15 இல் முடிவடைகிறது. bsnl.co.in இல் ரீசார்ஜ் செய்யவும்.",
+        "explanation": "இது முறையான BSNL எச்சரிக்கை செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ தளம் bsnl.co.in மட்டுமே."
+      },
+      "ml": {
+        "message": "ബിഎസ്എൻഎൽ: നിങ്ങളുടെ 397 രൂപ പ്ലാൻ ഡിസംബർ 15 ന് അവസാനിക്കും. bsnl.co.in ൽ റീച്ചാർജ് ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ബിഎസ്എൻഎൽ സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക പോർട്ടൽ bsnl.co.in ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-77",
+    "category": "sim_aadhaar",
+    "sender": "AD-VIINFO",
+    "message": "Vi Alert: Your Vi GIGAnet 4G SIM is active. Free data usage alerts: You have consumed 50% of your 2 GB daily pack today. Dial *199# for balance details.",
+    "isReal": true,
+    "explanation": "Authentic telecom USSD status notification citing standard *199# balance inquiry code.",
+    "ruleTip": "Standard USSD short codes (*199#, *121#) are free, safe ways to check balance without clicking links.",
+    "translations": {
+      "hi": {
+        "message": "वी (Vi) अलर्ट: आपकी 4G सिम सक्रिय है। आज के 2 जीबी पैक का 50% डेटा समाप्त हुआ। बैलेंस जानने के लिए *199# डायल करें।",
+        "explanation": "यह वोडाफोन आइडिया का प्रामाणिक डेटा उपयोग संदेश है।",
+        "ruleTip": "यूएसएसडी कोड (*199#) बैलेंस जांचने का सबसे सुरक्षित और मुफ्त तरीका है।"
+      },
+      "te": {
+        "message": "Vi అలర్ట్: మీ 2 GB రోజువారీ డేటాలో 50% పూర్తయింది. బ్యాలెన్స్ కోసం *199# డయల్ చేయండి.",
+        "explanation": "ఇది నిజమైన టెలికాం డేటా సమాచారం.",
+        "ruleTip": "*199# వంటి USSD కోడ్‌లు బ్యాలెన్స్ చూడటానికి అత్యంత సురక్షితమైనవి."
+      },
+      "kn": {
+        "message": "Vi ಎಚ್ಚರಿಕೆ: ಇಂದಿನ 2 GB ಡೇಟಾದಲ್ಲಿ 50% ಬಳಕೆಯಾಗಿದೆ. ಬ್ಯಾಲೆನ್ಸ್‌ಗಾಗಿ *199# ಡಯಲ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಡೇಟಾ ಬಳಕೆ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಬ್ಯಾಲೆನ್ಸ್ ನೋಡಲು *199# ಕೋಡ್ ಸುರಕ್ಷಿತ ವಿಧಾನವಾಗಿದೆ."
+      },
+      "ta": {
+        "message": "Vi எச்சரிக்கை: இன்றைய 2 GB டேட்டாவில் 50% முடிந்தது. இருப்பு அறிய *199# ஐ அழுத்தவும்.",
+        "explanation": "இது முறையான தொலைத்தொடர்பு செய்தி.",
+        "ruleTip": "*199# போன்ற குறியீடுகள் இருப்பை அறிய பாதுகாப்பான வழி."
+      },
+      "ml": {
+        "message": "Vi അലർട്ട്: ഇന്നത്തെ 2 GB ഡാറ്റയിൽ 50% കഴിഞ്ഞു. ബാലൻസ് അറിയാൻ *199# ഡയൽ ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ ഡാറ്റ അറിയിപ്പാണ്.",
+        "ruleTip": "*199# പോലുള്ള USSD കോഡുകൾ സുരക്ഷിതമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-78",
+    "category": "tax_refund",
+    "sender": "SMS from BZ-INCOMETAX",
+    "message": "Income Tax Refund of Rs 18,450 has been approved. Submit your bank account and debit card ATM PIN to credit refund immediately: http://it-refund-portal.org.example",
+    "isReal": false,
+    "explanation": "The Income Tax Department never asks for your ATM PIN or debit card details for refunds.",
+    "ruleTip": "No legitimate organization ever asks for your ATM PIN.",
+    "translations": {
+      "hi": {
+        "message": "आयकर रिफंड 18,450 रुपये मंजूर हुआ। तुरंत खाते में पैसे पाने के लिए अपना बैंक खाता और एटीएम पिन (ATM PIN) दर्ज करें: http://it-refund-portal.org.example",
+        "explanation": "आयकर विभाग कभी भी रिफंड देने के लिए आपका एटीएम पिन या कार्ड नंबर नहीं मांगता।",
+        "ruleTip": "कोई भी असली सरकारी संस्था कभी आपका एटीएम पिन नहीं मांगती।"
+      },
+      "te": {
+        "message": "ఆదాయపు పన్ను రీఫండ్ రూ. 18,450 ఆమోదించబడింది. వెంటనే పొందడానికి మీ బ్యాంక్ ఖాతా మరియు ATM PIN నమోదు చేయండి: http://it-refund-portal.org.example",
+        "explanation": "ఆదాయపు పన్ను శాఖ ఎప్పుడూ ATM PIN అడగదు.",
+        "ruleTip": "ఏ నిజమైన సంస్థ కూడా మీ ATM PIN ని అడగదు."
+      },
+      "kn": {
+        "message": "ಆದಾಯ ತೆರಿಗೆ ರೀಫಂಡ್ ರೂ 18,450 ಮಂಜೂರಾಗಿದೆ. ಹಣ ಪಡೆಯಲು ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮತ್ತು ATM PIN ನೀಡಿ: http://it-refund-portal.org.example",
+        "explanation": "ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆ ಎಂದಿಗೂ ನಿಮ್ಮ ATM PIN ಕೇಳುವುದಿಲ್ಲ.",
+        "ruleTip": "ಯಾವುದೇ ಕಾರಣಕ್ಕೂ ನಿಮ್ಮ ATM PIN ಯಾರಿಗೂ ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "வருமான வரி ரீஃபண்ட் ரூ. 18,450 ஒப்புதல். பணத்தை பெற உங்கள் வங்கி கணக்கு மற்றும் ATM PIN ஐ உள்ளிடவும்: http://it-refund-portal.org.example",
+        "explanation": "வருமான வரித்துறை ஒருபோதும் ATM PIN ஐ கேட்காது.",
+        "ruleTip": "எந்தவொரு அமைப்பும் உங்கள் ATM PIN ஐ கேட்கக் கூடாது."
+      },
+      "ml": {
+        "message": "ആദായനികുതി റീഫണ്ട് 18,450 രൂപ അനുവദിച്ചു. പണം ലഭിക്കാൻ ബാങ്ക് അക്കൗണ്ടും ATM PIN ഉം നൽകുക: http://it-refund-portal.org.example",
+        "explanation": "ആദായനികുതി വകുപ്പ് ഒരിക്കലും എടിഎം പിൻ ചോദിക്കില്ല.",
+        "ruleTip": "ഒരു യഥാർത്ഥ സ്ഥാപനവും എടിഎം പിൻ ചോദിക്കില്ല."
+      }
+    }
+  },
+  {
+    "id": "quiz-79",
+    "category": "tax_refund",
+    "sender": "AD-ITDEPT",
+    "message": "Income Tax Department: ITR for AY 2025-26 filed on 24-Jul successfully processed under section 143(1). Intimation order sent to registered email. View status on incometax.gov.in.",
+    "isReal": true,
+    "explanation": "Authentic Income Tax processing alert citing Section 143(1) and pointing to the official government tax portal incometax.gov.in.",
+    "ruleTip": "Official income tax communications point exclusively to incometax.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "आयकर विभाग: निर्धारण वर्ष 2025-26 का आईटीआर सफलतापूर्वक संसाधित हुआ। सूचना आदेश ईमेल पर भेजा गया। incometax.gov.in पर स्थिति देखें।",
+        "explanation": "यह आयकर विभाग की वास्तविक सूचना है जो आधिकारिक सरकारी वेबसाइट incometax.gov.in का उल्लेख करती है।",
+        "ruleTip": "आयकर विभाग की आधिकारिक वेबसाइट केवल incometax.gov.in है।"
+      },
+      "te": {
+        "message": "ఆదాయపు పన్ను శాఖ: మీ ITR విజయవంతంగా ప్రాసెస్ చేయబడింది. incometax.gov.in లో స్థితిని చూడండి.",
+        "explanation": "ఇది అధికారిక ప్రభుత్వ పోర్టల్ incometax.gov.in నుండి వచ్చిన నిజమైన సందేశం.",
+        "ruleTip": "అధికారిక ఆదాయపు పన్ను సైట్ incometax.gov.in మాత్రమే."
+      },
+      "kn": {
+        "message": "ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆ: ನಿಮ್ಮ ITR ಯಶಸ್ವಿಯಾಗಿ ಪ್ರಕ್ರಿಯೆಗೊಂಡಿದೆ. ಸ್ಥಿತಿಗತಿಯನ್ನು incometax.gov.in ನಲ್ಲಿ ನೋಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಆದಾಯ ತೆರಿಗೆ ಇಲಾಖೆಯ ನೈಜ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ವೆಬ್‌ಸೈಟ್ incometax.gov.in ಮಾತ್ರ."
+      },
+      "ta": {
+        "message": "வருமான வரித்துறை: உங்கள் ITR வெற்றிகரமாக பரிசீலிக்கப்பட்டது. நிலவரத்தை incometax.gov.in இல் பார்க்கவும்.",
+        "explanation": "இது முறையான அரசு தகவல் செய்தி.",
+        "ruleTip": "அதிகாரப்பூர்வ தளம் incometax.gov.in மட்டுமே."
+      },
+      "ml": {
+        "message": "ആദായനികുതി വകുപ്പ്: നിങ്ങളുടെ ITR വിജയകരമായി പ്രോസസ്സ് ചെയ്തു. incometax.gov.in ൽ പരിശോധിക്കുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക ഗവൺമെന്റ് സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക സൈറ്റ് incometax.gov.in മാത്രം."
+      }
+    }
+  },
+  {
+    "id": "quiz-80",
+    "category": "tax_refund",
+    "sender": "SMS from 98711-XXXXX",
+    "message": "GST Compliance Notice: You have pending tax penalty of Rs 14,200. Settle penalty at 50% discount (Rs 7,100) before 5 PM today or face freezing of bank accounts: http://gst-dispute-settle.live.example",
+    "isReal": false,
+    "explanation": "Tax authorities never offer '50% discount settlements' over SMS links ending in .live with same-day threats.",
+    "ruleTip": "Tax authorities send legal notices through registered post and your official tax portal dashboard.",
+    "translations": {
+      "hi": {
+        "message": "जीएसटी नोटिस: आप पर 14,200 रुपये का टैक्स जुर्माना है। खाता फ्रीज होने से बचाने के लिए आज शाम 5 बजे से पहले 50% छूट (7,100 रुपये) में निपटाएं: http://gst-dispute-settle.live.example",
+        "explanation": "टैक्स विभाग कभी भी एसएमएस पर '50% छूट में जुर्माना भरने' का ऑफर नहीं देता।",
+        "ruleTip": "सरकारी टैक्स नोटिस हमेशा डाक या आधिकारिक पोर्टल पर ही आते हैं।"
+      },
+      "te": {
+        "message": "GST నోటీసు: మీకు రూ. 14,200 పెనాల్టీ ఉంది. 50% తగ్గింపుతో రూ. 7,100 చెల్లించి పరిష్కరించుకోండి: http://gst-dispute-settle.live.example",
+        "explanation": "పన్ను అధికారులు ఎప్పుడూ 50% డిస్కౌంట్‌తో పెనాల్టీలు కట్టమని SMS లు పంపరు.",
+        "ruleTip": "చట్టపరమైన నోటీసులు ఎల్లప్పుడూ అధికారిక పోర్టల్ డాష్‌బోర్డ్‌లో మాత్రమే ఉంటాయి."
+      },
+      "kn": {
+        "message": "GST ನೋಟಿಸ್: ರೂ 14,200 ತೆರಿಗೆ ದಂಡ ಬಾಕಿ ಇದೆ. 50% ರಿಯಾಯಿತಿಯಲ್ಲಿ ರೂ 7,100 ಪಾವತಿಸಿ: http://gst-dispute-settle.live.example",
+        "explanation": "ತೆರಿಗೆ ಇಲಾಖೆ SMS ನಲ್ಲಿ ದಂಡಕ್ಕೆ ಡಿಸ್ಕೌಂಟ್ ಆಫರ್ ನೀಡುವುದಿಲ್ಲ.",
+        "ruleTip": "ಅಧಿಕೃತ ನೋಟಿಸ್‌ಗಳು ಸರ್ಕಾರಿ ಪೋರ್ಟಲ್‌ನಲ್ಲಿ ಮಾತ್ರ ಬರುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "GST அறிவிப்பு: உங்களுக்கு ரூ. 14,200 வரி அபராதம் உள்ளது. 50% தள்ளுபடியில் ரூ. 7,100 செலுத்தவும்: http://gst-dispute-settle.live.example",
+        "explanation": "வரித்துறை ஒருபோதும் தள்ளுபடி சலுகை தந்து அபராதம் வசூலிப்பதில்லை.",
+        "ruleTip": "சட்டப்பூர்வ அறிவிப்புகள் அரசு தளத்தில் மட்டுமே வரும்."
+      },
+      "ml": {
+        "message": "GST നോട്ടീസ്: 14,200 രൂപ നികുതി പിഴയുണ്ട്. 50% ഡിസ്കൗണ്ടിൽ 7,100 രൂപ അടയ്ക്കുക: http://gst-dispute-settle.live.example",
+        "explanation": "നികുതി വകുപ്പ് ഡിസ്കൗണ്ട് നൽകി പിഴ ഈടാക്കില്ല.",
+        "ruleTip": "ഔദ്യോഗിക അറിയിപ്പുകൾ സർക്കാർ പോർട്ടലിൽ മാത്രം വരുന്നു."
+      }
+    }
+  },
+  {
+    "id": "quiz-81",
+    "category": "tax_refund",
+    "sender": "AD-EPFOHO",
+    "message": "EPFO: Pension credit of Rs 3,450 for month of Nov-2026 under EPS-95 has been credited to your bank account ending in 1092 on 01-Dec. Passbook available on epfindia.gov.in or UMANG app.",
+    "isReal": true,
+    "explanation": "Authentic pension credit notification from Employees' Provident Fund Organisation (EPFO) referencing EPS-95, masked account, and official epfindia.gov.in portal.",
+    "ruleTip": "Genuine government pensions cite official portals (epfindia.gov.in, umang.gov.in) without phishing links.",
+    "translations": {
+      "hi": {
+        "message": "ईपीएफओ: ईपीएस-95 के तहत नवंबर-2026 की पेंशन 3,450 रुपये आपके खाता 1092 में जमा कर दी गई है। पासबुक epfindia.gov.in या उमंग ऐप पर देखें।",
+        "explanation": "यह ईपीएफओ की वास्तविक पेंशन जमा होने की सूचना है जो आधिकारिक वेबसाइट epfindia.gov.in पर देखने को कह रही है।",
+        "ruleTip": "सरकारी पेंशन संदेश हमेशा epfindia.gov.in या उमंग ऐप का उल्लेख करते हैं।"
+      },
+      "te": {
+        "message": "EPFO: నవంబర్ పెన్షన్ రూ. 3,450 మీ ఖాతా 1092 లో జమ చేయబడింది. వివరాలు epfindia.gov.in లో చూడండి.",
+        "explanation": "ఇది అధికారిక EPFO పెన్షన్ క్రెడిట్ సందేశం.",
+        "ruleTip": "అధికారిక ప్రభుత్వ పోర్టల్ epfindia.gov.in ని గమనించండి."
+      },
+      "kn": {
+        "message": "EPFO: ನವೆಂಬರ್ ತಿಂಗಳ ಪಿಂಚಣಿ ರೂ 3,450 ನಿಮ್ಮ ಖಾತೆ 1092 ಗೆ ಜಮೆಯಾಗಿದೆ. ಪಾಸ್‌ಬುಕ್ epfindia.gov.in ನಲ್ಲಿ ನೋಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಇಪಿಎಫ್‌ಒ ಪಿಂಚಣಿ ಜಮೆ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್ epfindia.gov.in ಮಾತ್ರ."
+      },
+      "ta": {
+        "message": "EPFO: நவம்பர் மாத ஓய்வூதியம் ரூ. 3,450 உங்கள் கணக்கு 1092 இல் வரவு வைக்கப்பட்டது. விவரங்கள் epfindia.gov.in இல் உள்ளன.",
+        "explanation": "இது முறையான EPFO ஓய்வூதிய தகவல் செய்தி.",
+        "ruleTip": "அரசு தளம் epfindia.gov.in என்பதை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "EPFO: നവംബർ മാസത്തെ പെൻഷൻ തുക 3,450 രൂപ അക്കൗണ്ട് 1092 ൽ ക്രെഡിറ്റ് ചെയ്തു. epfindia.gov.in ൽ പരിശോധിക്കുക.",
+        "explanation": "ഇത് യഥാർത്ഥ EPFO പെൻഷൻ സന്ദേശമാണ്.",
+        "ruleTip": "ഔദ്യോഗിക പോർട്ടൽ epfindia.gov.in ശ്രദ്ധിക്കുക."
+      }
+    }
+  },
+  {
+    "id": "quiz-82",
+    "category": "tax_refund",
+    "sender": "SMS from 93100-XXXXX",
+    "message": "PM Awas Yojana Gramin: Your housing grant of Rs 2,50,000 has been released by Central Government. Deposit document clearance fee of Rs 3,500 to Account 98XXXXXX28 to dispatch sanction certificate.",
+    "isReal": false,
+    "explanation": "Government housing schemes never demand 'clearance fees' to personal bank accounts to release subsidy funds.",
+    "ruleTip": "Government welfare housing grants are disbursed directly with zero file fees.",
+    "translations": {
+      "hi": {
+        "message": "पीएम आवास योजना: केंद्र सरकार द्वारा आपके मकान हेतु 2,50,000 रुपये का अनुदान जारी। स्वीकृति पत्र पाने के लिए 3,500 रुपये इस खाते में जमा करें।",
+        "explanation": "सरकारी आवास योजना का पैसा पाने के लिए कभी कोई फाइल फीस नहीं देनी होती।",
+        "ruleTip": "सरकारी आवास योजना की सहायता राशि के लिए कभी किसी को पैसे न दें।"
+      },
+      "te": {
+        "message": "పిఎం ఆవాస్ యోజన: మీ ఇంటి కోసం రూ. 2,50,000 మంజూరైంది. డాక్యుమెంట్ ఫీజు రూ. 3,500 ఈ ఖాతాలో చెల్లించండి.",
+        "explanation": "ప్రభుత్వ గృహ నిర్మాణ పథకాలకు ఎలాంటి ముందస్తు ఫీజులు ఉండవు.",
+        "ruleTip": "ప్రభుత్వ సంక్షేమ పథకాల కోసం ఎవరికీ డబ్బులు చెల్లించవద్దు."
+      },
+      "kn": {
+        "message": "ಪಿಎಂ ಆವಾಸ್ ಯೋಜನೆ: ನಿಮ್ಮ ಮನೆಗಾಗಿ ರೂ 2,50,000 ಬಿಡುಗಡೆಯಾಗಿದೆ. ದಾಖಲೆ ಶುಲ್ಕವಾಗಿ ರೂ 3,500 ಪಾವತಿಸಿ.",
+        "explanation": "ಸರ್ಕಾರಿ ಮನೆ ಯೋಜನೆಗೆ ಯಾವುದೇ ಮುಂಗಡ ಶುಲ್ಕ ಇರುವುದಿಲ್ಲ.",
+        "ruleTip": "ಸರ್ಕಾರಿ ಯೋಜನೆಗಳ ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ ಹಣ ನೀಡಬೇಡಿ."
+      },
+      "ta": {
+        "message": "பிரதமர் ஆவாஸ் திட்டம்: உங்கள் வீட்டிற்கு ரூ. 2,50,000 நிதி விடுவிக்கப்பட்டது. ஆவண கட்டணமாக ரூ. 3,500 செலுத்தவும்.",
+        "explanation": "அரசு வீட்டு வசதி திட்டங்களுக்கு முன்பணம் தேவையில்லை.",
+        "ruleTip": "அரசு மானியங்களுக்காக ஒருபோதும் பணம் செலுத்தாதீர்கள்."
+      },
+      "ml": {
+        "message": "പിഎം ആവാസ് യോജന: ഭവന നിർമ്മാണത്തിനായി 2,50,000 രൂപ അനുവദിച്ചു. ഡോക്യുമെന്റ് ഫീസായി 3,500 രൂപ അടയ്ക്കുക.",
+        "explanation": "സർക്കാർ ഭവന പദ്ധതികൾക്ക് മുൻകൂറായി ഫീസ് ആവശ്യമില്ല.",
+        "ruleTip": "സർക്കാർ സഹായങ്ങൾക്കായി പണം നൽകരുത്."
+      }
+    }
+  },
+  {
+    "id": "quiz-83",
+    "category": "tax_refund",
+    "sender": "AD-BBMPTX",
+    "message": "BBMP Property Tax: Payment of Rs 1,840.00 received for SAS 2026-27 for Property PID 092-W0192-29 on 03-Dec. Download receipt from bbmptax.karnataka.gov.in. Thank you.",
+    "isReal": true,
+    "explanation": "Authentic municipal property tax receipt confirmation specifying Property Identification Number (PID) and directing to verified municipal government domain bbmptax.karnataka.gov.in.",
+    "ruleTip": "Notice the official state municipal domain ending in karnataka.gov.in.",
+    "translations": {
+      "hi": {
+        "message": "बीबीएमपी संपत्ति कर: संपत्ति संख्या 092-W0192-29 हेतु 1,840 रुपये का कर भुगतान प्राप्त हुआ। रसीद bbmptax.karnataka.gov.in से डाउनलोड करें।",
+        "explanation": "यह नगर निगम संपत्ति कर की वास्तविक रसीद सूचना है जो आधिकारिक सरकारी पोर्टल karnataka.gov.in का उपयोग करती है।",
+        "ruleTip": "सरकारी नगर निगम रसीदों में हमेशा .gov.in डोमेन होता है।"
+      },
+      "te": {
+        "message": "BBMP ప్రాపర్టీ టాక్స్: మీ ఆస్తి పన్ను రూ. 1,840 చెల్లింపు అందింది. రసీదును bbmptax.karnataka.gov.in నుండి డౌన్‌లోడ్ చేసుకోండి.",
+        "explanation": "ఇది అధికారిక ఆస్తి పన్ను రసీదు సందేశం.",
+        "ruleTip": "అధికారిక మునిసిపల్ డొమైన్ karnataka.gov.in ని గమనించండి."
+      },
+      "kn": {
+        "message": "BBMP ಆಸ್ತಿ ತೆರಿಗೆ: ಆಸ್ತಿ PID 092-W0192-29 ಗೆ ರೂ 1,840 ತೆರಿಗೆ ಪಾವತಿಯಾಗಿದೆ. ರಸೀದಿಯನ್ನು bbmptax.karnataka.gov.in ನಿಂದ ಪಡೆಯಿರಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಪಾಲಿಕೆ ಆಸ್ತಿ ತೆರಿಗೆ ಪಾವತಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಅಧಿಕೃತ ಸರ್ಕಾರಿ ವೆಬ್‌ಸೈಟ್‌ಗಳು .gov.in ನಿಂದ ಕೊನೆಗೊಳ್ಳುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "BBMP சொத்து வரி: ரூ. 1,840 வரி செலுத்தப்பட்டது. ரசீதை bbmptax.karnataka.gov.in இல் பதிவிறக்கவும்.",
+        "explanation": "இது முறையான நகராட்சி வரி ரசீது தகவல்.",
+        "ruleTip": "அரசு தளம் karnataka.gov.in என்பதை கவனிக்கவும்."
+      },
+      "ml": {
+        "message": "BBMP വസ്തു നികുതി: 1,840 രൂപ നികുതി ലഭിച്ചു. രസീത് bbmptax.karnataka.gov.in ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക വസ്തു നികുതി രസീത് സന്ദേശമാണ്.",
+        "ruleTip": ".gov.in ഡൊമെയ്‌നുകൾ ഔദ്യോഗികമാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-84",
+    "category": "tax_refund",
+    "sender": "AX-IRCTC",
+    "message": "IRCTC: Train 12628 / Karnataka Express (PNR 452XXXXX42) is running on time today. Your coach S2-34 (Lower Berth). Charting completed. Dial 139 for railway enquiry.",
+    "isReal": true,
+    "explanation": "Authentic Indian Railways train journey status SMS providing PNR, coach, berth preference, and official national railway enquiry number 139.",
+    "ruleTip": "139 is the official, verified Indian Railways customer helpline number.",
+    "translations": {
+      "hi": {
+        "message": "आईआरसीटीसी: ट्रेन 12628 / कर्नाटक एक्सप्रेस (पीएनआर 452XXXXX42) आज समय पर चल रही है। आपका कोच S2-34 (लोअर बर्थ)। रेलवे पूछताछ के लिए 139 डायल करें।",
+        "explanation": "यह भारतीय रेलवे का वास्तविक यात्रा स्थिति संदेश है जिसमें सही पीएनआर और आधिकारिक 139 नंबर दिया गया है।",
+        "ruleTip": "139 भारतीय रेलवे की आधिकारिक हेल्पलाइन है।"
+      },
+      "te": {
+        "message": "IRCTC: రైలు 12628 సమయానికి నడుస్తోంది. మీ కోచ్ S2-34 (దిగువ బెర్త్). రైల్వే విచారణ కోసం 139 కి డయల్ చేయండి.",
+        "explanation": "ఇది అధికారిక రైల్వే ప్రయాణ సమాచార సందేశం.",
+        "ruleTip": "139 భారతీయ రైల్వే అధికారిక హెల్ప్‌లైన్ నంబర్."
+      },
+      "kn": {
+        "message": "IRCTC: ರೈಲು 12628 ಸರಿಯಾದ ಸಮಯಕ್ಕೆ ಚಲಿಸುತ್ತಿದೆ. ನಿಮ್ಮ ಸೀಟು S2-34 (ಕೆಳಗಿನ ಬರ್ತ್). ವಿಚಾರಣೆಗೆ 139 ಡಯಲ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಭಾರತೀಯ ರೈಲ್ವೆ ಮಾಹಿತಿ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "139 ಅಧಿಕೃತ ರೈಲ್ವೆ ವಿಚಾರಣಾ ಸಂಖ್ಯೆಯಾಗಿದೆ."
+      },
+      "ta": {
+        "message": "IRCTC: ரயில் 12628 சரியான நேரத்தில் செல்கிறது. உங்கள் பெட்டி S2-34 (கீழ் படுக்கை). தகவலுக்கு 139 ஐ அழைக்கவும்.",
+        "explanation": "இது முறையான ரயில்வே பயண தகவல் செய்தி.",
+        "ruleTip": "139 அதிகாரப்பூர்வ ரயில்வே உதவி எண்."
+      },
+      "ml": {
+        "message": "IRCTC: ട്രെയിൻ 12628 കൃത്യസമയത്ത് ഓടുന്നു. നിങ്ങളുടെ കോച്ച് S2-34 (ലോവർ ബെർത്ത്). റെയിൽവേ വിവരങ്ങൾക്ക് 139 ഡയൽ ചെയ്യുക.",
+        "explanation": "ഇത് യഥാർത്ഥ റെയിൽവേ യാത്രാ സന്ദേശമാണ്.",
+        "ruleTip": "139 ഔദ്യോഗിക റെയിൽവേ ഹെൽപ്പ്‌ലൈൻ നമ്പറാണ്."
+      }
+    }
+  },
+  {
+    "id": "quiz-85",
+    "category": "tax_refund",
+    "sender": "AD-COWINV",
+    "message": "CoWIN: Dear Citizen, your Digital Covid-19 Precaution Dose Vaccination Certificate (Dose 3) is generated. Download official digital copy securely at cowin.gov.in using OTP.",
+    "isReal": true,
+    "explanation": "Authentic CoWIN health certificate alert pointing directly to the official government portal cowin.gov.in without asking for passwords or payment.",
+    "ruleTip": "Government vaccine certificates are downloaded securely on cowin.gov.in without paying fees.",
+    "translations": {
+      "hi": {
+        "message": "कोविन (CoWIN): आपका डिजिटल टीकाकरण प्रमाण पत्र तैयार है। आधिकारिक प्रति सुरक्षित रूप से cowin.gov.in से डाउनलोड करें।",
+        "explanation": "यह कोविन का वास्तविक सरकारी स्वास्थ्य संदेश है जो केवल आधिकारिक पोर्टल cowin.gov.in का उपयोग करता है।",
+        "ruleTip": "सरकारी स्वास्थ्य प्रमाण पत्र हमेशा cowin.gov.in पर मुफ्त मिलते हैं।"
+      },
+      "te": {
+        "message": "CoWIN: మీ డిజిటల్ టీకా సర్టిఫికెట్ సిద్ధంగా ఉంది. cowin.gov.in నుండి డౌన్‌లోడ్ చేసుకోండి.",
+        "explanation": "ఇది అధికారిక ప్రభుత్వ ఆరోగ్య సమాచార సందేశం.",
+        "ruleTip": "ప్రభుత్వ సర్టిఫికెట్లు cowin.gov.in లో ఉచితంగా లభిస్తాయి."
+      },
+      "kn": {
+        "message": "CoWIN: ನಿಮ್ಮ ಲಸಿಕೆ ಪ್ರಮಾಣಪತ್ರ ಸಿದ್ಧವಾಗಿದೆ. cowin.gov.in ನಿಂದ ಉಚಿತವಾಗಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.",
+        "explanation": "ಇದು ಅಧಿಕೃತ ಸರ್ಕಾರಿ ಆರೋಗ್ಯ ಸೇವಾ ಸಂದೇಶವಾಗಿದೆ.",
+        "ruleTip": "ಸರ್ಕಾರಿ ಪ್ರಮಾಣಪತ್ರಗಳು cowin.gov.in ನಲ್ಲಿ ಉಚಿತವಾಗಿ ದೊರೆಯುತ್ತವೆ."
+      },
+      "ta": {
+        "message": "CoWIN: உங்கள் தடுப்பூசி சான்றிதழ் தயாராக உள்ளது. cowin.gov.in இல் பதிவிறக்கவும்.",
+        "explanation": "இது முறையான அரசு சுகாதார தகவல்.",
+        "ruleTip": "அரசு சான்றிதழ்களை cowin.gov.in இல் இலவசமாக பெறலாம்."
+      },
+      "ml": {
+        "message": "കോവിൻ: നിങ്ങളുടെ വാക്സിനേഷൻ സർട്ടിഫിക്കറ്റ് തയ്യാറാണ്. cowin.gov.in ൽ നിന്ന് ഡൗൺലോഡ് ചെയ്യുക.",
+        "explanation": "ഇത് ഔദ്യോഗിക ആരോഗ്യ സന്ദേശമാണ്.",
+        "ruleTip": "സർക്കാർ സർട്ടിഫിക്കറ്റുകൾ cowin.gov.in ൽ ലഭ്യമാണ്."
+      }
+    }
+  }
+]

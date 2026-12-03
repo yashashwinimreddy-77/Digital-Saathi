@@ -1,0 +1,470 @@
+{
+  "smartphone-touch-basics_en": {
+    "timestamp": 1796219704381,
+    "result": {
+      "hasVerifiedVideo": false,
+      "source": "slideshow_fallback",
+      "reason": "No suitable video found in your language or fallbacks. Interactive step-by-step slideshow is active.",
+      "status": "fallback_active"
+    }
+  },
+  "whatsapp-send-message-photo_en": {
+    "timestamp": 1795614504691,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "y3EdIiJeTXk",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/y3EdIiJeTXk?rel=0&autoplay=0",
+      "title": "How to Use Whatsapp - Beginner's Guide",
+      "channelName": "Howfinity",
+      "durationSeconds": 605,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "video-call-family_en": {
+    "timestamp": 1795614506449,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "sghayXZ_RK0",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/sghayXZ_RK0?rel=0&autoplay=0",
+      "title": "How to Use Whatsapp - 2025 Beginner's Guide",
+      "channelName": "Howfinity",
+      "durationSeconds": 621,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "upi-digital-payments-awareness_en": {
+    "timestamp": 1795614507211,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "iI2NaN_QVTI",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/iI2NaN_QVTI?rel=0&autoplay=0",
+      "title": "How UPI Works: Real-Time Payments in India | Paypal | Zelle",
+      "channelName": "ByteMonk",
+      "durationSeconds": 578,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "google-maps-finding-places_en": {
+    "timestamp": 1795614507869,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "tui9hq9lfsU",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/tui9hq9lfsU?rel=0&autoplay=0",
+      "title": "How To Use Google Maps! (Complete Beginners Guide)",
+      "channelName": "LoFi Alpaca",
+      "durationSeconds": 370,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "irctc-train-ticket-basics_en": {
+    "timestamp": 1795614508765,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "o1_8ObssBUA",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/o1_8ObssBUA?rel=0&autoplay=0",
+      "title": "How to Book Train Tickets Online using IRCTC RailOne App | Step-by-Step Guide 2026",
+      "channelName": "ALL4GOOD",
+      "durationSeconds": 780,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "govt-pension-services-digilocker_en": {
+    "timestamp": 1795614510155,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "ZqG5K_0yca0",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ZqG5K_0yca0?rel=0&autoplay=0",
+      "title": "How to Submit Jeevan Pramaan (Digital Life Certificate) Using Face Authentication | EPFO Guide",
+      "channelName": "OFFICIAL EPFO",
+      "durationSeconds": 156,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "email-basics-reading-writing_en": {
+    "timestamp": 1795614511205,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "PEB9jEXh0X4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/PEB9jEXh0X4?rel=0&autoplay=0",
+      "title": "Gmail Tutorial for Beginners - 2026 Update",
+      "channelName": "Howfinity",
+      "durationSeconds": 766,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "internet-browsing-safely_en": {
+    "timestamp": 1795614511953,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "yrln8nyVBLU",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/yrln8nyVBLU?rel=0&autoplay=0",
+      "title": "Safe Web Surfing: Top Tips for Kids and Teens Online",
+      "channelName": "watchwellcast",
+      "durationSeconds": 302,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "digital-banking-safety-fundamentals_en": {
+    "timestamp": 1795614512743,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "GAt3AgWqwV4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/GAt3AgWqwV4?rel=0&autoplay=0",
+      "title": "How to Use an ATM | Step-by-Step Guide | Money Instructor",
+      "channelName": "Money Instructor",
+      "durationSeconds": 186,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_kn": {
+    "timestamp": 1795614513472,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "whatsapp-send-message-photo_kn": {
+    "timestamp": 1795614516138,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "DN5eDl0qa-4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DN5eDl0qa-4?rel=0&autoplay=0",
+      "title": "[Kannada] WhatsApp tutorial for Beginners part 1 (All tips and tricks about WhatsApp)",
+      "channelName": "Nagus help",
+      "durationSeconds": 866,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "video-call-family_kn": {
+    "timestamp": 1795614516954,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "p6HipLNBpTs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/p6HipLNBpTs?rel=0&autoplay=0",
+      "title": "To video call allow whatsapp|| access to your microphone || whats app video call problem in kannada",
+      "channelName": "Vinod tech kannada",
+      "durationSeconds": 102,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "upi-digital-payments-awareness_kn": {
+    "timestamp": 1795614517633,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "zOBAhdUtuOk",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/zOBAhdUtuOk?rel=0&autoplay=0",
+      "title": "Credit Card to Bank Account / UPI Transfer FREE in 2026 | Kannada",
+      "channelName": "Needs Of Public",
+      "durationSeconds": 266,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "google-maps-finding-places_kn": {
+    "timestamp": 1795614518653,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "AWXuIFvTrbA",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/AWXuIFvTrbA?rel=0&autoplay=0",
+      "title": "HOW TO USE GOOGLE MAPS TO REACH YOUR DESTINATION KANNADA | NAVIGATION USING GOOGLE MAPS KANNADA",
+      "channelName": "Tech in Sagein",
+      "durationSeconds": 239,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "irctc-train-ticket-basics_kn": {
+    "timestamp": 1795614519611,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "s0t06Yh-sXE",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/s0t06Yh-sXE?rel=0&autoplay=0",
+      "title": "Train Ticket Booking Process | IRCTC | Tatkal Booking | WL, RAC, PQWL  | Masth Magaa | Amar Prasad",
+      "channelName": "Masth Magaa",
+      "durationSeconds": 784,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "govt-pension-services-digilocker_kn": {
+    "timestamp": 1795614520674,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "DVIcZxX6RdI",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/DVIcZxX6RdI?rel=0&autoplay=0",
+      "title": "Jeevan Praman patra Apply || in mobile just 5 minutes || Life certificate online apply 2025-26",
+      "channelName": "AJ Tech Kannada",
+      "durationSeconds": 623,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "email-basics-reading-writing_kn": {
+    "timestamp": 1795614521668,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "uirEAOt-U4o",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/uirEAOt-U4o?rel=0&autoplay=0",
+      "title": "How to mail to someone else in Gmail kannada | What is CC BCC in Gmail kannada | How to send a photo",
+      "channelName": "Tech in Sagein",
+      "durationSeconds": 162,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "internet-browsing-safely_kn": {
+    "timestamp": 1795614522918,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "ySjTdd-bWbo",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ySjTdd-bWbo?rel=0&autoplay=0",
+      "title": "Helping Hands - Internet Safety - Kannada",
+      "channelName": "Key Education Foundation - Channel for Parents",
+      "durationSeconds": 483,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "digital-banking-safety-fundamentals_kn": {
+    "timestamp": 1795614523872,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "l1WQYhMFWPc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/l1WQYhMFWPc?rel=0&autoplay=0",
+      "title": "How To Apply Canara Bank ATM Card in Whatsapp | In Kannada | Canara Whatsapp Banking | #canara",
+      "channelName": "vijay kannada creations in karnataka",
+      "durationSeconds": 365,
+      "videoLanguage": "Kannada",
+      "videoLanguageCode": "kn",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_te": {
+    "timestamp": 1796046854773,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "yihOiU4tIjU",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/yihOiU4tIjU?rel=0&autoplay=0",
+      "title": "How To Swipe / Go Back on iPhone",
+      "channelName": "Technomentary",
+      "durationSeconds": 98,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_gu": {
+    "timestamp": 1796046895881,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_ml": {
+    "timestamp": 1796046908942,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_as": {
+    "timestamp": 1796046917737,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_or": {
+    "timestamp": 1796046952914,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "4rbbE9H0UnM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/4rbbE9H0UnM?rel=0&autoplay=0",
+      "title": "Swipe Gestures",
+      "channelName": "Parker Burton",
+      "durationSeconds": 60,
+      "videoLanguage": "Odia",
+      "videoLanguageCode": "or",
+      "isFallbackLanguage": false,
+      "languageNote": null,
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_pa": {
+    "timestamp": 1796046960869,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "4rbbE9H0UnM",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/4rbbE9H0UnM?rel=0&autoplay=0",
+      "title": "Swipe Gestures",
+      "channelName": "Parker Burton",
+      "durationSeconds": 60,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in Hindi. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_mr": {
+    "timestamp": 1796046970858,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  },
+  "smartphone-touch-basics_bn": {
+    "timestamp": 1796047026254,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "itWtfdkMfCc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
+      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
+      "channelName": "Ultra Value Tech",
+      "durationSeconds": 80,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": true,
+      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
+      "status": "verified"
+    }
+  }
+}

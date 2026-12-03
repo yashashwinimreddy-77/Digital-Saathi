@@ -1,0 +1,424 @@
+[
+  {
+    "id": "smartphone-touch-basics",
+    "category": "smartphone_basics",
+    "level": "beginner",
+    "title": "Holding, Tapping and Swiping Your Smartphone",
+    "summary": "Learn the three basic finger touches: gentle tap, long press, and smooth swipe.",
+    "estimatedMinutes": 5,
+    "icon": "Smartphone",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Gentle Tap (Like Ringing a Doorbell)",
+        "instruction": "Use the soft tip of your index finger or thumb. Touch the screen lightly and lift your finger immediately. Do not press hard with your fingernail.",
+        "narration": "To tap, touch the screen lightly with the soft pad of your finger and lift it quickly, just like ringing a doorbell.",
+        "tip": "If the screen doesn't respond, ensure your fingers are dry and clean.",
+        "screenMockup": {
+          "type": "touch_demo",
+          "action": "tap",
+          "target": "App Icon"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Long Press (Press and Hold)",
+        "instruction": "Place your finger on an icon or message and hold it down for two seconds without moving it until a small menu pops up.",
+        "narration": "A long press means keeping your finger rested on the screen for two full seconds. This reveals helpful options.",
+        "tip": "Use this to select a message or delete an app you no longer need.",
+        "screenMockup": {
+          "type": "touch_demo",
+          "action": "long_press",
+          "target": "Message Bubble"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Swipe (Scrolling Up and Down)",
+        "instruction": "Place your finger gently on the screen and slide it upwards to read more, like turning the page of a physical newspaper.",
+        "narration": "To scroll, gently slide your finger upwards or downwards across the glass. Lift your finger when you are done.",
+        "tip": "Move slowly and calmly. There is no rush.",
+        "screenMockup": {
+          "type": "touch_demo",
+          "action": "swipe_up",
+          "target": "News Article"
+        }
+      }
+    ]
+  },
+  {
+    "id": "whatsapp-send-message-photo",
+    "category": "whatsapp",
+    "level": "beginner",
+    "title": "Sending WhatsApp Messages and Family Photos",
+    "summary": "How to open a chat, type a message or send a voice note, and share photos with children or grandchildren.",
+    "estimatedMinutes": 7,
+    "icon": "MessageCircle",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Open WhatsApp and Find Your Contact",
+        "instruction": "Look for the green WhatsApp icon with a telephone inside. Tap it once. Look for your family member's name or picture in the list.",
+        "narration": "Open WhatsApp by tapping the green telephone icon. Then tap on the name of your family member.",
+        "tip": "You can ask a family member to pin their contact to the very top for you.",
+        "screenMockup": {
+          "type": "chat_list",
+          "selected": "Son / Daughter"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Type or Send a Voice Note",
+        "instruction": "Tap the text box at the bottom to type. If typing is difficult, press and hold the green microphone icon and speak your message clearly.",
+        "narration": "To send a voice note, hold down the green microphone icon, speak with ease, and let go when you are finished.",
+        "tip": "Release your finger to send immediately, or slide left to cancel if you want to record again.",
+        "screenMockup": {
+          "type": "chat_screen",
+          "highlight": "mic_button"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Sending a Beautiful Photo",
+        "instruction": "Tap the paperclip icon (or plus sign) at the bottom right. Choose 'Gallery'. Tap the photo you want, then tap the green arrow to send.",
+        "narration": "Tap the paperclip icon, choose Gallery, pick the photo you love, and tap the green send button.",
+        "tip": "Never send photos of your bank passbook, cheques, or identity cards to unknown numbers.",
+        "screenMockup": {
+          "type": "photo_picker",
+          "action": "share_photo"
+        }
+      }
+    ]
+  },
+  {
+    "id": "video-call-family",
+    "category": "video_calls",
+    "level": "beginner",
+    "title": "Making and Answering a Video Call",
+    "summary": "See your loved ones face-to-face across any city or country without costly phone bills.",
+    "estimatedMinutes": 6,
+    "icon": "Video",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Finding the Video Camera Icon",
+        "instruction": "Open the WhatsApp or Google Meet chat with the person you want to see. Look at the top right corner for the camera icon.",
+        "narration": "In the top right corner of the chat, tap the small camera icon to start seeing your family member.",
+        "tip": "Check that your Wi-Fi or mobile data is turned on before calling.",
+        "screenMockup": {
+          "type": "video_start",
+          "highlight": "camera_icon"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Answering an Incoming Video Call",
+        "instruction": "When your phone rings with video, swipe the green camera icon upwards to accept. If you swipe red, the call will disconnect.",
+        "narration": "When a call arrives, swipe the green camera upwards to answer with a smile.",
+        "tip": "Hold the phone at eye level so your face is clearly lit by room light.",
+        "screenMockup": {
+          "type": "incoming_call",
+          "action": "swipe_green_up"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Ending the Call Comfortably",
+        "instruction": "When you have finished chatting, tap the red circle with the telephone handset facing down to hang up.",
+        "narration": "To end the conversation, tap the red telephone button.",
+        "tip": "Always say goodbye first so your family knows you are hanging up.",
+        "screenMockup": {
+          "type": "in_call",
+          "highlight": "red_end_call"
+        }
+      }
+    ]
+  },
+  {
+    "id": "upi-digital-payments-awareness",
+    "category": "upi_awareness",
+    "level": "beginner",
+    "title": "Golden Rule of UPI: PIN is ONLY for Sending Money",
+    "summary": "Understand Google Pay, PhonePe, and Paytm safely. The most critical safety rule in digital banking.",
+    "estimatedMinutes": 8,
+    "icon": "ShieldCheck",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "The Most Important Rule: Receiving Money NEVER Needs a PIN",
+        "instruction": "If someone says 'Enter your UPI PIN to receive pension, prize, refund, or lottery', it is 100% a FRAUD. You ONLY enter your secret PIN when YOU are paying out money.",
+        "narration": "Remember this golden rule: You NEVER enter your UPI PIN to receive money. A PIN is only typed when you are paying someone.",
+        "tip": "If anyone sends you a QR code to receive money, do not scan it.",
+        "screenMockup": {
+          "type": "alert_rule",
+          "severity": "critical",
+          "headline": "NO PIN NEEDED TO RECEIVE MONEY"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Checking the Merchant Name Before Paying",
+        "instruction": "When scanning a shopkeeper's QR code, look closely at the name that appears on the screen. Confirm it matches the shop sign before entering any amount.",
+        "narration": "Always read the name displayed on your screen before typing your PIN. Ensure it matches your local store or vendor.",
+        "tip": "Ask the store keeper: 'Is your registered name Mr. Sharma?' before approving.",
+        "screenMockup": {
+          "type": "qr_payment",
+          "highlight": "verified_merchant_name"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "What to Do If You Feel Confused",
+        "instruction": "Press the phone's Home button immediately to exit. No money can leave your account unless you explicitly entered your secret 4 or 6 digit PIN.",
+        "narration": "If a screen looks unfamiliar or someone is rushing you on a phone call, simply close the app. You are always safe as long as your PIN is secret.",
+        "tip": "Never share your UPI PIN or Bank OTP with anyone, even someone claiming to be bank manager.",
+        "screenMockup": {
+          "type": "pin_protection",
+          "safeAction": "press_home"
+        }
+      }
+    ]
+  },
+  {
+    "id": "google-maps-finding-places",
+    "category": "google_maps",
+    "level": "intermediate",
+    "title": "Finding Nearby Hospitals, Pharmacies and Temples",
+    "summary": "Use voice search on Google Maps to find medical shops, clinics, and bus stops near you.",
+    "estimatedMinutes": 7,
+    "icon": "MapPin",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Open Maps and Tap the Voice Microphone",
+        "instruction": "Open the Google Maps app (the colorful pin icon). In the search bar at the top, tap the microphone symbol.",
+        "narration": "Open Maps and tap the microphone icon in the top search bar. You don't need to type.",
+        "tip": "Speak in your mother tongue: Kannada, Hindi, Tamil, Telugu or any language.",
+        "screenMockup": {
+          "type": "maps_home",
+          "highlight": "mic_icon"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Speak Your Destination Clearly",
+        "instruction": "Say 'Nearby Apollo Pharmacy' or 'Nearest Government Hospital'. The map will list the closest locations with their opening hours.",
+        "narration": "Speak your destination clearly, such as nearby pharmacy or clinic. The closest options will appear.",
+        "tip": "Look for the green 'Open Now' tag before heading out.",
+        "screenMockup": {
+          "type": "maps_results",
+          "firstResult": "Apollo Pharmacy - 400m away (Open Now)"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Tap Directions (Blue Arrow)",
+        "instruction": "Tap the blue button that says 'Directions' or 'Start'. The map will guide you with loud, clear voice instructions step by step.",
+        "narration": "Tap the blue Directions button. A friendly voice will announce each turn along your route.",
+        "tip": "You can select the walking person icon if you are walking rather than driving.",
+        "screenMockup": {
+          "type": "navigation_view",
+          "action": "start_guidance"
+        }
+      }
+    ]
+  },
+  {
+    "id": "irctc-train-ticket-basics",
+    "category": "booking_train_bus",
+    "level": "intermediate",
+    "title": "Checking Train Timings and PNR Status on IRCTC",
+    "summary": "Check whether your train ticket is confirmed (CNF) without standing in crowded railway station queues.",
+    "estimatedMinutes": 8,
+    "icon": "Train",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Understanding Your 10-Digit PNR Number",
+        "instruction": "On your railway ticket or SMS, find the 10-digit number called 'PNR'. This is your unique ticket reservation number.",
+        "narration": "Every train ticket has a 10-digit PNR number. It is printed on the top-left of physical tickets or in your booking SMS.",
+        "tip": "Keep your ticket or SMS in front of you.",
+        "screenMockup": {
+          "type": "ticket_view",
+          "highlight": "pnr_number"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Entering PNR in the Official Portal",
+        "instruction": "Open the IRCTC Rail Connect app or official website. Tap 'PNR Status', type your 10 digits carefully, and tap Submit.",
+        "narration": "Tap on PNR Status, enter the ten digits carefully, and press the green submit button.",
+        "tip": "Solve the simple number puzzle (like 5 + 3 = 8) to prove you are a human learner.",
+        "screenMockup": {
+          "type": "pnr_input",
+          "action": "submit"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Reading Your Coach and Berth Number",
+        "instruction": "Look at the status: 'CNF' means confirmed! It will display your Coach (e.g., S3, B2) and Berth Number (e.g., 24 Lower Berth).",
+        "narration": "When you see CNF, your seat is confirmed. Note down your coach number and berth position.",
+        "tip": "Lower Berth (LB) is easiest for senior citizens without climbing.",
+        "screenMockup": {
+          "type": "status_card",
+          "status": "CNF / B1 / 21 (Lower Berth)"
+        }
+      }
+    ]
+  },
+  {
+    "id": "govt-pension-services-digilocker",
+    "category": "government_services",
+    "level": "intermediate",
+    "title": "Accessing Jeevan Pramaan & DigiLocker for Pensioners",
+    "summary": "Submit your annual Life Certificate (Jeevan Pramaan) from home and access Aadhaar safely.",
+    "estimatedMinutes": 9,
+    "icon": "Landmark",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "What is Digital Life Certificate (Jeevan Pramaan)?",
+        "instruction": "Pensioners no longer need to physically travel to the bank treasury every November. You can verify your existence using your smartphone face authentication.",
+        "narration": "Jeevan Pramaan lets senior pensioners submit their digital life certificate directly from home using their smartphone camera.",
+        "tip": "Ensure your room has good daylight so the camera recognizes your face easily.",
+        "screenMockup": {
+          "type": "govt_portal",
+          "service": "Jeevan Pramaan"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Safe Aadhaar Authentication",
+        "instruction": "Open the official Jeevan Pramaan Face App. Enter your Aadhaar number and PPO (Pension Payment Order) number. An OTP will be sent to your registered mobile.",
+        "narration": "Type your Aadhaar and PPO numbers carefully. Enter the one-time OTP sent to your registered SIM card.",
+        "tip": "Never give your phone to an unknown stranger to do this. A trusted family member or authorized postman can assist.",
+        "screenMockup": {
+          "type": "aadhaar_auth",
+          "action": "face_scan"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Downloading the Confirmation Receipt",
+        "instruction": "Once authenticated, a green checkmark will appear with Pramaan ID. Your bank or treasury is updated automatically.",
+        "narration": "When the green tick appears, your life certificate is successfully submitted for the full year.",
+        "tip": "Take a screenshot of the Pramaan ID for your peace of mind.",
+        "screenMockup": {
+          "type": "certificate_success",
+          "status": "Approved for 2026-2027"
+        }
+      }
+    ]
+  },
+  {
+    "id": "email-basics-reading-writing",
+    "category": "email",
+    "level": "beginner",
+    "title": "Opening, Reading and Replying to Official Emails",
+    "summary": "How to navigate your Gmail inbox, identify bank statements, and ignore spam emails.",
+    "estimatedMinutes": 6,
+    "icon": "Mail",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Opening Gmail and Finding Unread Messages",
+        "instruction": "Tap the colorful 'M' icon for Gmail. Unread emails have bold dark text. Tap once to open and read.",
+        "narration": "Tap the Gmail icon. Emails in bold letters are new messages waiting for you to read.",
+        "tip": "Official bank emails will always end with the bank's official domain name (like @sbi.co.in or @hdfcbank.com), not @gmail.com.",
+        "screenMockup": {
+          "type": "inbox_view",
+          "highlight": "bank_statement"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Opening PDF Bank Statements",
+        "instruction": "Scroll to the bottom of the email to find the PDF attachment. Tap on it. It will ask for a password (usually your date of birth or PAN).",
+        "narration": "Tap the document at the bottom to view your monthly statement. The email body explains what password to type.",
+        "tip": "Bank statement passwords are standard combinations, such as your birth date DDMM followed by last 4 digits of your mobile number.",
+        "screenMockup": {
+          "type": "attachment_view",
+          "fileName": "Monthly_Account_Statement.pdf"
+        }
+      },
+      {
+        "stepNumber": 3,
+        "title": "Spotting and Deleting Suspicious Emails",
+        "instruction": "If an email says 'You won 50 Lakhs' or 'Your account will be blocked within 2 hours', tap the Trash Can icon immediately.",
+        "narration": "Any email claiming urgent account closure or lottery prizes is fake. Tap the trash can icon to delete it safely.",
+        "tip": "No real bank ever closes an account because you didn't click an email link.",
+        "screenMockup": {
+          "type": "spam_action",
+          "action": "delete_to_trash"
+        }
+      }
+    ]
+  },
+  {
+    "id": "internet-browsing-safely",
+    "category": "internet_browsing",
+    "level": "beginner",
+    "title": "Safe Web Browsing: Looking for the Padlock Symbol",
+    "summary": "How to use Google Chrome safely, search for news, and verify secure websites.",
+    "estimatedMinutes": 5,
+    "icon": "Globe",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Opening Google Chrome",
+        "instruction": "Tap the round red, yellow, green and blue circle icon. This is Google Chrome, your window to the internet.",
+        "narration": "Tap the round Google Chrome icon to open the web browser.",
+        "tip": "You can tap the house icon in Chrome to always return to your clean home page.",
+        "screenMockup": {
+          "type": "browser_home"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Checking the Security Padlock",
+        "instruction": "Look at the web address bar at the very top. Safe websites have a lock symbol or 'https://'. Never enter personal details on sites with a red warning triangle.",
+        "narration": "Always check for the closed padlock symbol at the top of the browser bar. This means the connection is private and secure.",
+        "tip": "If Chrome shows 'Not Secure', do not type your name, phone number, or passwords.",
+        "screenMockup": {
+          "type": "url_bar",
+          "highlight": "lock_icon"
+        }
+      }
+    ]
+  },
+  {
+    "id": "digital-banking-safety-fundamentals",
+    "category": "digital_banking_awareness",
+    "level": "beginner",
+    "title": "Digital Banking Awareness: Safe ATM & Net Banking",
+    "summary": "Protecting your debit card, understanding OTP expiration, and safe daily limits.",
+    "estimatedMinutes": 7,
+    "icon": "CreditCard",
+    "steps": [
+      {
+        "stepNumber": 1,
+        "title": "Shielding Your Hand at the ATM",
+        "instruction": "When typing your 4-digit ATM PIN, cover the keypad with your free hand or wallet. Hidden cameras cannot see your code if your hand is shielding it.",
+        "narration": "Always shield the keypad with your other hand when typing your secret PIN at an ATM or card machine.",
+        "tip": "Check that the card slot does not feel loose or tampered before inserting your card.",
+        "screenMockup": {
+          "type": "atm_safety",
+          "action": "shield_keypad"
+        }
+      },
+      {
+        "stepNumber": 2,
+        "title": "Understanding What an OTP Actually Says",
+        "instruction": "Before you type an OTP, read the English or regional text in the SMS! If it says 'OTP to debit Rs 10,000', do not enter it unless you intended to pay that amount.",
+        "narration": "Always read the full message containing your OTP. Look at the exact amount of money written in the text.",
+        "tip": "Fraudsters often tell seniors 'Read the number to cancel'. Entering or sharing it approves the payment!",
+        "screenMockup": {
+          "type": "sms_otp_sample",
+          "amount": "Rs 10,000",
+          "warning": "Read amount before sharing!"
+        }
+      }
+    ]
+  }
+]

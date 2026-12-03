@@ -1,0 +1,32 @@
+[
+  {
+    "lessonId": "smartphone-basics-1",
+    "languageCode": "en",
+    "source": "youtube",
+    "youtubeVideoId": "",
+    "title": "How to Touch, Tap and Swipe on a Smartphone",
+    "channelName": "Senior Citizens Technology Trust",
+    "durationSeconds": 320,
+    "status": "pending_review"
+  },
+  {
+    "lessonId": "whatsapp-basics-1",
+    "languageCode": "en",
+    "source": "youtube",
+    "youtubeVideoId": "",
+    "title": "Sending Your First WhatsApp Message and Photo",
+    "channelName": "Digital India Learning",
+    "durationSeconds": 410,
+    "status": "pending_review"
+  },
+  {
+    "lessonId": "upi-safety-1",
+    "languageCode": "en",
+    "source": "youtube",
+    "youtubeVideoId": "",
+    "title": "Safe UPI Payments - Why You Never Enter a PIN to Receive Money",
+    "channelName": "RBI Kehta Hai Official",
+    "durationSeconds": 240,
+    "status": "pending_review"
+  }
+]
