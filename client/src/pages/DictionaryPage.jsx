@@ -36,17 +36,19 @@ import {
 } from 'lucide-react';
 
 const CATEGORIES = [
-  { id: 'all', key: 'dictCatAll', label: 'All Words' },
-  { id: 'security', key: 'dictCatSecurity', label: 'Security' },
-  { id: 'banking', key: 'dictCatBanking', label: 'Banking' },
-  { id: 'internet', key: 'dictCatInternet', label: 'Internet' },
-  { id: 'basics', key: 'dictCatBasics', label: 'Basics' },
-  { id: 'apps', key: 'dictCatApps', label: 'Apps' }
+  { id: 'all', key: 'dictCatAll' },
+  { id: 'security', key: 'dictCatSecurity' },
+  { id: 'banking', key: 'dictCatBanking' },
+  { id: 'internet', key: 'dictCatInternet' },
+  { id: 'basics', key: 'dictCatBasics' },
+  { id: 'apps', key: 'dictCatApps' }
 ];
 
 const SPEECH_LANG_MAP = {
   en: 'en-IN', hi: 'hi-IN', te: 'te-IN', kn: 'kn-IN', ta: 'ta-IN', ml: 'ml-IN',
-  mr: 'mr-IN', bn: 'bn-IN', gu: 'gu-IN', pa: 'pa-IN', or: 'or-IN', as: 'as-IN', ur: 'ur-IN'
+  mr: 'mr-IN', bn: 'bn-IN', gu: 'gu-IN', pa: 'pa-IN', or: 'or-IN', as: 'as-IN',
+  ur: 'ur-IN', sa: 'sa-IN', ks: 'ks-IN', sd: 'sd-IN', ne: 'ne-NP', kok: 'kok-IN',
+  mai: 'mai-IN', mni: 'mni-IN', brx: 'brx-IN', doi: 'doi-IN', sat: 'sat-IN'
 };
 
 function interpolate(str, vars = {}) {
@@ -103,12 +105,12 @@ export default function DictionaryPage({ navigateTo }) {
 
   const currentLangLabel = useMemo(() => {
     const found = Array.isArray(languages) ? languages.find(l => l.code === currentLanguage) : null;
-    return found ? `${found.nativeName} (${found.name})` : currentLanguage;
+    return found ? (found.nativeName || found.name) : currentLanguage;
   }, [languages, currentLanguage]);
 
   const catLabel = useCallback((catId) => {
     const found = CATEGORIES.find(c => c.id === catId);
-    return found ? (t(found.key) || found.label) : catId;
+    return found ? t(found.key) : catId;
   }, [t]);
 
   const loadDailyAndBank = useCallback(async () => {
@@ -655,7 +657,7 @@ export default function DictionaryPage({ navigateTo }) {
       </div>
 
       {/* Global Page Read Aloud Player */}
-      <ReadAloudPlayer textToRead={pageReadAloudText} />
+      <ReadAloudPlayer contentToRead={pageReadAloudText} title={t('dictTitle')} />
 
       {/* Page Header */}
       <section>

@@ -80,7 +80,7 @@ export default function LessonCard({ lesson, onOpen }) {
               className="btn btn-secondary btn-icon-square"
               style={{ minHeight: '44px', minWidth: '44px', padding: '6px' }}
               title={saved ? t('saved') : t('save')}
-              aria-label={saved ? 'Remove from saved lessons' : 'Save lesson for offline'}
+              aria-label={saved ? t('lessonRemoveSavedAria') : t('lessonSaveOfflineAria')}
             >
               <Bookmark size={20} fill={saved ? 'var(--color-accent)' : 'none'} color={saved ? 'var(--color-accent)' : 'currentColor'} />
             </button>
@@ -112,7 +112,7 @@ export default function LessonCard({ lesson, onOpen }) {
           </span>
           <span>•</span>
           <span style={{ textTransform: 'capitalize', fontWeight: 700 }}>
-            {t(`level${lesson.level.charAt(0).toUpperCase() + lesson.level.slice(1)}`) || lesson.level}
+            {t(`level${lesson.level.charAt(0).toUpperCase() + lesson.level.slice(1)}`)}
           </span>
         </div>
 

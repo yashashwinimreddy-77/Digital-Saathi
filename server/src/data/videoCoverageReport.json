@@ -1,0 +1,197 @@
+{
+  "generatedAt": "2026-12-29T04:47:18.997Z",
+  "totalLessons": 10,
+  "lessonsWithVideo": 10,
+  "summaryText": "10 of 10 lessons have a video",
+  "quota": {
+    "date": "2026-12-29",
+    "searchesUsed": 5,
+    "maxDailySearches": 90,
+    "searchesRemaining": 85,
+    "quotaExceeded": false,
+    "lastError": null,
+    "quotaMessage": null
+  },
+  "lessons": [
+    {
+      "lessonId": "smartphone-touch-basics",
+      "lessonTitle": "Holding, Tapping and Swiping Your Smartphone",
+      "category": "smartphone_basics",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "Smartphone Basics for Seniors: A Simple Beginner's Guide | UKDHC",
+      "channelName": "UKDHC",
+      "youtubeVideoId": "IRpWQBijChs",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "or",
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "lessonId": "whatsapp-send-message-photo",
+      "lessonTitle": "Sending WhatsApp Messages and Family Photos",
+      "category": "whatsapp",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How To Use WHATSAPP - Beginner’s Guide",
+      "channelName": "Trevor Nace",
+      "youtubeVideoId": "bx8rPNeR2os",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "kn",
+        "hi",
+        "en"
+      ]
+    },
+    {
+      "lessonId": "video-call-family",
+      "lessonTitle": "Making and Answering a Video Call",
+      "category": "video_calls",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How to Use Whatsapp - 2025 Beginner's Guide",
+      "channelName": "Howfinity",
+      "youtubeVideoId": "sghayXZ_RK0",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "upi-digital-payments-awareness",
+      "lessonTitle": "Golden Rule of UPI: PIN is ONLY for Sending Money",
+      "category": "upi_awareness",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How UPI Works: Real-Time Payments in India | Paypal | Zelle",
+      "channelName": "ByteMonk",
+      "youtubeVideoId": "iI2NaN_QVTI",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "google-maps-finding-places",
+      "lessonTitle": "Finding Nearby Hospitals, Pharmacies and Temples",
+      "category": "google_maps",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How To Use Google Maps! (Complete Beginners Guide)",
+      "channelName": "LoFi Alpaca",
+      "youtubeVideoId": "tui9hq9lfsU",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "irctc-train-ticket-basics",
+      "lessonTitle": "Checking Train Timings and PNR Status on IRCTC",
+      "category": "booking_train_bus",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How to Book Train Tickets Online using IRCTC RailOne App | Step-by-Step Guide 2026",
+      "channelName": "ALL4GOOD",
+      "youtubeVideoId": "o1_8ObssBUA",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "govt-pension-services-digilocker",
+      "lessonTitle": "Accessing Jeevan Pramaan & DigiLocker for Pensioners",
+      "category": "government_services",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How to Submit Jeevan Pramaan (Digital Life Certificate) Using Face Authentication | EPFO Guide",
+      "channelName": "OFFICIAL EPFO",
+      "youtubeVideoId": "ZqG5K_0yca0",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "email-basics-reading-writing",
+      "lessonTitle": "Opening, Reading and Replying to Official Emails",
+      "category": "email",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "Gmail Tutorial for Beginners - 2026 Update",
+      "channelName": "Howfinity",
+      "youtubeVideoId": "PEB9jEXh0X4",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "internet-browsing-safely",
+      "lessonTitle": "Safe Web Browsing: Looking for the Padlock Symbol",
+      "category": "internet_browsing",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "Safe Web Surfing: Top Tips for Kids and Teens Online",
+      "channelName": "watchwellcast",
+      "youtubeVideoId": "yrln8nyVBLU",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    },
+    {
+      "lessonId": "digital-banking-safety-fundamentals",
+      "lessonTitle": "Digital Banking Awareness: Safe ATM & Net Banking",
+      "category": "digital_banking_awareness",
+      "hasVideo": true,
+      "videoLanguageCode": "en",
+      "videoLanguage": "English",
+      "title": "How to Use an ATM | Step-by-Step Guide | Money Instructor",
+      "channelName": "Money Instructor",
+      "youtubeVideoId": "GAt3AgWqwV4",
+      "source": "youtube",
+      "reason": "Verified YouTube tutorial",
+      "availableLanguages": [
+        "en",
+        "kn",
+        "hi"
+      ]
+    }
+  ]
+}

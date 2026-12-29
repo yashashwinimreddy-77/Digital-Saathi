@@ -4,7 +4,6 @@ import { useAuth } from '../../context/AuthContext';
 import ReadAloudPlayer from '../common/ReadAloudPlayer';
 import {
   ShieldAlert,
-  ShieldCheck,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
@@ -14,54 +13,33 @@ import {
   Copy,
   ClipboardPaste,
   Smartphone,
-  Bell,
-  MessageSquare,
   PhoneCall,
   PhoneOff,
-  Check,
-  Delete,
-  Sparkles,
-  Lock,
-  Clock,
-  HelpCircle,
-  Award
+  Lock
 } from 'lucide-react';
 
 const FAKE_OTP = '482910';
 const FAKE_MOBILE = '98XXXXXX00';
 
-export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
-  const { t, currentLanguage } = useLanguage();
+export default function MockOTPExercise({ guided = true, onBack }) {
+  const { t } = useLanguage();
   const { toggleComplete } = useAuth ? useAuth() : { toggleComplete: () => {} };
 
-  // Exercise steps:
-  // 0: App Login (Enter mobile -> Send OTP)
-  // 1: Find OTP (Notification banner & Messages app)
-  // 2: Copy OTP (Hold & copy or "Copy code" button)
-  // 3: Paste OTP & Verify in Practice Bank
-  // 4: Golden Rule Safety Lesson & Interactive Mini Test (Scam Phone Call)
-  // 5: Final Scorecard & Completion
   const [step, setStep] = useState(0);
-
-  // Device Style: 'android' | 'iphone'
   const [deviceStyle, setDeviceStyle] = useState('android');
-
-  // Interactive states
-  const [mobileInput, setMobileInput] = useState(FAKE_MOBILE);
+  const [mobileInput] = useState(FAKE_MOBILE);
   const [showNotification, setShowNotification] = useState(false);
-  const [activeScreen, setActiveScreen] = useState('bank'); // 'bank' | 'messages'
+  const [activeScreen, setActiveScreen] = useState('bank');
   const [copiedOtp, setCopiedOtp] = useState(false);
   const [showCopyTooltip, setShowCopyTooltip] = useState(false);
   const [otpInput, setOtpInput] = useState('');
   const [resendTimer, setResendTimer] = useState(30);
   const [resendActive, setResendActive] = useState(false);
-  const [inputError, setInputError] = useState('');
+  const [inputErrorKey, setInputErrorKey] = useState('');
 
-  // Mini-test state
   const [testAnswered, setTestAnswered] = useState(false);
   const [userChoseCorrect, setUserChoseCorrect] = useState(false);
 
-  // Score tracking for Test Mode
   const [testScore, setTestScore] = useState({
     foundOtp: false,
     copiedOtp: false,
@@ -71,7 +49,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
 
   const timerRef = useRef(null);
 
-  // Resend countdown
   useEffect(() => {
     if (step >= 1 && resendTimer > 0) {
       timerRef.current = setInterval(() => {
@@ -88,27 +65,15 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
     return () => clearInterval(timerRef.current);
   }, [step, resendTimer]);
 
-  // Read Aloud narration per step
   const getNarrationText = () => {
-    if (step === 0) {
-      return "Practice Bank Login. Step 1: Tap the Send OTP button to request your one time password.";
-    }
-    if (step === 1) {
-      return "Step 1: Finding your OTP. Notice the fake SMS notification banner that appeared at the top of your phone. Tap it or open the Messages app to read your six-digit OTP.";
-    }
-    if (step === 2) {
-      return "Step 2: Copying your OTP. You can tap the Copy Code button on the notification, or press and hold the six-digit number 482910 to copy it to your clipboard.";
-    }
-    if (step === 3) {
-      return "Step 3: Pasting and Verifying. Return to the Practice Bank app, paste the code into the OTP box, and tap Verify. If you ever do not receive an OTP, wait for the timer and tap Resend OTP.";
-    }
-    if (step === 4) {
-      return "Safety Lesson and Mini Test. Remember the Golden Rule: An OTP is a secret key. Enter it only where you asked for it. Never tell your OTP to anyone on a phone call. Answer the incoming call challenge below.";
-    }
-    return "OTP Practice Complete! You scored 100 percent and successfully mastered reading, copying, and protecting your OTP from scammers.";
+    if (step === 0) return t('otpNarrStep0');
+    if (step === 1) return t('otpNarrStep1');
+    if (step === 2) return t('otpNarrStep2');
+    if (step === 3) return t('otpNarrStep3');
+    if (step === 4) return t('otpNarrStep4');
+    return t('otpNarrStep5');
   };
 
-  // Step 0: User taps "Send OTP"
   const handleSendOtp = () => {
     setStep(1);
     setShowNotification(true);
@@ -116,34 +81,29 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
     setResendActive(false);
   };
 
-  // Step 1: User taps notification or messages
   const handleOpenNotification = () => {
     setActiveScreen('messages');
     setStep(2);
     setTestScore(prev => ({ ...prev, foundOtp: true }));
   };
 
-  // Step 2: User copies code via "Copy Code" button or press & hold
   const handleCopyCode = () => {
     setCopiedOtp(true);
     setShowCopyTooltip(false);
     setTestScore(prev => ({ ...prev, copiedOtp: true }));
-    // Automatically transition to Bank app after short delay
     setTimeout(() => {
       setActiveScreen('bank');
       setStep(3);
     }, 1000);
   };
 
-  // Step 3: User pastes OTP into Bank app
   const handlePasteOtp = () => {
     setOtpInput(FAKE_OTP);
-    setInputError('');
+    setInputErrorKey('');
   };
 
-  // Step 3: Manual digit entry via keypad
   const handleKeypadPress = (digit) => {
-    setInputError('');
+    setInputErrorKey('');
     if (otpInput.length < 6) {
       setOtpInput(prev => prev + digit);
     }
@@ -153,42 +113,35 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
     setOtpInput(prev => prev.slice(0, -1));
   };
 
-  // Step 3: Verify OTP
   const handleVerifyOtp = () => {
     if (otpInput === FAKE_OTP) {
-      setInputError('');
+      setInputErrorKey('');
       setTestScore(prev => ({ ...prev, verifiedOtp: true }));
-      setStep(4); // Advance to Golden Rule & Scam Call Challenge
+      setStep(4);
     } else {
-      setInputError('Incorrect OTP. Please check the SMS (482910) and enter all 6 digits.');
+      setInputErrorKey('otpIncorrectError');
     }
   };
 
-  // Step 3: Resend OTP
   const handleResend = () => {
     setResendTimer(30);
     setResendActive(false);
     setShowNotification(true);
   };
 
-  // Step 4: Mini-test Scam Call responses
   const handleScamAnswer = (action) => {
     setTestAnswered(true);
     if (action === 'hangup') {
       setUserChoseCorrect(true);
       setTestScore(prev => ({ ...prev, passedScamTest: true }));
-
-      // Save progress to localStorage and AuthContext
       try {
         localStorage.setItem('digital_saathi_otp_completed', 'true');
         if (toggleComplete) {
           toggleComplete('practice-otp', true);
         }
-      } catch (e) {
+      } catch {
         // Safe ignore
       }
-
-      // Finish after review
       setTimeout(() => {
         setStep(5);
       }, 2500);
@@ -206,7 +159,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
     setOtpInput('');
     setResendTimer(30);
     setResendActive(false);
-    setInputError('');
+    setInputErrorKey('');
     setTestAnswered(false);
     setUserChoseCorrect(false);
     setTestScore({
@@ -222,9 +175,9 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
 
   return (
     <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-      <ReadAloudPlayer contentToRead={getNarrationText()} title="OTP Exercise Audio Guide" />
+      <ReadAloudPlayer contentToRead={getNarrationText()} title={t('practiceOTP')} />
 
-      {/* Top Header: Back button & Device Mode Selector */}
+      {/* Top Header */}
       <div style={{
         display: 'flex',
         alignItems: 'center',
@@ -239,11 +192,10 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
           style={{ minHeight: '46px', padding: '8px 16px', gap: '8px' }}
         >
           <ArrowLeft size={20} />
-          <span>Back to Practice Menu</span>
+          <span>{t('pracBackToMenuBtn')}</span>
         </button>
 
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          {/* OS Switcher */}
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap' }}>
           <button
             onClick={() => setDeviceStyle(prev => prev === 'android' ? 'iphone' : 'android')}
             style={{
@@ -258,13 +210,12 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
               alignItems: 'center',
               gap: '6px'
             }}
-            title="Toggle between Android and iPhone instruction style"
+            title={t('otpDeviceToggleTitle')}
           >
             <Smartphone size={16} color="var(--color-primary)" />
-            <span>{deviceStyle === 'android' ? 'Android Style' : 'iPhone (iOS) Style'}</span>
+            <span>{deviceStyle === 'android' ? t('otpAndroidStyle') : t('otpIphoneStyle')}</span>
           </button>
 
-          {/* Mode Badge */}
           <div style={{
             backgroundColor: guided ? 'var(--color-primary-light)' : '#fef3c7',
             border: `2px solid ${guided ? 'var(--color-primary)' : '#f59e0b'}`,
@@ -274,7 +225,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
             fontWeight: 800,
             color: guided ? 'var(--color-primary)' : '#92400e'
           }}>
-            {guided ? '🎯 Guided' : '📝 Test'}
+            {guided ? `🎯 ${t('pracModeGuidedWord')}` : `📝 ${t('pracModeTestWord')}`}
           </div>
         </div>
       </div>
@@ -303,7 +254,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
           fontWeight: 700,
           borderBottom: '1px solid #1e293b'
         }}>
-          <span>10:45 AM</span>
+          <span>10:45</span>
           <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
             <span>📶 4G</span>
             <span>🔋 92%</span>
@@ -312,36 +263,36 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
 
         {/* FAKE NOTIFICATION POP-DOWN BANNER */}
         {showNotification && (
-          <div style={{
-            margin: '10px 12px',
-            backgroundColor: deviceStyle === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)',
-            backdropFilter: 'blur(10px)',
-            borderRadius: '18px',
-            border: guided && step === 1 ? '3px solid #0284c7' : '1px solid #cbd5e1',
-            boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
-            padding: '14px 16px',
-            cursor: 'pointer',
-            animation: 'slideDown 0.3s ease-out, pulse 1.8s infinite',
-            zIndex: 10
-          }}
-          onClick={handleOpenNotification}
+          <div
+            style={{
+              margin: '10px 12px',
+              backgroundColor: deviceStyle === 'android' ? '#ffffff' : 'rgba(255, 255, 255, 0.95)',
+              backdropFilter: 'blur(10px)',
+              borderRadius: '18px',
+              border: guided && step === 1 ? '3px solid #0284c7' : '1px solid #cbd5e1',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.3)',
+              padding: '14px 16px',
+              cursor: 'pointer',
+              animation: 'slideDown 0.3s ease-out, pulse 1.8s infinite',
+              zIndex: 10
+            }}
+            onClick={handleOpenNotification}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontSize: '1.2rem' }}>💬</span>
                 <strong style={{ fontSize: '0.85rem', color: '#0f172a' }}>
-                  {deviceStyle === 'android' ? 'Messages • VM-SBIBNK' : 'MESSAGES • SBI Alert'}
+                  {deviceStyle === 'android' ? t('otpNotifHeaderAndroid') : t('otpNotifHeaderIos')}
                 </strong>
               </div>
-              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>Just now</span>
+              <span style={{ fontSize: '0.75rem', color: '#64748b' }}>{t('otpJustNow')}</span>
             </div>
 
             <p style={{ fontSize: '0.95rem', color: '#1e293b', margin: '4px 0 10px', lineHeight: 1.4 }}>
-              Your login OTP for Practice Bank is <strong style={{ color: '#0284c7', fontSize: '1.15rem', backgroundColor: '#e0f2fe', padding: '2px 6px', borderRadius: '6px' }}>{FAKE_OTP}</strong>. Valid for 10 mins. Do NOT share with anyone.
+              {t('otpNotifSmsBody', { code: FAKE_OTP })}
             </p>
 
-            {/* Quick Action Button on Notification (Method B) */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -363,17 +314,17 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 }}
               >
                 <Copy size={14} />
-                <span>{copiedOtp ? 'Copied! ✓' : t('otpCodeCopy')}</span>
+                <span>{copiedOtp ? t('otpCopiedShort') : t('otpCodeCopy')}</span>
               </button>
 
               <span style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 700 }}>
-                Tap to open message ➔
+                {t('otpTapOpenMsg')} ➔
               </span>
             </div>
           </div>
         )}
 
-        {/* Guided Step Helper Tip (Inside Smartphone screen) */}
+        {/* Guided Step Helper Tip */}
         {guided && step < 4 && (
           <div style={{
             backgroundColor: '#fef9c3',
@@ -385,17 +336,15 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
           }}>
             <Lightbulb size={22} color="#ca8a04" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#854d0e', lineHeight: 1.4 }}>
-              {step === 0 && "👉 Step 0: Tap 'Send OTP' to request your 6-digit login code."}
-              {step === 1 && "👉 Step 1: Look at the top notification! Tap on it or tap 'Copy code' directly."}
-              {step === 2 && "👉 Step 2: Press and hold on the big code 482910 to copy it."}
-              {step === 3 && "👉 Step 3: Tap 'Paste OTP' into the box and tap 'Verify & Login'."}
+              {step === 0 && `👉 ${t('otpGuided0')}`}
+              {step === 1 && `👉 ${t('otpGuided1')}`}
+              {step === 2 && `👉 ${t('otpGuided2', { code: FAKE_OTP })}`}
+              {step === 3 && `👉 ${t('otpGuided3')}`}
             </span>
           </div>
         )}
 
-        {/* ======================================================== */}
-        {/* SCREEN 1: PRACTICE BANK APP (Step 0 & Step 3) */}
-        {/* ======================================================== */}
+        {/* SCREEN 1: PRACTICE BANK APP */}
         {activeScreen === 'bank' && step < 4 && (
           <div style={{
             flex: 1,
@@ -406,7 +355,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
             justifyContent: 'space-between'
           }}>
             <div>
-              {/* Practice Bank Header */}
               <div style={{
                 textAlign: 'center',
                 paddingBottom: '16px',
@@ -428,22 +376,22 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                   <Lock size={32} />
                 </div>
                 <h3 style={{ fontSize: '1.4rem', fontWeight: 900, color: '#0f172a', margin: 0 }}>
-                  Practice Bank (ಅಭ್ಯಾಸ ಬ್ಯಾಂಕ್)
+                  {t('otpBankTitle')}
                 </h3>
                 <span style={{ fontSize: '0.85rem', color: '#64748b' }}>
-                  Secure Net Banking Login Simulation
+                  {t('otpBankSub')}
                 </span>
               </div>
 
-              {/* Mobile Number Box */}
               <div style={{ marginBottom: '20px' }}>
                 <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                  Registered Mobile Number:
+                  {t('otpMobileNumLabel')}
                 </label>
                 <input
                   type="text"
                   value={mobileInput}
                   disabled
+                  aria-label={t('otpMobileNumLabel')}
                   style={{
                     width: '100%',
                     padding: '12px 16px',
@@ -457,7 +405,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 />
               </div>
 
-              {/* Step 0: Before OTP is sent */}
               {step === 0 && (
                 <div>
                   <button
@@ -471,16 +418,15 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       gap: '10px'
                     }}
                   >
-                    <span>Send Login OTP (ಓಟಿಪಿ ಕಳುಹಿಸಿ)</span>
+                    <span>{t('otpSendLoginBtn')}</span>
                     <ArrowRight size={22} />
                   </button>
                   <p style={{ fontSize: '0.85rem', color: '#64748b', textAlign: 'center', marginTop: '12px' }}>
-                    100% Simulated. No real SMS or mobile charges will ever be made.
+                    {t('otpSimNote')}
                   </p>
                 </div>
               )}
 
-              {/* Step 3: Enter / Paste OTP Box */}
               {step >= 1 && (
                 <div>
                   <div style={{
@@ -497,10 +443,9 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                   </div>
 
                   <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '8px' }}>
-                    Enter 6-Digit OTP (೬-ಅಂಕಿಯ ಓಟಿಪಿ ನಮೂದಿಸಿ):
+                    {t('otpEnter6DigitsLabel')}
                   </label>
 
-                  {/* 6 Digit Input Display */}
                   <div style={{
                     display: 'flex',
                     justifyContent: 'center',
@@ -529,8 +474,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                     ))}
                   </div>
 
-                  {/* Quick Paste Chip & Smartphone Auto-fill mention */}
-                  <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '14px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '14px', flexWrap: 'wrap' }}>
                     <button
                       onClick={handlePasteOtp}
                       style={{
@@ -563,11 +507,10 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                         cursor: 'pointer'
                       }}
                     >
-                      View SMS 💬
+                      {t('otpViewSmsBtn')} 💬
                     </button>
                   </div>
 
-                  {/* Modern Smartphone Auto-fill Info Box */}
                   <div style={{
                     backgroundColor: '#f8fafc',
                     borderRadius: '12px',
@@ -578,16 +521,15 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                     marginBottom: '16px',
                     textAlign: 'center'
                   }}>
-                    💡 <em>Tip: Modern phones often show "From Messages: {FAKE_OTP}" above your keyboard. Tapping it pastes automatically!</em>
+                    💡 <em>{t('otpAutofillTip', { code: FAKE_OTP })}</em>
                   </div>
 
-                  {inputError && (
+                  {inputErrorKey && (
                     <p style={{ color: '#dc2626', fontSize: '0.9rem', fontWeight: 700, textAlign: 'center', marginBottom: '12px' }}>
-                      {inputError}
+                      {t(inputErrorKey, { code: FAKE_OTP })}
                     </p>
                   )}
 
-                  {/* Verify & Login Button */}
                   <button
                     onClick={handleVerifyOtp}
                     className="btn btn-primary"
@@ -603,11 +545,10 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                     <CheckCircle2 size={22} />
                   </button>
 
-                  {/* Resend OTP Timer & Option */}
                   <div style={{ textAlign: 'center', marginTop: '16px' }}>
                     {!resendActive ? (
                       <span style={{ fontSize: '0.9rem', color: '#64748b' }}>
-                        Didn't get OTP? Wait {resendTimer}s to resend...
+                        {t('otpResendWait', { seconds: resendTimer })}
                       </span>
                     ) : (
                       <button
@@ -622,7 +563,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                           textDecoration: 'underline'
                         }}
                       >
-                        🔄 Tap here to Resend OTP (ಮರುಕಳುಹಿಸಿ)
+                        🔄 {t('otpResendBtn')}
                       </button>
                     )}
                   </div>
@@ -630,7 +571,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
               )}
             </div>
 
-            {/* Bottom mini-keypad for typing manually */}
             {step >= 1 && (
               <div style={{
                 marginTop: '16px',
@@ -638,7 +578,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 paddingTop: '12px'
               }}>
                 <span style={{ fontSize: '0.75rem', color: '#64748b', display: 'block', textAlign: 'center', marginBottom: '8px' }}>
-                  Or type numbers manually:
+                  {t('otpManualTypeHint')}
                 </span>
                 <div style={{
                   display: 'grid',
@@ -677,7 +617,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       cursor: 'pointer'
                     }}
                   >
-                    ⌫ Delete
+                    ⌫ {t('otpDeleteBtn')}
                   </button>
                   <button
                     onClick={() => setOtpInput('')}
@@ -691,7 +631,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       cursor: 'pointer'
                     }}
                   >
-                    Clear
+                    {t('dictClearSearch')}
                   </button>
                 </div>
               </div>
@@ -699,9 +639,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
           </div>
         )}
 
-        {/* ======================================================== */}
-        {/* SCREEN 2: MESSAGES (SMS) APP (Step 1 & Step 2) */}
-        {/* ======================================================== */}
+        {/* SCREEN 2: MESSAGES APP */}
         {activeScreen === 'messages' && step < 4 && (
           <div style={{
             flex: 1,
@@ -709,7 +647,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
             display: 'flex',
             flexDirection: 'column'
           }}>
-            {/* Messages App Header */}
             <div style={{
               backgroundColor: '#0284c7',
               color: '#ffffff',
@@ -722,21 +659,20 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 <button
                   onClick={() => setActiveScreen('bank')}
                   style={{ background: 'none', border: 'none', color: '#fff', cursor: 'pointer' }}
-                  aria-label="Back to bank app"
+                  aria-label={t('otpBackBankAria')}
                 >
                   <ArrowLeft size={22} />
                 </button>
                 <div>
                   <div style={{ fontWeight: 800, fontSize: '1.1rem' }}>VM-SBIBNK</div>
-                  <div style={{ fontSize: '0.75rem', opacity: 0.9 }}>State Bank SMS Service</div>
+                  <div style={{ fontSize: '0.75rem', opacity: 0.9 }}>{t('otpSmsServiceSub')}</div>
                 </div>
               </div>
               <span style={{ fontSize: '0.75rem', backgroundColor: 'rgba(255,255,255,0.2)', padding: '4px 10px', borderRadius: '12px' }}>
-                SMS
+                {t('otpSmsBadge')}
               </span>
             </div>
 
-            {/* Message Thread Body */}
             <div style={{
               flex: 1,
               backgroundColor: '#f1f5f9',
@@ -755,14 +691,13 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 boxShadow: '0 2px 8px rgba(0,0,0,0.06)'
               }}>
                 <div style={{ fontSize: '0.8rem', color: '#64748b', marginBottom: '6px' }}>
-                  Today • 10:45 AM
+                  {t('otpSmsTodayTime')}
                 </div>
 
                 <p style={{ fontSize: '1.05rem', lineHeight: 1.5, color: '#0f172a', margin: 0 }}>
-                  Dear Customer, your 6-digit OTP for Practice Bank login is:
+                  {t('otpSmsBodyHeader')}
                 </p>
 
-                {/* THE 6-DIGIT CODE WITH INTERACTIVE PRESS & HOLD SIMULATION */}
                 <div style={{ margin: '14px 0', textAlign: 'center', position: 'relative' }}>
                   <div
                     onClick={() => setShowCopyTooltip(true)}
@@ -776,7 +711,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       cursor: 'pointer',
                       animation: guided ? 'pulse 1.4s infinite' : 'none'
                     }}
-                    title="Press and hold to copy"
+                    title={t('otpPressHoldCopyTitle')}
                   >
                     <span style={{
                       fontSize: '2.2rem',
@@ -788,39 +723,39 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                     </span>
                   </div>
 
-                  {/* Press & Hold Floating Tooltip (Method A) */}
                   {showCopyTooltip && (
-                    <div style={{
-                      position: 'absolute',
-                      top: '-46px',
-                      left: '50%',
-                      transform: 'translateX(-50%)',
-                      backgroundColor: '#0f172a',
-                      color: '#ffffff',
-                      padding: '6px 16px',
-                      borderRadius: '12px',
-                      fontSize: '0.95rem',
-                      fontWeight: 800,
-                      boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      cursor: 'pointer'
-                    }}
-                    onClick={handleCopyCode}
+                    <div
+                      style={{
+                        position: 'absolute',
+                        top: '-46px',
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        backgroundColor: '#0f172a',
+                        color: '#ffffff',
+                        padding: '6px 16px',
+                        borderRadius: '12px',
+                        fontSize: '0.95rem',
+                        fontWeight: 800,
+                        boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        cursor: 'pointer'
+                      }}
+                      onClick={handleCopyCode}
                     >
                       <Copy size={16} />
-                      <span>Tap to Copy ({FAKE_OTP})</span>
+                      <span>{t('otpTapToCopyCode', { code: FAKE_OTP })}</span>
                     </div>
                   )}
 
                   <span style={{ display: 'block', fontSize: '0.85rem', color: '#64748b', marginTop: '6px' }}>
-                    👆 Tap or hold the code above to copy it!
+                    👆 {t('otpTapHoldHint')}
                   </span>
                 </div>
 
                 <p style={{ fontSize: '0.9rem', color: '#b91c1c', fontWeight: 700, margin: '8px 0 0' }}>
-                  ⚠️ Valid for 10 minutes. NEVER share this OTP with anyone, including bank staff.
+                  ⚠️ {t('otpSmsSafetyFooter')}
                 </p>
               </div>
 
@@ -837,12 +772,11 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                   fontWeight: 800
                 }}>
                   <CheckCircle2 size={24} />
-                  <span>Code Copied to Clipboard! Now returning to Bank app...</span>
+                  <span>{t('otpCopiedReturningBanner')}</span>
                 </div>
               )}
             </div>
 
-            {/* Bottom Actions Bar */}
             <div style={{
               backgroundColor: '#ffffff',
               borderTop: '2px solid #e2e8f0',
@@ -856,7 +790,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 style={{ flex: 1, minHeight: '50px', gap: '8px' }}
               >
                 <Copy size={20} />
-                <span>{copiedOtp ? 'Copied! ✓' : 'Copy Code 482910'}</span>
+                <span>{copiedOtp ? t('otpCopiedShort') : t('otpCopyCodeBtn', { code: FAKE_OTP })}</span>
               </button>
 
               <button
@@ -864,15 +798,13 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 className="btn btn-secondary"
                 style={{ flex: 1, minHeight: '50px' }}
               >
-                Return to Bank
+                {t('otpReturnBankBtn')}
               </button>
             </div>
           </div>
         )}
 
-        {/* ======================================================== */}
-        {/* SCREEN 3: GOLDEN RULE SAFETY LESSON & MINI-TEST (Step 4) */}
-        {/* ======================================================== */}
+        {/* SCREEN 3: GOLDEN RULE & SCAM CALL TEST */}
         {step === 4 && (
           <div style={{
             flex: 1,
@@ -880,7 +812,6 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
             padding: '24px 20px',
             overflowY: 'auto'
           }}>
-            {/* Success Banner */}
             <div style={{ textAlign: 'center', marginBottom: '20px' }}>
               <div style={{
                 width: '68px',
@@ -896,14 +827,13 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 <CheckCircle2 size={44} strokeWidth={2.5} />
               </div>
               <h3 style={{ fontSize: '1.45rem', fontWeight: 900, color: '#15803d', margin: 0 }}>
-                {t('otpSuccessTitle') || 'Login Successful!'}
+                {t('otpSuccessTitle')}
               </h3>
               <p style={{ fontSize: '0.95rem', color: '#64748b', marginTop: '4px' }}>
-                You successfully found, copied, and pasted your practice OTP!
+                {t('otpSuccessSub')}
               </p>
             </div>
 
-            {/* GOLDEN RULE HIGHLIGHT BOX */}
             <div style={{
               backgroundColor: '#fffbeb',
               border: '3px solid #f59e0b',
@@ -915,7 +845,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
                 <ShieldAlert size={30} color="#d97706" style={{ flexShrink: 0 }} />
                 <h4 style={{ fontSize: '1.2rem', fontWeight: 900, color: '#b45309', margin: 0 }}>
-                  Remember: The Golden Rule of OTP
+                  {t('otpGoldenBoxTitle')}
                 </h4>
               </div>
 
@@ -932,11 +862,10 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 color: '#92400e',
                 lineHeight: 1.45
               }}>
-                🔑 <strong>An OTP is like a house key.</strong> Type it ONLY in the app where YOU asked for it. NEVER read it out to someone calling you, even if they claim to be from the police, bank, electricity board, or courier.
+                🔑 {t('otpHouseKeyAnalogy')}
               </div>
             </div>
 
-            {/* INTERACTIVE MINI-TEST: FAKE SCAM CALL */}
             <div style={{
               backgroundColor: '#0f172a',
               borderRadius: '22px',
@@ -949,12 +878,12 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', marginBottom: '8px' }}>
                 <PhoneCall size={26} color="#ef4444" />
                 <span style={{ fontSize: '1rem', fontWeight: 900, color: '#f87171' }}>
-                  INCOMING CALL TEST! (ಒಳಬರುವ ಕರೆ ಪರೀಕ್ಷೆ)
+                  {t('otpIncomingTestBadge')}
                 </span>
               </div>
 
               <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#ffffff', marginBottom: '6px' }}>
-                "Bank Branch Manager (+91 98210-XXXXX)"
+                {t('otpScamCallerName')}
               </div>
 
               <div style={{
@@ -967,13 +896,13 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 marginBottom: '18px',
                 fontStyle: 'italic'
               }}>
-                "Hello Sir/Madam! I am calling from your SBI branch. We are verifying your pension. Please tell me the 6-digit OTP you just received."
+                "{t('otpScamCallerQuote')}"
               </div>
 
               {!testAnswered ? (
                 <div>
                   <p style={{ fontSize: '1.05rem', fontWeight: 800, marginBottom: '14px', color: '#fde047' }}>
-                    What will you do? (ನೀವು ಏನು ಮಾಡುತ್ತೀರಿ? / आप क्या करेंगे?)
+                    {t('otpWhatWillYouDo')}
                   </p>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
@@ -1024,14 +953,12 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       <AlertTriangle size={30} color="#f87171" />
                     )}
                     <strong style={{ fontSize: '1.2rem', color: userChoseCorrect ? '#4ade80' : '#f87171' }}>
-                      {userChoseCorrect ? 'Brilliant! You saved your money!' : 'Danger! Never do this!'}
+                      {userChoseCorrect ? t('otpScamCorrectTitle') : t('otpScamWrongTitle')}
                     </strong>
                   </div>
 
                   <p style={{ fontSize: '0.95rem', lineHeight: 1.45, margin: 0, color: '#f8fafc' }}>
-                    {userChoseCorrect
-                      ? 'Real banks NEVER ask for an OTP over phone calls! By hanging up immediately, you protected your bank account from fraud.'
-                      : 'Anyone asking for an OTP on a call is a criminal! If you tell your OTP, money will be stolen from your bank immediately. Always hang up!'}
+                    {userChoseCorrect ? t('otpScamCorrectDesc') : t('otpScamWrongDesc')}
                   </p>
 
                   {!userChoseCorrect && (
@@ -1040,7 +967,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                       className="btn btn-secondary"
                       style={{ marginTop: '12px', width: '100%' }}
                     >
-                      Try Again 🔄
+                      {t('otpTryAgainBtn')} 🔄
                     </button>
                   )}
                 </div>
@@ -1049,9 +976,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
           </div>
         )}
 
-        {/* ======================================================== */}
-        {/* SCREEN 4: COMPLETION & SCORECARD (Step 5) */}
-        {/* ======================================================== */}
+        {/* SCREEN 4: COMPLETION & SCORECARD */}
         {step === 5 && (
           <div style={{
             flex: 1,
@@ -1067,7 +992,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
             </div>
 
             <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#15803d', marginBottom: '8px' }}>
-              OTP Practice Complete!
+              {t('otpCompleteTitle')}
             </h3>
 
             <div style={{
@@ -1081,11 +1006,11 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
               color: '#15803d',
               marginBottom: '16px'
             }}>
-              Score: 100% • 4 of 4 Safe Steps Passed!
+              {t('otpCompleteScoreBadge', { percent: scorePercent })}
             </div>
 
             <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.5, marginBottom: '24px' }}>
-              You are now an expert at finding OTP notifications, copying and pasting codes, using auto-fill, and rejecting fraud phone calls!
+              {t('otpCompleteDesc')}
             </p>
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -1095,7 +1020,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 style={{ minHeight: '52px', padding: '10px 20px', gap: '8px' }}
               >
                 <RotateCcw size={20} />
-                <span>Practice Again</span>
+                <span>{t('pracAgainBtn')}</span>
               </button>
 
               <button
@@ -1103,7 +1028,7 @@ export default function MockOTPExercise({ guided = true, onComplete, onBack }) {
                 className="btn btn-primary"
                 style={{ minHeight: '52px', padding: '10px 24px', backgroundColor: '#0284c7', borderColor: '#0284c7' }}
               >
-                <span>Back to Practice Hub</span>
+                <span>{t('pracBackToMenuBtn')}</span>
               </button>
             </div>
           </div>

@@ -8,8 +8,21 @@ import StepTutorial from '../components/lessons/StepTutorial';
 import ReadAloudPlayer from '../components/common/ReadAloudPlayer';
 import { ArrowLeft, CheckCircle2, Bookmark, Video, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 
+const CATEGORY_LABEL_KEY = {
+  smartphone_basics: 'catSmartphone',
+  whatsapp: 'catWhatsApp',
+  video_calls: 'catVideoCalls',
+  upi_awareness: 'catUPI',
+  google_maps: 'catMaps',
+  booking_train_bus: 'catTrainBus',
+  government_services: 'catGovt',
+  email: 'catEmail',
+  internet_browsing: 'catBrowsing',
+  digital_banking_awareness: 'catBanking'
+};
+
 export default function LessonDetailPage({ lessonId, onBack }) {
-  const { currentLanguage, t } = useLanguage();
+  const { currentLanguage, t, languages } = useLanguage();
   const { isSaved, toggleSave, isCompleted, toggleComplete } = useAuth();
 
   const [lesson, setLesson] = useState(null);
@@ -33,7 +46,9 @@ export default function LessonDetailPage({ lessonId, onBack }) {
   if (loading) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '60px 20px' }}>
-        <p style={{ fontSize: '1.25rem', fontWeight: 700 }}>{t('loading')}</p>
+        <p style={{ fontSize: '1.25rem', fontWeight: 700 }}>
+          {currentLanguage !== 'en' ? t('translatingLabel') : t('loading')}
+        </p>
       </div>
     );
   }
@@ -41,7 +56,7 @@ export default function LessonDetailPage({ lessonId, onBack }) {
   if (!lesson) {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
-        <h3>Lesson not found</h3>
+        <h3>{t('lessonNotFound')}</h3>
         <button onClick={onBack} className="btn btn-primary" style={{ marginTop: '16px' }}>
           {t('back')}
         </button>
@@ -52,7 +67,7 @@ export default function LessonDetailPage({ lessonId, onBack }) {
   const saved = isSaved(lesson.id);
   const completed = isCompleted(lesson.id);
 
-  const fullLessonNarration = `${lesson.title}. ${lesson.summary}. It has ${lesson.steps?.length || 0} steps.`;
+  const fullLessonNarration = `${lesson.title}. ${lesson.summary}. ${t('lessonDetailStepCountNarration', { count: lesson.steps?.length || 0 })}`;
 
   return (
     <div className="lesson-detail-page">
@@ -75,7 +90,7 @@ export default function LessonDetailPage({ lessonId, onBack }) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '12px', flexWrap: 'wrap' }}>
           <div style={{ flex: '1', minWidth: '240px' }}>
             <span style={{ fontSize: '0.9rem', color: 'var(--color-primary)', fontWeight: 800, textTransform: 'uppercase' }}>
-              {t(`cat${lesson.category}`) || lesson.category}
+              {t(CATEGORY_LABEL_KEY[lesson.category] || 'allCategories')}
             </span>
             <h2 style={{ fontSize: '1.7rem', fontWeight: 900, marginTop: '4px', lineHeight: 1.25 }}>
               {lesson.title}
@@ -135,23 +150,23 @@ export default function LessonDetailPage({ lessonId, onBack }) {
             {lesson.video && lesson.video.hasVerifiedVideo ? (
               <span className="badge badge-success" style={{ fontSize: '0.95rem', padding: '6px 14px', gap: '8px' }}>
                 <Video size={18} />
-                <span>YouTube tutorial</span>
+                <span>{t('videoLabelYoutube')}</span>
               </span>
             ) : (
               <span className="badge badge-warning" style={{ fontSize: '0.95rem', padding: '6px 14px', gap: '8px' }}>
                 <BookOpen size={18} />
-                <span>Step-by-step slideshow</span>
+                <span>{t('videoLabelSlideshow')}</span>
               </span>
             )}
             {lesson.video?.videoLanguage && (
               <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
-                Audio: {lesson.video.videoLanguage}
+                {t('videoAudioLabel')} {(languages.find(l => l.code === lesson.video.videoLanguageCode)?.nativeName) || lesson.video.videoLanguage}
               </span>
             )}
           </div>
 
           {/* Fallback Language Note */}
-          {lesson.video && lesson.video.isFallbackLanguage && lesson.video.languageNote && (
+          {lesson.video && lesson.video.isFallbackLanguage && (lesson.video.languageNoteKey || lesson.video.languageNote) && (
             <div style={{
               backgroundColor: 'var(--color-primary-light)',
               border: '2px solid var(--color-primary)',
@@ -164,13 +179,24 @@ export default function LessonDetailPage({ lessonId, onBack }) {
             }}>
               <span style={{ fontSize: '1.4rem' }}>🌐</span>
               <p style={{ fontSize: '0.95rem', fontWeight: 700, color: 'var(--color-primary)', margin: 0, lineHeight: 1.4 }}>
-                {lesson.video.languageNote}
+                {lesson.video.languageNoteKey
+                  ? t(lesson.video.languageNoteKey, {
+                      langName: (languages.find(l => l.code === lesson.video.videoLanguageCode)?.nativeName) || lesson.video.videoLanguage
+                    })
+                  : lesson.video.languageNote}
               </p>
             </div>
           )}
 
           {lesson.video && lesson.video.hasVerifiedVideo ? (
-            <VerifiedVideoPlayer video={lesson.video} lessonId={lesson.id} />
+            <VerifiedVideoPlayer
+              video={lesson.video}
+              lessonId={lesson.id}
+              onVideoReplaced={(nextVideo) => setLesson(prev => prev ? {
+                ...prev,
+                video: nextVideo || { hasVerifiedVideo: false, source: 'slideshow_fallback' }
+              } : prev)}
+            />
           ) : (
             <NarratedSlideshowPlayer steps={lesson.steps} lessonTitle={lesson.title} />
           )}
@@ -195,10 +221,10 @@ export default function LessonDetailPage({ lessonId, onBack }) {
           <CheckCircle2 size={32} color={completed ? 'var(--color-success)' : 'var(--color-text-muted)'} />
           <div>
             <h4 style={{ fontSize: '1.2rem', fontWeight: 800 }}>
-              {completed ? t('completed') : 'Finished reading?'}
+              {completed ? t('completed') : t('lessonFinishedReading')}
             </h4>
             <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)' }}>
-              {completed ? 'Great job! You learned this skill.' : 'Mark this lesson so you can track your learning journey.'}
+              {completed ? t('lessonCompletedGreatJob') : t('lessonMarkPrompt')}
             </p>
           </div>
         </div>

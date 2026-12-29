@@ -477,42 +477,50 @@ async function checkQuizAnswer(req, res) {
 /**
  * POST /api/quiz/check-message
  */
-function checkSuspiciousMessage(req, res) {
-  const { messageText } = req.body;
+async function checkSuspiciousMessage(req, res) {
+  const { messageText, lang = 'en' } = req.body || {};
 
   if (!messageText || messageText.trim().length < 5) {
     return res.status(400).json({
       success: false,
+      messageKey: 'checkerMinLenError',
       message: 'Please paste a longer message to check.'
     });
   }
 
   const scamPatterns = [
-    { pattern: /otp|one.?time.?password/i, flag: 'Asks for OTP — no legitimate organization asks for OTP over message' },
-    { pattern: /pin|atm.?pin|upi.?pin/i, flag: 'Mentions PIN — never share your bank PIN with anyone' },
-    { pattern: /click.*(link|here|now|below|immediately)/i, flag: 'Pressures you to click a link urgently' },
-    { pattern: /kyc.*(update|expire|verify|block)/i, flag: 'Threatens KYC blocking — banks never send SMS for KYC updates' },
-    { pattern: /won|winner|lottery|prize|congratulation/i, flag: 'Claims you won a prize — you cannot win a lottery you never entered' },
-    { pattern: /blocked|suspended|deactivat/i, flag: 'Threatens account blocking — creates false urgency' },
-    { pattern: /bit\.ly|tinyurl|short\.link|\.xyz|\.site|\.biz|\.top|\.example/i, flag: 'Contains suspicious short or unusual domain link' },
-    { pattern: /send.*(money|payment|transfer|rs|inr|rupee)/i, flag: 'Asks you to send money' },
-    { pattern: /bank.*(detail|account|number|card)/i, flag: 'Asks for bank or card details' },
-    { pattern: /password|passcode|secret/i, flag: 'Asks for your password or secret code' },
-    { pattern: /digital.?arrest|police.*video|cbi.*call/i, flag: 'Digital arrest scam — police never arrest via video call' },
-    { pattern: /refund.*click|click.*refund/i, flag: 'Refund scam — legitimate refunds never require clicking links' },
-    { pattern: /electricity.*disconnect|power.*cut.*tonight/i, flag: 'Utility disconnection threat — utilities send official written notices' },
-    { pattern: /qr.*scan.*pin|scan.*receive.*money/i, flag: 'QR code scam — you never enter PIN to receive money' },
-    { pattern: /\.apk/i, flag: 'Dangerous .apk application file attachment' },
+    { key: 'checkerFlagOtp', pattern: /otp|one.?time.?password|ओटीपी|ओटिपी|ఓటీపీ|ಒಟಿಪಿ|ஓடிபி|ওটিপি|ઓટીપી|ਓਟੀপি|او ٹی پی/i, flag: 'Asks for OTP — no legitimate organization asks for OTP over message' },
+    { key: 'checkerFlagPin', pattern: /\bpin\b|atm.?pin|upi.?pin|पिन|పిన్|ಪಿನ್|பின்|পিন|પીન|ਪਿੰਨ/i, flag: 'Mentions PIN — never share your bank PIN with anyone' },
+    { key: 'checkerFlagLink', pattern: /click.*(link|here|now|below|immediately)|लिंक.*क्लिक|लिंक.*दबा|క్లిక్|ಕ್ಲಿಕ್|கிளிக்/i, flag: 'Pressures you to click a link urgently' },
+    { key: 'checkerFlagKyc', pattern: /kyc.*(update|expire|verify|block)|केवाईसी|కేవైసీ|ಕೆವೈಸಿ|கேஒய்சி/i, flag: 'Threatens KYC blocking — banks never send SMS for KYC updates' },
+    { key: 'checkerFlagPrize', pattern: /won|winner|lottery|prize|congratulation|लॉटरी|इनाम|लाखों|जीत|లాటరీ|ಬಹುಮಾನ|பரிசு/i, flag: 'Claims you won a prize — you cannot win a lottery you never entered' },
+    { key: 'checkerFlagBlocked', pattern: /blocked|suspended|deactivat|ब्लॉक|बंद हो|నిలిపివే|ಸ್ಥಗಿತ|தடை|બંધ/i, flag: 'Threatens account blocking — creates false urgency' },
+    { key: 'checkerFlagShortUrl', pattern: /bit\.ly|tinyurl|short\.link|\.xyz|\.site|\.biz|\.top|\.example/i, flag: 'Contains suspicious short or unusual domain link' },
+    { key: 'checkerFlagMoney', pattern: /send.*(money|payment|transfer|rs|inr|rupee)|पैसे भेज|డబ్బు పంప|ಹಣ ಕಳುಹಿಸ/i, flag: 'Asks you to send money' },
+    { key: 'checkerFlagBank', pattern: /bank.*(detail|account|number|card)|बैंक.*खाता|खाता नंबर|బ్యాంకు.*ఖాతా|ಬ್ಯಾಂಕ್.*ಖಾತೆ/i, flag: 'Asks for bank or card details' },
+    { key: 'checkerFlagPassword', pattern: /password|passcode|secret|पासवर्ड|పాస్‌వర్డ్|ಪಾಸ್‌ವರ್ಡ್/i, flag: 'Asks for your password or secret code' },
+    { key: 'checkerFlagDigitalArrest', pattern: /digital.?arrest|police.*video|cbi.*call|डिजिटल अरेस्ट|డిజిటల్ అరెస్ట్|ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್/i, flag: 'Digital arrest scam — police never arrest via video call' },
+    { key: 'checkerFlagRefund', pattern: /refund.*click|click.*refund|रिफंड|రీఫండ్|ಮರುಪಾವತಿ/i, flag: 'Refund scam — legitimate refunds never require clicking links' },
+    { key: 'checkerFlagPower', pattern: /electricity.*disconnect|power.*cut.*tonight|बिजली.*कट|విద్యుత్.*నిలిపి|ವಿದ್ಯುತ್.*ಕಡಿತ/i, flag: 'Utility disconnection threat — utilities send official written notices' },
+    { key: 'checkerFlagQr', pattern: /qr.*scan.*pin|scan.*receive.*money|क्यूआर.*पिन|క్యూఆర్|ಕ್ಯೂಆರ್/i, flag: 'QR code scam — you never enter PIN to receive money' },
+    { key: 'checkerFlagApk', pattern: /\.apk/i, flag: 'Dangerous .apk application file attachment' }
   ];
 
   const redFlags = [];
-  for (const { pattern, flag } of scamPatterns) {
+  const flagKeys = [];
+  for (const { key, pattern, flag } of scamPatterns) {
     if (pattern.test(messageText)) {
       redFlags.push(flag);
+      flagKeys.push(key);
     }
   }
 
   const riskLevel = redFlags.length === 0 ? 'low' : redFlags.length <= 2 ? 'medium' : 'high';
+  const verdictKey = riskLevel === 'low'
+    ? 'checkerVerdictLow'
+    : riskLevel === 'medium'
+      ? 'checkerVerdictMedium'
+      : 'checkerVerdictHigh';
 
   const verdictMap = {
     low: 'This message appears safe, but always be cautious. If unsure, ask a family member or call the organization directly.',
@@ -520,12 +528,37 @@ function checkSuspiciousMessage(req, res) {
     high: 'This message is very likely a SCAM. Do NOT respond, click links, or share any information. Block and report the sender.'
   };
 
+  let localizedVerdict = verdictMap[riskLevel];
+  let localizedFlags = [...redFlags];
+  let localizedAdvice = 'When in doubt, call 1930 (National Cybercrime Helpline) or visit cybercrime.gov.in';
+
+  if (lang && lang !== 'en') {
+    try {
+      const { translateDynamicMap } = require('./i18nController');
+      const toTranslate = {
+        verdict: localizedVerdict,
+        advice: localizedAdvice
+      };
+      localizedFlags.forEach((f, idx) => { toTranslate[`flag_${idx}`] = f; });
+      const tr = await translateDynamicMap(toTranslate, lang);
+      localizedVerdict = tr.verdict || localizedVerdict;
+      localizedAdvice = tr.advice || localizedAdvice;
+      localizedFlags = localizedFlags.map((f, idx) => tr[`flag_${idx}`] || f);
+    } catch {
+      // client will also localize cleanly via flagKeys / verdictKey / adviceKey
+    }
+  }
+
   res.json({
     success: true,
+    lang,
     riskLevel,
-    verdict: verdictMap[riskLevel],
-    redFlags,
-    advice: 'When in doubt, call 1930 (National Cybercrime Helpline) or visit cybercrime.gov.in'
+    verdictKey,
+    verdict: localizedVerdict,
+    flagKeys,
+    redFlags: localizedFlags,
+    adviceKey: 'checkerAdvice1930',
+    advice: localizedAdvice
   });
 }
 

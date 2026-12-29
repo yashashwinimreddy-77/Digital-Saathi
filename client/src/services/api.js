@@ -4,6 +4,16 @@
  * Completely handles server disconnects gracefully.
  */
 
+import { translate, DEFAULT_LANGUAGE } from '../i18n';
+
+function activeLang() {
+  try {
+    return (typeof localStorage !== 'undefined' && localStorage.getItem('digital_saathi_lang')) || DEFAULT_LANGUAGE;
+  } catch {
+    return DEFAULT_LANGUAGE;
+  }
+}
+
 export async function checkServerHealth() {
   try {
     const res = await fetch('/api/health');
@@ -15,11 +25,12 @@ export async function checkServerHealth() {
   }
 }
 
-export async function fetchLessons({ category, level } = {}) {
+export async function fetchLessons({ category, level, lang = 'en' } = {}) {
   try {
     const params = new URLSearchParams();
     if (category) params.append('category', category);
     if (level) params.append('level', level);
+    if (lang) params.append('lang', lang);
 
     const res = await fetch(`/api/lessons?${params.toString()}`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -43,12 +54,48 @@ export async function fetchLessonById(id, lang = 'en') {
   }
 }
 
-export async function reportVideoIssue(lessonId, videoId, reason) {
+export async function reportVideoIssue(lessonId, videoId, reason = 'Not relevant', lang = 'en') {
   try {
     const res = await fetch(`/api/lessons/${lessonId}/report-video`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ videoId, reason })
+      body: JSON.stringify({ videoId, reason, lang })
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function fetchVideoCoverage(lang = 'en') {
+  try {
+    const res = await fetch(`/api/lessons/coverage?lang=${encodeURIComponent(lang)}`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err.message, lessons: [] };
+  }
+}
+
+export async function saveCuratedVideoApi({ lessonId, languageCode = 'en', youtubeUrl }) {
+  try {
+    const res = await fetch('/api/lessons/curated', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lessonId, languageCode, youtubeUrl })
+    });
+    return await res.json();
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}
+
+export async function triggerVideoBatchApi(langs = ['en']) {
+  try {
+    const res = await fetch('/api/lessons/batch-search', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ langs })
     });
     return await res.json();
   } catch (err) {
@@ -176,12 +223,12 @@ export async function checkQuizAnswer(questionId, answer, lang = 'en') {
   }
 }
 
-export async function checkSuspiciousMessage(messageText) {
+export async function checkSuspiciousMessage(messageText, lang = 'en') {
   try {
     const res = await fetch('/api/quiz/check-message', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messageText })
+      body: JSON.stringify({ messageText, lang })
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
@@ -200,25 +247,27 @@ export async function queryVoiceAssistant(query, languageCode = 'en', history = 
     if (!res.ok) {
       let errData = null;
       try { errData = await res.json(); } catch {}
+      const l = languageCode || activeLang();
       if (res.status === 429) {
         return {
           success: false, matched: false, isError: true,
-          title: errData?.title || 'Please take a short break',
-          message: errData?.message || 'You have asked many questions very quickly.',
-          steps: errData?.steps || ['1. Please wait a minute and relax.', '2. You can ask more questions soon.'],
-          speech: errData?.speech || 'You have asked several questions quickly. Please wait a minute and try again.'
+          title: errData?.title || translate('apiRateLimitTitle', l),
+          message: errData?.message || translate('apiRateLimitMsg', l),
+          steps: errData?.steps || [translate('apiRateLimitStep1', l), translate('apiRateLimitStep2', l)],
+          speech: errData?.speech || translate('apiRateLimitSpeech', l)
         };
       }
       throw new Error(errData?.message || `HTTP ${res.status}`);
     }
     return await res.json();
   } catch (err) {
+    const l = languageCode || activeLang();
     return {
       success: false, matched: false, isError: true, mode: 'offline_emergency',
-      title: 'Voice Assistant Resting',
-      message: 'Could not reach the Digital Saathi server right now.',
-      steps: ['1. Check if the app server is running or try again in a moment.', '2. Never share your PIN or OTP with anyone.'],
-      speech: 'The voice service is currently unavailable. Please remember to never share your PIN or OTP with anyone.'
+      title: translate('apiVoiceRestingTitle', l),
+      message: translate('apiServerUnreachable', l),
+      steps: [translate('apiOfflineStep1', l), translate('apiOfflineStep2', l)],
+      speech: translate('apiOfflineSpeech', l)
     };
   }
 }
@@ -246,9 +295,10 @@ export function streamChat({ message, languageCode = 'en', history = [], onChunk
         let errData = null;
         try { errData = await res.json(); } catch {}
         if (res.status === 429) {
+          const l = languageCode || activeLang();
           onDone({
             success: false, isError: true, isRateLimit: true,
-            fullText: errData?.message || 'Too many questions. Please wait a moment.',
+            fullText: errData?.message || translate('apiTooManyQuestions', l),
             notice: null, mode: 'rate_limited'
           });
           return;
@@ -295,10 +345,11 @@ export function streamChat({ message, languageCode = 'en', history = [], onChunk
 
 export async function sendVoiceAudio({ audioBase64, mimeType, history = [] }) {
   if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    const l = activeLang();
     return {
       success: false,
       errorCode: 'NO_INTERNET',
-      message: 'No internet connection. Please check your Wi-Fi or mobile data and try again.'
+      message: translate('voiceNoInternet', l)
     };
   }
   try {
@@ -309,25 +360,27 @@ export async function sendVoiceAudio({ audioBase64, mimeType, history = [] }) {
     });
     const data = await res.json().catch(() => null);
     if (!res.ok) {
+      const l = activeLang();
       if (res.status === 429) {
         return {
           success: false,
           errorCode: 'RATE_LIMIT',
-          message: data?.message || 'You have asked many questions quickly. Please wait a minute and try again.'
+          message: data?.message || translate('apiAudioRateLimit', l)
         };
       }
       return {
         success: false,
         errorCode: data?.errorCode || 'SERVER_ERROR',
-        message: data?.message || 'The server could not process your voice right now. Please try again.'
+        message: data?.message || translate('apiAudioServerError', l)
       };
     }
     return data;
   } catch {
+    const l = activeLang();
     return {
       success: false,
       errorCode: 'NETWORK_ERROR',
-      message: 'Could not reach the Digital Saathi server. Please check your internet connection.'
+      message: translate('apiNetworkError', l)
     };
   }
 }

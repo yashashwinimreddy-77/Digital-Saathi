@@ -1,32 +1,6 @@
 {
-  "smartphone-touch-basics_en": {
-    "timestamp": 1796219704381,
-    "result": {
-      "hasVerifiedVideo": false,
-      "source": "slideshow_fallback",
-      "reason": "No suitable video found in your language or fallbacks. Interactive step-by-step slideshow is active.",
-      "status": "fallback_active"
-    }
-  },
-  "whatsapp-send-message-photo_en": {
-    "timestamp": 1795614504691,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "y3EdIiJeTXk",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/y3EdIiJeTXk?rel=0&autoplay=0",
-      "title": "How to Use Whatsapp - Beginner's Guide",
-      "channelName": "Howfinity",
-      "durationSeconds": 605,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": false,
-      "languageNote": null,
-      "status": "verified"
-    }
-  },
   "video-call-family_en": {
-    "timestamp": 1795614506449,
+    "timestamp": 1797153902950,
     "result": {
       "hasVerifiedVideo": true,
       "source": "youtube",
@@ -38,6 +12,7 @@
       "videoLanguage": "English",
       "videoLanguageCode": "en",
       "isFallbackLanguage": false,
+      "languageNoteKey": null,
       "languageNote": null,
       "status": "verified"
     }
@@ -158,23 +133,6 @@
       "videoLanguageCode": "en",
       "isFallbackLanguage": false,
       "languageNote": null,
-      "status": "verified"
-    }
-  },
-  "smartphone-touch-basics_kn": {
-    "timestamp": 1795614513472,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
       "status": "verified"
     }
   },
@@ -331,74 +289,6 @@
       "status": "verified"
     }
   },
-  "smartphone-touch-basics_te": {
-    "timestamp": 1796046854773,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "yihOiU4tIjU",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/yihOiU4tIjU?rel=0&autoplay=0",
-      "title": "How To Swipe / Go Back on iPhone",
-      "channelName": "Technomentary",
-      "durationSeconds": 98,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
-    }
-  },
-  "smartphone-touch-basics_gu": {
-    "timestamp": 1796046895881,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
-    }
-  },
-  "smartphone-touch-basics_ml": {
-    "timestamp": 1796046908942,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
-    }
-  },
-  "smartphone-touch-basics_as": {
-    "timestamp": 1796046917737,
-    "result": {
-      "hasVerifiedVideo": true,
-      "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
-    }
-  },
   "smartphone-touch-basics_or": {
     "timestamp": 1796046952914,
     "result": {
@@ -416,55 +306,532 @@
       "status": "verified"
     }
   },
-  "smartphone-touch-basics_pa": {
-    "timestamp": 1796046960869,
+  "smartphone-touch-basics_hi": {
+    "timestamp": 1798468140330,
+    "lastCheckedAt": 1798468140330,
     "result": {
       "hasVerifiedVideo": true,
       "source": "youtube",
-      "youtubeVideoId": "4rbbE9H0UnM",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/4rbbE9H0UnM?rel=0&autoplay=0",
-      "title": "Swipe Gestures",
-      "channelName": "Parker Burton",
-      "durationSeconds": 60,
+      "youtubeVideoId": "aYbOpJ9C8B4",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/aYbOpJ9C8B4?rel=0&autoplay=0",
+      "title": "How Touchscreen Work's in Hindi ?",
+      "channelName": "Rishabh Yadav",
+      "durationSeconds": 285,
       "videoLanguage": "Hindi",
       "videoLanguageCode": "hi",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in Hindi. The step-by-step guide below is in your language.",
-      "status": "verified"
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "WKXjwgcmGLU",
+          "title": "मोबाइल की स्क्रीन Touch कैसे पहचानती है? | Touchscreen की पूरी Science",
+          "channelName": "KnowHow Studio. ",
+          "durationSeconds": 247
+        },
+        {
+          "id": "Gxv_HyZI_sw",
+          "title": "How Do Touchscreens Work? टचस्क्रीन काम कैसे करते हैं?",
+          "channelName": "Branch Education Hindi",
+          "durationSeconds": 517
+        },
+        {
+          "id": "CXA9elCefYk",
+          "title": "How Touch Works? Aapki Ungli Phone Se Kya Churati Hai 😳 | 3D Animation Made With Claude AI | Hindi",
+          "channelName": "Himanshu Asthana",
+          "durationSeconds": 78
+        },
+        {
+          "id": "B5gQi_AOj80",
+          "title": "How Touchscreen works in Hindi?| How Mobile Touchscreen Works?",
+          "channelName": "Fact World",
+          "durationSeconds": 134
+        }
+      ]
     }
   },
-  "smartphone-touch-basics_mr": {
-    "timestamp": 1796046970858,
+  "whatsapp-send-message-photo_hi": {
+    "timestamp": 1798468141221,
+    "lastCheckedAt": 1798468141221,
     "result": {
       "hasVerifiedVideo": true,
       "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
-      "videoLanguage": "English",
-      "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
+      "youtubeVideoId": "Q_fPnlC51yQ",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/Q_fPnlC51yQ?rel=0&autoplay=0",
+      "title": "HOW TO USE WHATSAPP | TECH TAK CLASS | Tech Tak",
+      "channelName": "Fiiber Hindi",
+      "durationSeconds": 485,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "uJVz1C1fpS8",
+          "title": "Laptop me whatsapp kaise chalaye | how to use whatsapp in laptop |how to download whatsapp in laptop",
+          "channelName": "Manish Tech",
+          "durationSeconds": 163
+        },
+        {
+          "id": "o2BGCc_Tf7s",
+          "title": "WhatsApp Web Kaise Use Karte Hai, How to Use WhatsApp Web on Android, By Sikhe All in Hindi",
+          "channelName": "Sikhe All In Hindi",
+          "durationSeconds": 186
+        },
+        {
+          "id": "EH1sAESk9-I",
+          "title": "How To Use WhatsApp Parental Control Feature | WhatsApp Child Account Setup 2026 New Update ",
+          "channelName": "Fabing Tech",
+          "durationSeconds": 358
+        },
+        {
+          "id": "Fsjh4vgJT8I",
+          "title": "How to Activate WhatsApp Parental Control Feature ✅ | Kaise Use Kare | New Update",
+          "channelName": "Everything For All",
+          "durationSeconds": 534
+        }
+      ]
     }
   },
-  "smartphone-touch-basics_bn": {
-    "timestamp": 1796047026254,
+  "video-call-family_hi": {
+    "timestamp": 1798468142175,
+    "lastCheckedAt": 1798468142175,
     "result": {
       "hasVerifiedVideo": true,
       "source": "youtube",
-      "youtubeVideoId": "itWtfdkMfCc",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/itWtfdkMfCc?rel=0&autoplay=0",
-      "title": "How to use Swipe Gesture Navigation on Samsung Galaxy S26 / S26 Ultra / S26+",
-      "channelName": "Ultra Value Tech",
-      "durationSeconds": 80,
+      "youtubeVideoId": "m1xcCdKgl9E",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/m1xcCdKgl9E?rel=0&autoplay=0",
+      "title": "How To Make Video Call In WhatsApp Web In Laptop/PC In Hindi?",
+      "channelName": "TAR Tech",
+      "durationSeconds": 145,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "6jm-7TjXVmE",
+          "title": "whatsapp me video call kaise kare / how to make video call in whatsapp / video call karna sikhe 2023",
+          "channelName": "R Zaman",
+          "durationSeconds": 103
+        },
+        {
+          "id": "k11F3Bv-pOs",
+          "title": "Make a video call using Whatsapp",
+          "channelName": "Smartphone Funde",
+          "durationSeconds": 138
+        },
+        {
+          "id": "8ulQ8tUDsDc",
+          "title": "Hindi | व्हाट्सऐप से ऐसे करें वीडियो कॉल | How to Make Video Calls on WhatsApp",
+          "channelName": "Gadgets 360",
+          "durationSeconds": 105
+        },
+        {
+          "id": "HecdHm5Z3e4",
+          "title": "How to make WhatsApp video call |live proof| [Hindi]",
+          "channelName": "Yusuf Jacks",
+          "durationSeconds": 198
+        }
+      ]
+    }
+  },
+  "upi-digital-payments-awareness_hi": {
+    "timestamp": 1798468143157,
+    "lastCheckedAt": 1798468143157,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "2ky-tWGD13Q",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/2ky-tWGD13Q?rel=0&autoplay=0",
+      "title": "How to use PhonePe Step by Step Beginners Guide | Phone Pay Kaise use Kare full Details 2025",
+      "channelName": "Technical Therapist",
+      "durationSeconds": 530,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "Wy593EriERM",
+          "title": "UPI, IMPS, NEFT Ya RTGS? 5 Bank Transfer Modes 2 Min Mein | Hindi 🏦",
+          "channelName": "Kabir Mehrotra",
+          "durationSeconds": 123
+        },
+        {
+          "id": "r20v9CkWfHs",
+          "title": "UPI Lite got you covered #llashorts 1025",
+          "channelName": "Labour Law Advisor",
+          "durationSeconds": 60
+        },
+        {
+          "id": "SuEN_0NDEYA",
+          "title": "slice UPI Credit Card | Best Rupay Credit Card For Beginners",
+          "channelName": "Focus Path",
+          "durationSeconds": 110
+        },
+        {
+          "id": "mzpvw1bkdag",
+          "title": "How to use credit card for UPI payments",
+          "channelName": "Groww",
+          "durationSeconds": 60
+        }
+      ]
+    }
+  },
+  "google-maps-finding-places_hi": {
+    "timestamp": 1798468144059,
+    "lastCheckedAt": 1798468144059,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "QULMYsdWXpU",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/QULMYsdWXpU?rel=0&autoplay=0",
+      "title": "Google Map Kaise Use Karte Hai | How to Use Google Maps in Hindi 2023 | @HumsafarTech",
+      "channelName": "Humsafar Tech",
+      "durationSeconds": 630,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "nfYLyYtmzW0",
+          "title": "google map se rasta kaise dekhe | google map kaise use kare | map se rasta kaise dekhe",
+          "channelName": "Manish4u",
+          "durationSeconds": 455
+        },
+        {
+          "id": "gssONNsiIhs",
+          "title": "Google Map Kaise Use Kare 2026 | Google Map kaise chalaye | Google Map Kaise Use Karte Hai ",
+          "channelName": "Mohit YT",
+          "durationSeconds": 245
+        },
+        {
+          "id": "X5MxlKOTkQQ",
+          "title": "google map se rasta kaise dekhe | google map kaise use kare | map se rasta kaise dekhe",
+          "channelName": "TECHNO ALFAJ",
+          "durationSeconds": 358
+        },
+        {
+          "id": "l3gHSaoSz6g",
+          "title": "Google Map Kaise Use Karte Hai | Google Map Se Rasta Kaise Dekhe | How To Use Google Maps In Hindi",
+          "channelName": "Mix Tech Star",
+          "durationSeconds": 481
+        }
+      ]
+    }
+  },
+  "irctc-train-ticket-basics_hi": {
+    "timestamp": 1798468145082,
+    "lastCheckedAt": 1798468145082,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "sLNAliu78Q0",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/sLNAliu78Q0?rel=0&autoplay=0",
+      "title": "IRCTC se ticket kaise book kare | Railway ticket booking online | Train ticket booking online",
+      "channelName": "TheeTube",
+      "durationSeconds": 101,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "MhqyGGh2Ka0",
+          "title": "IRCTC se ticket kaise book kare | How to book train ticket in irctc | railway ticket booking online",
+          "channelName": "Flight Information",
+          "durationSeconds": 423
+        },
+        {
+          "id": "VWJGQ6lY_8c",
+          "title": "IRCTC Se Ticket Kaise Book Kare | How To Book Train Tickets Online In India | Train Ticket Booking",
+          "channelName": "Sarkari DNA",
+          "durationSeconds": 632
+        },
+        {
+          "id": "0HCxvjvnuFY",
+          "title": "IRCTC se ticket kaise book kare | How to book train ticket in irctc | railway ticket booking online",
+          "channelName": "TheeTube",
+          "durationSeconds": 512
+        },
+        {
+          "id": "0vAMKU6BnVg",
+          "title": "Mobile Se Railway Ticket Kaise Book Kare | How to book train tickets online | irctc ticket book kare",
+          "channelName": "Manish4u",
+          "durationSeconds": 522
+        }
+      ]
+    }
+  },
+  "govt-pension-services-digilocker_hi": {
+    "timestamp": 1798468146050,
+    "lastCheckedAt": 1798468146050,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "uFTtgbPQk-E",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/uFTtgbPQk-E?rel=0&autoplay=0",
+      "title": "How to Submit Life Certificate 2026 | Life Certificate Mobile se 2 मिनट में  सबसे आसान तरीका |",
+      "channelName": "ANOJ TECH GYAN",
+      "durationSeconds": 180,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "9BAMCiMI9eU",
+          "title": "JEEVAN PRAMAAN 2026 JAMA KAREN",
+          "channelName": "Jai Hind",
+          "durationSeconds": 947
+        },
+        {
+          "id": "V2Dll5125nw",
+          "title": "2026 में LIFE CERTIFICATE बिलकुल FREE, 5 Minutes में अपने MOBILE से भरें जीवन प्रमाण पत्र, घर बैठे",
+          "channelName": "SainikPathshala",
+          "durationSeconds": 873
+        },
+        {
+          "id": "tkpQN1_sq8E",
+          "title": "Jeevan Pramaan Life Certificate 2026 - Submit Online | Life Certificate Online Kaise Banaye",
+          "channelName": "Aman Techs",
+          "durationSeconds": 501
+        },
+        {
+          "id": "y9-FgWPUkko",
+          "title": "Jeevan Pramaan Patra Online Kaise Banaye | Life Certificate Kaise Banaye | Life Certificate Online",
+          "channelName": "Umesh Talks",
+          "durationSeconds": 566
+        }
+      ]
+    }
+  },
+  "email-basics-reading-writing_hi": {
+    "timestamp": 1798468146999,
+    "lastCheckedAt": 1798468146999,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "gUTkQzK2NTc",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/gUTkQzK2NTc?rel=0&autoplay=0",
+      "title": "मोबाइल से Email कैसे भेजें? Gmail से Mail करने का सबसे आसान तरीका 2027 |",
+      "channelName": "TODAY 4U",
+      "durationSeconds": 173,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "PEB9jEXh0X4",
+          "title": "Gmail Tutorial for Beginners - 2026 Update",
+          "channelName": "Howfinity",
+          "durationSeconds": 766
+        },
+        {
+          "id": "U0gfefLM9to",
+          "title": "Microsoft Outlook Tutorial (Hindi) | How to use Outlook mail",
+          "channelName": "EasyTech Class",
+          "durationSeconds": 909
+        },
+        {
+          "id": "ECs3uYbNlcM",
+          "title": "Gmail से Professional Email कैसे भेजें? | Step-by-Step Email Writing Tutorial in Hindi#growth #learn",
+          "channelName": "Skill se seekho ",
+          "durationSeconds": 193
+        },
+        {
+          "id": "NJxOwQyRp_8",
+          "title": "👉Gmail App Kaise Use Kare 📩 | Full Tutorial in Hindi🔥",
+          "channelName": "Zaik Zaz",
+          "durationSeconds": 938
+        }
+      ]
+    }
+  },
+  "internet-browsing-safely_hi": {
+    "timestamp": 1798468147981,
+    "lastCheckedAt": 1798468147981,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "ZURQ8y5kkio",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/ZURQ8y5kkio?rel=0&autoplay=0",
+      "title": "Top 7 Tips for Safe Web Browsing | How to Browse the Internet safely? | Best Secure Browsers",
+      "channelName": "WsCube Cyber Security",
+      "durationSeconds": 463,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "IE7lfykZMFk",
+          "title": "मोबाइल पर सुरक्षित इंटरनेट ब्राउज़िंग कैसे करें? 🔒 | Safe Browsing Tips in Hindi #mobilesecurity",
+          "channelName": "Tech Rakshak ⭐",
+          "durationSeconds": 215
+        },
+        {
+          "id": "-dcWDrUAmzc",
+          "title": "    बच्चों को इंटरनेट पर सुरक्षित कैसे रखें? | Online Safety Tips for Children",
+          "channelName": "TEJTECH75 Hindi",
+          "durationSeconds": 182
+        },
+        {
+          "id": "Cy2BDfa0Ncg",
+          "title": "Internet Safety Tips in Hindi |How to use the internet Safely |Internet Safety Rules |Online Safety",
+          "channelName": "BM InfoGuide",
+          "durationSeconds": 500
+        },
+        {
+          "id": "wehEmhv6yrk",
+          "title": "सुरक्षित इंटरनेट इस्तेमाल की पूरी जानकारी | Internet Safety Tips in Hindi",
+          "channelName": "BotDigital Academy",
+          "durationSeconds": 104
+        }
+      ]
+    }
+  },
+  "whatsapp-send-message-photo_en": {
+    "timestamp": 1798518138975,
+    "lastCheckedAt": 1798518138975,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "bx8rPNeR2os",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/bx8rPNeR2os?rel=0&autoplay=0",
+      "title": "How To Use WHATSAPP - Beginner’s Guide",
+      "channelName": "Trevor Nace",
+      "durationSeconds": 736,
       "videoLanguage": "English",
       "videoLanguageCode": "en",
-      "isFallbackLanguage": true,
-      "languageNote": "This video is in English. The step-by-step guide below is in your language.",
-      "status": "verified"
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "sghayXZ_RK0",
+          "title": "How to Use Whatsapp - 2025 Beginner's Guide",
+          "channelName": "Howfinity",
+          "durationSeconds": 621
+        },
+        {
+          "id": "Oc5-XxsMZEU",
+          "title": "How to Use WhatsApp Complete Beginners Guide 2026",
+          "channelName": "Tech Life Unity",
+          "durationSeconds": 541
+        },
+        {
+          "id": "D9UPo3KNyMs",
+          "title": "How To Use WhatsApp - Full Beginners Guide",
+          "channelName": "GuideRealm",
+          "durationSeconds": 773
+        },
+        {
+          "id": "y3EdIiJeTXk",
+          "title": "How to Use Whatsapp - Beginner's Guide",
+          "channelName": "Howfinity",
+          "durationSeconds": 605
+        }
+      ]
+    }
+  },
+  "digital-banking-safety-fundamentals_hi": {
+    "timestamp": 1798518140428,
+    "lastCheckedAt": 1798518140428,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "cz49Tcq5JHY",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/cz49Tcq5JHY?rel=0&autoplay=0",
+      "title": "वो 50 बातें, जो बैंक नहीं बताते | ULTIMATE Banking Masterclass 🔥🔥",
+      "channelName": "Labour Law Advisor",
+      "durationSeconds": 1116,
+      "videoLanguage": "Hindi",
+      "videoLanguageCode": "hi",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "xjF8CZtvyMw",
+          "title": "7 Banking Rules You Should Know | ATM Charges, Minimum Balance & RBI Rules #bank #personalfinance",
+          "channelName": "Explained",
+          "durationSeconds": 349
+        },
+        {
+          "id": "pZObwkYqvgg",
+          "title": "PNB Net Banking Kaise Shuru Kare | Punjab National Bank Net Banking Online Registration 2026",
+          "channelName": "Humsafar Tech",
+          "durationSeconds": 386
+        }
+      ]
+    }
+  },
+  "smartphone-touch-basics_en": {
+    "timestamp": 1798519620011,
+    "lastCheckedAt": 1798519620011,
+    "result": {
+      "hasVerifiedVideo": true,
+      "source": "youtube",
+      "youtubeVideoId": "IRpWQBijChs",
+      "embedUrl": "https://www.youtube-nocookie.com/embed/IRpWQBijChs?rel=0&autoplay=0",
+      "title": "Smartphone Basics for Seniors: A Simple Beginner's Guide | UKDHC",
+      "channelName": "UKDHC",
+      "durationSeconds": 645,
+      "videoLanguage": "English",
+      "videoLanguageCode": "en",
+      "isFallbackLanguage": false,
+      "languageNoteKey": null,
+      "languageNote": null,
+      "status": "verified",
+      "alternatives": [
+        {
+          "id": "nJflViKeDdM",
+          "title": "📱 How to Use an Android Smartphone – Lesson 1: Introduction to Smartphones",
+          "channelName": "RKG Odyssey",
+          "durationSeconds": 98
+        },
+        {
+          "id": "UiDtrf9_lH4",
+          "title": "Android Smartphone for Beginners: Turn On, Home Screen, Calls, Contacts | Informatica con Ali 6.0",
+          "channelName": "Ali Sheta",
+          "durationSeconds": 244
+        },
+        {
+          "id": "-qiVK3FPG6E",
+          "title": "Vivo Y19 Senior Setup: Simplifying the Smartphone Experience for Elders",
+          "channelName": "HardReset_info Tests",
+          "durationSeconds": 124
+        },
+        {
+          "id": "r22jFymPxRY",
+          "title": "Smartphone Basics (Android)",
+          "channelName": "Council for Third Age",
+          "durationSeconds": 449
+        }
+      ]
     }
   }
 }

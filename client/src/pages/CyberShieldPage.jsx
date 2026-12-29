@@ -343,7 +343,7 @@ export default function CyberShieldPage({ navigateTo }) {
 
     const isCorrect = q.isReal === selectedIsReal;
     const shortExplanation = toOneSentence(
-      q.explanation || (q.isReal ? 'This is a genuine message.' : 'This is a scam message.')
+      q.explanation || (q.isReal ? t('quizGenuineFallbackExpl') : t('quizScamFallbackExpl'))
     );
 
     const updatedAnswers = {
@@ -451,45 +451,37 @@ export default function CyberShieldPage({ navigateTo }) {
 
     let res = null;
     try {
-      res = await checkSuspiciousMessage(messageInput);
+      res = await checkSuspiciousMessage(messageInput, currentLanguage);
     } catch {
       res = null;
     }
 
     if (!res || !res.success) {
       const lower = messageInput.toLowerCase();
-      const redFlags = [];
-      if (lower.includes('kyc') || lower.includes('block') || lower.includes('suspended')) {
-        redFlags.push('Urgent account suspension/KYC threat');
+      const flagKeys = [];
+      if (/kyc|block|suspended|केवाईसी|కేవైసీ|ಕೆವೈಸಿ/i.test(lower)) {
+        flagKeys.push('checkerFlagKyc');
       }
-      if (lower.includes('otp') || lower.includes('pin') || lower.includes('password')) {
-        redFlags.push('Request for confidential credential (OTP/PIN)');
+      if (/otp|pin|password|ओटीपी|ओटिपी|ఓటీపీ|ಒಟಿಪಿ|ஓடிபி/i.test(lower)) {
+        flagKeys.push('checkerFlagOtp');
       }
-      if (lower.includes('bit.ly') || lower.includes('http') || lower.includes('.apk')) {
-        redFlags.push('Suspicious or shortened external link');
+      if (/bit\.ly|http|\.apk|tinyurl/i.test(lower)) {
+        flagKeys.push('checkerFlagShortUrl');
       }
-      if (lower.includes('lottery') || lower.includes('won') || lower.includes('lakh') || lower.includes('crore') || lower.includes('kbc')) {
-        redFlags.push('Unrealistic lottery or prize reward claim');
+      if (/lottery|won|lakh|crore|kbc|prize|लॉटरी|इनाम|లాటరీ|ಬಹುಮಾನ/i.test(lower)) {
+        flagKeys.push('checkerFlagPrize');
       }
-      if (lower.includes('electricity') || lower.includes('power disconnected') || lower.includes('tonight')) {
-        redFlags.push('Overnight utility disconnection threat');
+      if (/electricity|power disconnected|tonight|बिजली|విద్యుత్|ವಿದ್ಯುತ್/i.test(lower)) {
+        flagKeys.push('checkerFlagPower');
       }
 
-      const riskLevel = redFlags.length >= 2 ? 'high' : redFlags.length === 1 ? 'medium' : 'low';
+      const riskLevel = flagKeys.length >= 2 ? 'high' : flagKeys.length === 1 ? 'medium' : 'low';
       res = {
         success: true,
         riskLevel,
-        verdict:
-          riskLevel === 'high'
-            ? 'HIGH RISK: Highly likely to be a fraudulent scam message!'
-            : riskLevel === 'medium'
-            ? 'SUSPICIOUS: Proceed with extreme caution!'
-            : 'Seems normal, but always stay vigilant.',
-        redFlags: redFlags.length > 0 ? redFlags : ['No standard phishing keywords detected'],
-        advice:
-          riskLevel === 'high'
-            ? 'Never click any links, do not call any numbers mentioned, and delete the message.'
-            : 'Do not share any bank details or OTP with anyone.'
+        verdictKey: riskLevel === 'high' ? 'checkerVerdictHigh' : riskLevel === 'medium' ? 'checkerVerdictMedium' : 'checkerVerdictLow',
+        flagKeys: flagKeys.length > 0 ? flagKeys : ['checkerNoFlagsDetected'],
+        adviceKey: riskLevel === 'high' ? 'checkerAdviceHigh' : 'checkerAdvice1930'
       };
     }
 
@@ -1359,16 +1351,19 @@ export default function CyberShieldPage({ navigateTo }) {
                   marginBottom: '8px'
                 }}
               >
-                {checkResult.verdict}
+                {checkResult.verdictKey ? t(checkResult.verdictKey) : checkResult.verdict}
               </h4>
 
-              {checkResult.redFlags?.length > 0 && (
+              {((checkResult.flagKeys && checkResult.flagKeys.length > 0) || (checkResult.redFlags && checkResult.redFlags.length > 0)) && (
                 <div style={{ marginBottom: '12px' }}>
                   <strong style={{ fontSize: '0.95rem', display: 'block', marginBottom: '4px' }}>
                     {t('checkerFlagsLabel')}
                   </strong>
                   <ul style={{ margin: 0, paddingLeft: '20px' }}>
-                    {checkResult.redFlags.map((flag, i) => (
+                    {(checkResult.flagKeys && checkResult.flagKeys.length > 0
+                      ? checkResult.flagKeys.map(k => t(k))
+                      : checkResult.redFlags
+                    ).map((flag, i) => (
                       <li key={i} style={{ fontSize: '0.95rem', marginBottom: '2px' }}>
                         {flag}
                       </li>
@@ -1378,7 +1373,7 @@ export default function CyberShieldPage({ navigateTo }) {
               )}
 
               <p style={{ fontSize: '0.95rem', fontWeight: 700, margin: 0 }}>
-                💡 {t('checkerAdviceLabel')} {checkResult.advice}
+                💡 {t('checkerAdviceLabel')} {checkResult.adviceKey ? t(checkResult.adviceKey) : checkResult.advice}
               </p>
             </div>
           )}

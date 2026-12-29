@@ -1,0 +1,122 @@
+{
+  "smartphone-touch-basics": {
+    "title": "Holding, Tapping and Swiping Your Smartphone",
+    "topic": "how to use a touchscreen smartphone for beginners",
+    "searchPhrases": [
+      "android smartphone basics for beginners seniors",
+      "how to use an Android phone for beginners step by step",
+      "how to use a touchscreen smartphone for beginners"
+    ],
+    "requiredKeywords": [
+      "smartphone", "touchscreen", "touch", "tap", "swipe", "gesture", "android", "phone", "beginners", "seniors"
+    ]
+  },
+  "whatsapp-send-message-photo": {
+    "title": "Sending WhatsApp Messages and Family Photos",
+    "topic": "how to send message and photo on WhatsApp",
+    "searchPhrases": [
+      "how to use WhatsApp for beginners step by step",
+      "how to send message and photo on WhatsApp tutorial",
+      "WhatsApp basics for seniors elderly"
+    ],
+    "requiredKeywords": [
+      "whatsapp"
+    ]
+  },
+  "video-call-family": {
+    "title": "Making and Answering a Video Call",
+    "topic": "how to make a video call on WhatsApp phone",
+    "searchPhrases": [
+      "how to make a WhatsApp video call for beginners",
+      "how to receive and make video call on smartphone",
+      "WhatsApp video call tutorial step by step"
+    ],
+    "requiredKeywords": [
+      "video call", "video calling", "whatsapp"
+    ]
+  },
+  "upi-digital-payments-awareness": {
+    "title": "Understanding Safe UPI Payments",
+    "topic": "how to use UPI digital payment safely",
+    "searchPhrases": [
+      "how to use UPI payment safely in India beginners",
+      "UPI payment tutorial step by step PhonePe Google Pay",
+      "UPI safety tips avoid scam fraud PIN"
+    ],
+    "requiredKeywords": [
+      "upi", "payment", "gpay", "phonepe", "paytm"
+    ]
+  },
+  "google-maps-finding-places": {
+    "title": "Finding Nearby Hospitals & Places with Google Maps",
+    "topic": "how to use Google Maps navigation",
+    "searchPhrases": [
+      "how to use Google Maps for beginners step by step",
+      "Google Maps directions navigation tutorial",
+      "how to search nearby places on Google Maps phone"
+    ],
+    "requiredKeywords": [
+      "map", "maps", "navigation", "direction"
+    ]
+  },
+  "irctc-train-ticket-basics": {
+    "title": "Checking Train Timings and PNR Status on IRCTC",
+    "topic": "how to check PNR status and book train ticket IRCTC",
+    "searchPhrases": [
+      "how to book train ticket on IRCTC app step by step",
+      "how to check IRCTC PNR status and train timing",
+      "IRCTC train ticket booking tutorial for beginners"
+    ],
+    "requiredKeywords": [
+      "irctc", "train", "ticket", "railway", "pnr"
+    ]
+  },
+  "govt-pension-services-digilocker": {
+    "title": "Checking Pension Status and Government Certificates",
+    "topic": "how to use Jeevan Pramaan digital life certificate",
+    "searchPhrases": [
+      "how to submit Jeevan Pramaan digital life certificate",
+      "how to use DigiLocker app for beginners step by step",
+      "pension digital life certificate mobile app tutorial"
+    ],
+    "requiredKeywords": [
+      "jeevan pramaan", "pension", "digilocker", "life certificate"
+    ]
+  },
+  "email-basics-reading-writing": {
+    "title": "Reading and Sending an Email Safely",
+    "topic": "how to send email on Gmail app",
+    "searchPhrases": [
+      "Gmail tutorial for beginners how to send email on phone",
+      "how to read and reply to email on Gmail app",
+      "email basics for seniors step by step"
+    ],
+    "requiredKeywords": [
+      "gmail", "email", "mail"
+    ]
+  },
+  "internet-browsing-safely": {
+    "title": "Safe Web Browsing: Looking for the Padlock Symbol",
+    "topic": "safe internet browsing tips for seniors",
+    "searchPhrases": [
+      "safe internet browsing tips for beginners and seniors",
+      "how to use Google Chrome safely on phone",
+      "how to spot fake websites https padlock tutorial"
+    ],
+    "requiredKeywords": [
+      "safe", "safety", "security", "internet", "browsing", "cyber", "online", "chrome", "browser"
+    ]
+  },
+  "digital-banking-safety-fundamentals": {
+    "title": "Safe Digital Banking & Card Habits",
+    "topic": "safe digital banking and ATM tips",
+    "searchPhrases": [
+      "safe online banking and ATM tips for beginners",
+      "how to protect bank account from digital fraud OTP PIN",
+      "digital banking safety rules for senior citizens"
+    ],
+    "requiredKeywords": [
+      "bank", "banking", "atm", "card", "fraud", "otp", "pin"
+    ]
+  }
+}

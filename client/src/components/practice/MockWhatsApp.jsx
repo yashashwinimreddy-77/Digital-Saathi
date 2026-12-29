@@ -3,33 +3,26 @@ import { useLanguage } from '../../context/LanguageContext';
 import ReadAloudPlayer from '../common/ReadAloudPlayer';
 import {
   Send,
-  User,
   CheckCheck,
   ArrowLeft,
   Lightbulb,
-  Image,
   Paperclip,
   Mic,
-  MicOff,
   Square,
   Play,
   Pause,
-  Award,
-  Sparkles,
-  Camera,
   RotateCcw
 } from 'lucide-react';
 
 const SAMPLE_PHOTOS = [
-  { id: 'temple', title: 'Temple Festival 🌺', emoji: '🛕', caption: 'Festival prayers at the temple' },
-  { id: 'family', title: 'Family Gathering 👨‍👩‍👧', emoji: '👨‍👩‍👧‍👦', caption: 'Family dinner together' },
-  { id: 'flowers', title: 'Garden Flowers 🌸', emoji: '💐', caption: 'Fresh morning flowers' }
+  { id: 'temple', titleKey: 'waPhotoTempleTitle', emoji: '🛕', captionKey: 'waPhotoTempleCaption' },
+  { id: 'family', titleKey: 'waPhotoFamilyTitle', emoji: '👨‍👩‍👧‍👦', captionKey: 'waPhotoFamilyCaption' },
+  { id: 'flowers', titleKey: 'waPhotoFlowersTitle', emoji: '💐', captionKey: 'waPhotoFlowersCaption' }
 ];
 
 export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
-  const { t, currentLanguage } = useLanguage();
+  const { t } = useLanguage();
 
-  // Tasks track list
   const [tasksCompleted, setTasksCompleted] = useState({
     sentMessage: false,
     sentVoiceNote: false,
@@ -40,10 +33,10 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
     {
       id: 1,
       from: 'bot',
-      text: 'Hello! How are you today? 🙏\n(ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಿ? / नमस्ते! आप कैसे हैं?)',
-      name: 'Priya (Daughter)',
+      textKey: 'waInitBotMsg',
+      nameKey: 'emergDefaultFamilyName',
       avatar: '👩',
-      time: '10:15 AM'
+      time: '10:15'
     }
   ]);
 
@@ -57,27 +50,24 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
   const chatEndRef = useRef(null);
   const recordTimerRef = useRef(null);
 
-  // Auto-scroll chat
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isRecordingVoice]);
 
-  // Voice note timer
   useEffect(() => {
     if (isRecordingVoice) {
       setVoiceSeconds(0);
       recordTimerRef.current = setInterval(() => {
         setVoiceSeconds(s => s + 1);
       }, 1000);
-    } else {
-      if (recordTimerRef.current) clearInterval(recordTimerRef.current);
+    } else if (recordTimerRef.current) {
+      clearInterval(recordTimerRef.current);
     }
     return () => {
       if (recordTimerRef.current) clearInterval(recordTimerRef.current);
     };
   }, [isRecordingVoice]);
 
-  // Check if all 3 tasks completed
   useEffect(() => {
     if (tasksCompleted.sentMessage && tasksCompleted.sentVoiceNote && tasksCompleted.sentPhoto) {
       setAllDone(true);
@@ -88,7 +78,6 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
     return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   };
 
-  // 1. Send text message
   const handleSendMessage = (textToSend = null) => {
     const text = (textToSend || inputText).trim();
     if (!text) return;
@@ -105,28 +94,25 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
     setInputText('');
     setTasksCompleted(prev => ({ ...prev, sentMessage: true }));
 
-    // Bot reply
     setTimeout(() => {
       setMessages(prev => [
         ...prev,
         {
           id: Date.now() + 1,
           from: 'bot',
-          name: 'Priya (Daughter)',
+          nameKey: 'emergDefaultFamilyName',
           avatar: '👩',
-          text: 'So nice to hear from you Amma! ❤️ Can you send me a quick voice note or a photo too?',
+          textKey: 'waReplyAfterText',
           time: getCurrentTime()
         }
       ]);
     }, 1200);
   };
 
-  // 2. Start / Stop voice note
   const handleToggleVoiceRecording = () => {
     if (!isRecordingVoice) {
       setIsRecordingVoice(true);
     } else {
-      // Finish recording and send
       setIsRecordingVoice(false);
       const duration = voiceSeconds || 3;
       const newMsg = {
@@ -146,9 +132,9 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           {
             id: Date.now() + 1,
             from: 'bot',
-            name: 'Priya (Daughter)',
+            nameKey: 'emergDefaultFamilyName',
             avatar: '👩',
-            text: 'I heard your voice note clearly! Your voice brings so much joy. 🎵',
+            textKey: 'waReplyAfterVoice',
             time: getCurrentTime()
           }
         ]);
@@ -156,7 +142,6 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
     }
   };
 
-  // 3. Send photo
   const handleSelectPhoto = (photo) => {
     setShowPhotoPicker(false);
     const newMsg = {
@@ -176,16 +161,16 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
         {
           id: Date.now() + 1,
           from: 'bot',
-          name: 'Priya (Daughter)',
+          nameKey: 'emergDefaultFamilyName',
           avatar: '👩',
-          text: `Wow, wonderful photo (${photo.title})! Thank you for sharing! 📸✨`,
+          textKey: 'waReplyAfterPhoto',
+          textVars: { title: t(photo.titleKey) },
           time: getCurrentTime()
         }
       ]);
     }, 1200);
   };
 
-  // Toggle voice playback simulation
   const handlePlayVoice = (id) => {
     if (playingVoiceId === id) {
       setPlayingVoiceId(null);
@@ -202,10 +187,10 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
       {
         id: 1,
         from: 'bot',
-        text: 'Hello! How are you today? 🙏\n(ನಮಸ್ಕಾರ! ಹೇಗಿದ್ದೀರಿ? / नमस्ते! आप कैसे हैं?)',
-        name: 'Priya (Daughter)',
+        textKey: 'waInitBotMsg',
+        nameKey: 'emergDefaultFamilyName',
         avatar: '👩',
-        time: '10:15 AM'
+        time: '10:15'
       }
     ]);
     setTasksCompleted({ sentMessage: false, sentVoiceNote: false, sentPhoto: false });
@@ -216,14 +201,11 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
 
   const completedCount = Object.values(tasksCompleted).filter(Boolean).length;
   const scorePercent = Math.round((completedCount / 3) * 100);
-
-  const narrationText = guided
-    ? "WhatsApp Chat Practice. In this guided simulation, complete three actions: first, type a message and send it. Second, tap the microphone to send a voice note. Third, tap the paperclip to send a photo."
-    : "WhatsApp Chat Test Mode. Complete three actions on your own: send a text message, send a voice note, and attach a photo. Your final score will be calculated when done.";
+  const narrationText = guided ? t('waNarrationGuided') : t('waNarrationTest');
 
   return (
     <div style={{ maxWidth: '540px', margin: '0 auto' }}>
-      <ReadAloudPlayer contentToRead={narrationText} title="WhatsApp Practice Guide" />
+      <ReadAloudPlayer contentToRead={narrationText} title={t('pracSimWaTitle')} />
 
       {/* Top Navigation & Status */}
       <div style={{
@@ -240,7 +222,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           style={{ minHeight: '46px', padding: '8px 16px', gap: '8px' }}
         >
           <ArrowLeft size={20} />
-          <span>Back to Practice Menu</span>
+          <span>{t('pracBackToMenuBtn')}</span>
         </button>
 
         <div style={{
@@ -252,7 +234,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           fontWeight: 800,
           color: guided ? 'var(--color-primary)' : '#92400e'
         }}>
-          {guided ? '🎯 Guided Mode (Hints Active)' : '📝 Test Mode (No Hints)'}
+          {guided ? `🎯 ${t('pracGuidedBadgeShort')}` : `📝 ${t('pracTestBadgeShort')}`}
         </div>
       </div>
 
@@ -275,8 +257,8 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
         }}>
           <span style={{ fontSize: '1.8rem', lineHeight: 1 }}>👩</span>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 800, fontSize: '1.15rem' }}>Priya (Daughter)</div>
-            <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>🟢 online • Safe Practice</div>
+            <div style={{ fontWeight: 800, fontSize: '1.15rem' }}>{t('emergDefaultFamilyName')}</div>
+            <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>🟢 {t('waOnlineSub')}</div>
           </div>
           <span style={{
             fontSize: '0.75rem',
@@ -286,7 +268,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             borderRadius: '12px',
             fontWeight: 800
           }}>
-            SAFE CHAT
+            {t('waSafeChatBadge')}
           </span>
         </div>
 
@@ -302,9 +284,9 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           gap: '8px'
         }}>
           <span style={{ fontSize: '0.85rem', fontWeight: 800, color: '#334155' }}>
-            Goal: Complete 3 Chat Actions ({completedCount}/3)
+            {t('waGoalBanner', { done: completedCount })}
           </span>
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             <span style={{
               fontSize: '0.75rem',
               fontWeight: 700,
@@ -313,7 +295,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               backgroundColor: tasksCompleted.sentMessage ? '#dcfce7' : '#e2e8f0',
               color: tasksCompleted.sentMessage ? '#15803d' : '#64748b'
             }}>
-              1. Message {tasksCompleted.sentMessage ? '✓' : ''}
+              {t('waTask1Label')} {tasksCompleted.sentMessage ? '✓' : ''}
             </span>
             <span style={{
               fontSize: '0.75rem',
@@ -323,7 +305,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               backgroundColor: tasksCompleted.sentVoiceNote ? '#dcfce7' : '#e2e8f0',
               color: tasksCompleted.sentVoiceNote ? '#15803d' : '#64748b'
             }}>
-              2. Voice {tasksCompleted.sentVoiceNote ? '✓' : ''}
+              {t('waTask2Label')} {tasksCompleted.sentVoiceNote ? '✓' : ''}
             </span>
             <span style={{
               fontSize: '0.75rem',
@@ -333,7 +315,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               backgroundColor: tasksCompleted.sentPhoto ? '#dcfce7' : '#e2e8f0',
               color: tasksCompleted.sentPhoto ? '#15803d' : '#64748b'
             }}>
-              3. Photo {tasksCompleted.sentPhoto ? '✓' : ''}
+              {t('waTask3Label')} {tasksCompleted.sentPhoto ? '✓' : ''}
             </span>
           </div>
         </div>
@@ -350,9 +332,9 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           }}>
             <Lightbulb size={22} color="#ca8a04" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#854d0e' }}>
-              {!tasksCompleted.sentMessage && "👉 Step 1: Type a greeting in the box below and tap the green Send button."}
-              {tasksCompleted.sentMessage && !tasksCompleted.sentVoiceNote && "👉 Step 2: Tap the green Microphone icon 🎙️ to record and send a voice note."}
-              {tasksCompleted.sentMessage && tasksCompleted.sentVoiceNote && !tasksCompleted.sentPhoto && "👉 Step 3: Tap the Paperclip icon 📎 to select and send a photo."}
+              {!tasksCompleted.sentMessage && `👉 ${t('waGuidedStep1')}`}
+              {tasksCompleted.sentMessage && !tasksCompleted.sentVoiceNote && `👉 ${t('waGuidedStep2')}`}
+              {tasksCompleted.sentMessage && tasksCompleted.sentVoiceNote && !tasksCompleted.sentPhoto && `👉 ${t('waGuidedStep3')}`}
             </span>
           </div>
         )}
@@ -389,16 +371,16 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               }}>
                 {msg.from === 'bot' && (
                   <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#075e54', marginBottom: '4px' }}>
-                    {msg.avatar} {msg.name}
+                    {msg.avatar} {msg.nameKey ? t(msg.nameKey) : msg.name}
                   </div>
                 )}
 
-                {/* Regular Text Message */}
                 {(!msg.type || msg.type === 'text') && (
-                  <div style={{ whiteSpace: 'pre-line' }}>{msg.text}</div>
+                  <div style={{ whiteSpace: 'pre-line' }}>
+                    {msg.textKey ? t(msg.textKey, msg.textVars) : msg.text}
+                  </div>
                 )}
 
-                {/* Voice Note Bubble */}
                 {msg.type === 'voice' && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: '180px' }}>
                     <button
@@ -415,7 +397,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                         justifyContent: 'center',
                         cursor: 'pointer'
                       }}
-                      aria-label="Play voice note"
+                      aria-label={t('waPlayVoiceAria')}
                     >
                       {playingVoiceId === msg.id ? <Pause size={20} /> : <Play size={20} />}
                     </button>
@@ -434,13 +416,12 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                         }} />
                       </div>
                       <span style={{ fontSize: '0.75rem', color: '#64748b', marginTop: '4px', display: 'block' }}>
-                        🎙️ Voice message ({msg.durationSec}s) {playingVoiceId === msg.id ? '• Playing...' : ''}
+                        🎙️ {t('waVoiceMsgLabel', { sec: msg.durationSec })} {playingVoiceId === msg.id ? `• ${t('waPlayingWord')}` : ''}
                       </span>
                     </div>
                   </div>
                 )}
 
-                {/* Photo Message Bubble */}
                 {msg.type === 'photo' && (
                   <div>
                     <div style={{
@@ -453,12 +434,11 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                     }}>
                       {msg.photo.emoji}
                     </div>
-                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{msg.photo.title}</div>
-                    <div style={{ fontSize: '0.85rem', color: '#475569' }}>{msg.photo.caption}</div>
+                    <div style={{ fontWeight: 800, fontSize: '0.95rem' }}>{t(msg.photo.titleKey)}</div>
+                    <div style={{ fontSize: '0.85rem', color: '#475569' }}>{t(msg.photo.captionKey)}</div>
                   </div>
                 )}
 
-                {/* Time & Double Checkmark */}
                 <div style={{
                   fontSize: '0.7rem',
                   color: '#64748b',
@@ -476,7 +456,6 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             </div>
           ))}
 
-          {/* Voice recording in-progress banner */}
           {isRecordingVoice && (
             <div style={{
               alignSelf: 'center',
@@ -491,7 +470,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             }}>
               <span style={{ width: '12px', height: '12px', borderRadius: '50%', backgroundColor: '#ef4444' }} />
               <span style={{ fontWeight: 800, color: '#b91c1c', fontSize: '0.95rem' }}>
-                Recording Voice Note: 0:{voiceSeconds < 10 ? `0${voiceSeconds}` : voiceSeconds}
+                {t('waRecordingVoiceLabel', { sec: voiceSeconds < 10 ? `0${voiceSeconds}` : voiceSeconds })}
               </span>
             </div>
           )}
@@ -499,7 +478,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           <div ref={chatEndRef} />
         </div>
 
-        {/* Quick Suggestion Chips for Elderly */}
+        {/* Quick Suggestion Chips */}
         {!tasksCompleted.sentMessage && (
           <div style={{
             backgroundColor: '#ffffff',
@@ -510,10 +489,10 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             overflowX: 'auto'
           }}>
             <span style={{ fontSize: '0.8rem', color: '#64748b', alignSelf: 'center', fontWeight: 700, flexShrink: 0 }}>
-              Quick reply:
+              {t('waQuickReplyLabel')}
             </span>
             <button
-              onClick={() => handleSendMessage('I am fine Priya, how are you? 🙏')}
+              onClick={() => handleSendMessage(t('waQuickReply1'))}
               style={{
                 backgroundColor: '#f1f5f9',
                 border: '1px solid #cbd5e1',
@@ -525,10 +504,10 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                 flexShrink: 0
               }}
             >
-              "I am fine Priya, how are you? 🙏"
+              "{t('waQuickReply1')}"
             </button>
             <button
-              onClick={() => handleSendMessage('Namaste! Having a wonderful day.')}
+              onClick={() => handleSendMessage(t('waQuickReply2'))}
               style={{
                 backgroundColor: '#f1f5f9',
                 border: '1px solid #cbd5e1',
@@ -540,7 +519,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                 flexShrink: 0
               }}
             >
-              "Namaste! Having a wonderful day."
+              "{t('waQuickReply2')}"
             </button>
           </div>
         )}
@@ -554,7 +533,6 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
           gap: '8px',
           borderTop: '2px solid #cbd5e1'
         }}>
-          {/* Photo Attachment Button */}
           <button
             onClick={() => setShowPhotoPicker(prev => !prev)}
             style={{
@@ -569,19 +547,18 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               justifyContent: 'center',
               transition: 'all 0.15s ease'
             }}
-            title="Attach a photo"
-            aria-label="Attach a photo"
+            title={t('waAttachPhotoAria')}
+            aria-label={t('waAttachPhotoAria')}
           >
             <Paperclip size={22} color={!tasksCompleted.sentPhoto && guided ? '#ca8a04' : '#475569'} />
           </button>
 
-          {/* Text Input Box */}
           <input
             type="text"
             value={inputText}
             onChange={e => setInputText(e.target.value)}
             onKeyDown={e => e.key === 'Enter' && handleSendMessage()}
-            placeholder="Type a message... (ಸಂದೇಶ ಟೈಪ್ ಮಾಡಿ)"
+            placeholder={t('waTypeMessagePlaceholder')}
             style={{
               flex: 1,
               backgroundColor: '#ffffff',
@@ -595,7 +572,6 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             }}
           />
 
-          {/* Send Text or Mic Button */}
           {inputText.trim() ? (
             <button
               onClick={() => handleSendMessage()}
@@ -611,7 +587,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                 justifyContent: 'center',
                 boxShadow: '0 2px 8px rgba(37,211,102,0.4)'
               }}
-              aria-label="Send message"
+              aria-label={t('waSendMessageAria')}
             >
               <Send size={24} color="#ffffff" />
             </button>
@@ -631,8 +607,8 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                 boxShadow: isRecordingVoice ? '0 0 15px rgba(239,68,68,0.5)' : '0 2px 8px rgba(7,94,84,0.3)',
                 animation: isRecordingVoice ? 'pulse 1s infinite' : (!tasksCompleted.sentVoiceNote && guided ? 'pulse 1.5s infinite' : 'none')
               }}
-              title={isRecordingVoice ? 'Tap to send voice note' : 'Tap to record voice note'}
-              aria-label={isRecordingVoice ? 'Tap to send voice note' : 'Tap to record voice note'}
+              title={isRecordingVoice ? t('waTapSendVoiceAria') : t('waTapRecordVoiceAria')}
+              aria-label={isRecordingVoice ? t('waTapSendVoiceAria') : t('waTapRecordVoiceAria')}
             >
               {isRecordingVoice ? <Square size={22} color="#ffffff" /> : <Mic size={24} color="#ffffff" />}
             </button>
@@ -652,14 +628,14 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
         }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
             <strong style={{ fontSize: '1rem', color: 'var(--color-primary)' }}>
-              📷 Select a Photo to Send (ಚಿತ್ರ ಆರಿಸಿ):
+              📷 {t('waSelectPhotoTitle')}
             </strong>
             <button
               onClick={() => setShowPhotoPicker(false)}
               className="btn btn-secondary"
               style={{ minHeight: '34px', padding: '4px 10px', fontSize: '0.8rem' }}
             >
-              Cancel
+              {t('quizResetConfirmCancel')}
             </button>
           </div>
 
@@ -681,11 +657,9 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
                   gap: '6px',
                   transition: 'all 0.15s ease'
                 }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--color-primary)'}
-                onMouseLeave={e => e.currentTarget.style.borderColor = '#cbd5e1'}
               >
                 <span style={{ fontSize: '2rem' }}>{p.emoji}</span>
-                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155' }}>{p.title}</span>
+                <span style={{ fontSize: '0.85rem', fontWeight: 700, color: '#334155' }}>{t(p.titleKey)}</span>
               </button>
             ))}
           </div>
@@ -705,7 +679,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
         }}>
           <div style={{ fontSize: '3rem', marginBottom: '8px' }}>🎉 ⭐ ⭐ ⭐</div>
           <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#15803d', marginBottom: '8px' }}>
-            {guided ? 'WhatsApp Practice Complete!' : 'Test Assessment Complete!'}
+            {guided ? t('waCompleteGuidedTitle') : t('waCompleteTestTitle')}
           </h3>
 
           <div style={{
@@ -719,11 +693,11 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
             color: '#15803d',
             marginBottom: '14px'
           }}>
-            Score: {scorePercent}% • 3 of 3 Tasks Done!
+            {t('waScoreSummary', { percent: scorePercent })}
           </div>
 
           <p style={{ fontSize: '1.05rem', color: '#166534', lineHeight: 1.5, marginBottom: '20px' }}>
-            Congratulations! You have mastered sending messages, recording voice notes, and attaching photos on WhatsApp.
+            {t('waCompleteCongratsDesc')}
           </p>
 
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
@@ -733,7 +707,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               style={{ minHeight: '52px', padding: '10px 20px', gap: '8px' }}
             >
               <RotateCcw size={20} />
-              <span>Practice Again</span>
+              <span>{t('pracAgainBtn')}</span>
             </button>
 
             <button
@@ -741,7 +715,7 @@ export default function MockWhatsApp({ guided = true, onComplete, onBack }) {
               className="btn btn-primary"
               style={{ minHeight: '52px', padding: '10px 24px', backgroundColor: '#15803d', borderColor: '#15803d' }}
             >
-              <span>Back to Practice Menu</span>
+              <span>{t('pracBackToMenuBtn')}</span>
             </button>
           </div>
         </div>

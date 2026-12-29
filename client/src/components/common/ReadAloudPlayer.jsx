@@ -45,7 +45,7 @@ export default function ReadAloudPlayer({ contentToRead, title = '' }) {
   };
 
   return (
-    <div className="read-aloud-bar" role="region" aria-label="Page Audio Narration">
+    <div className="read-aloud-bar" role="region" aria-label={t('readAloudRegionAria')}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
         <button
           onClick={handleToggleSpeak}

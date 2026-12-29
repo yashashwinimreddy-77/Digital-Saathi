@@ -86,10 +86,15 @@ export default function NarratedSlideshowPlayer({ steps = [], lessonTitle = '' }
         flexWrap: 'wrap',
         gap: '8px'
       }}>
-        <span className="badge badge-warning" style={{ fontSize: '0.9rem', padding: '6px 14px' }}>
-          <Sparkles size={18} />
-          <span>{t('slideshowBadge')}</span>
-        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+          <span className="badge badge-warning" style={{ fontSize: '0.9rem', padding: '6px 14px', alignSelf: 'flex-start' }}>
+            <Sparkles size={18} />
+            <span>{t('slideshowBadge')}</span>
+          </span>
+          <span style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', fontWeight: 600 }}>
+            {t('videoComingSoonNote')}
+          </span>
+        </div>
 
         <span style={{ fontWeight: 800, color: 'var(--color-primary)' }}>
           {t('step')} {currentIndex + 1} {t('of')} {totalSteps}
@@ -113,7 +118,7 @@ export default function NarratedSlideshowPlayer({ steps = [], lessonTitle = '' }
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', opacity: 0.9 }}>
           <Smartphone size={24} color="#38bdf8" />
           <span style={{ fontSize: '0.9rem', color: '#38bdf8', fontWeight: 700, letterSpacing: '0.5px' }}>
-            PHONE SCREEN SIMULATION
+            {t('slideshowPhoneScreenLabel')}
           </span>
         </div>
 
@@ -202,7 +207,7 @@ export default function NarratedSlideshowPlayer({ steps = [], lessonTitle = '' }
           onClick={toggleVoiceSpeed}
           className="btn btn-secondary"
           style={{ minHeight: '52px', padding: '10px 14px', fontSize: '0.9rem' }}
-          aria-label="Toggle voice speed"
+          aria-label={t('toggleVoiceSpeedAria')}
         >
           <Turtle size={20} color={voiceSpeed === 'slow' ? '#15803d' : 'currentColor'} />
           <span>{voiceSpeed === 'slow' ? t('slowSpeed') : t('normalSpeed')}</span>

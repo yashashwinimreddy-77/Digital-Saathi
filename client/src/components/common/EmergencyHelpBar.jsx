@@ -6,7 +6,7 @@ export default function EmergencyHelpBar({ navigateTo }) {
   const { t } = useLanguage();
 
   return (
-    <aside className="emergency-fixed-bar" aria-label="Emergency Helplines Bar">
+    <aside className="emergency-fixed-bar" aria-label={t('emergencyBarAria')}>
       <div className="emergency-bar-inner">
         {/* Direct Link to Emergency Information */}
         <button
@@ -19,7 +19,7 @@ export default function EmergencyHelpBar({ navigateTo }) {
             fontSize: '0.95rem',
             boxShadow: '0 2px 8px rgba(185, 28, 28, 0.4)'
           }}
-          aria-label="Open Emergency Help Center"
+          aria-label={t('openEmergencyCenterAria')}
         >
           <ShieldAlert size={24} />
           <span>{t('emergencyHelp')}</span>
@@ -37,10 +37,10 @@ export default function EmergencyHelpBar({ navigateTo }) {
             border: '2px solid var(--color-danger)',
             color: 'var(--color-danger)'
           }}
-          aria-label="Direct Phone Call to National Cybercrime Helpline 1930"
+          aria-label={t('call1930Aria')}
         >
           <PhoneCall size={20} />
-          <span>1930 (Cyber)</span>
+          <span>{t('shortCall1930')}</span>
         </a>
 
         {/* 112 Emergency Police Quick Dial */}
@@ -54,7 +54,7 @@ export default function EmergencyHelpBar({ navigateTo }) {
             border: '2px solid var(--color-danger)',
             color: 'var(--color-danger)'
           }}
-          aria-label="Direct Phone Call to 112 National Emergency"
+          aria-label={t('call112Aria')}
         >
           <AlertTriangle size={20} />
           <span>112</span>

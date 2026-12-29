@@ -26,38 +26,99 @@ function detectSafetyIssue(text) {
 }
 
 const SAFETY_WARNING = '⚠️ PLEASE BE CAREFUL! Never share your OTP, PIN or password with anyone — not even apps, banks calling you, or Digital Saathi. This is very important for your safety!';
+const STREAM_FALLBACK_NOTICE = 'I am answering from my basic list right now. (Gemini is unavailable.)';
+const DISCLAIMER_EN = 'Digital Saathi will NEVER ask for your bank password, UPI PIN, or OTP.';
+
+async function resolveLocalizedMeta(langCode) {
+  if (!langCode || langCode === 'en') {
+    return {
+      safetyWarning: SAFETY_WARNING,
+      notice: STREAM_FALLBACK_NOTICE,
+      basicNotice: 'I am answering from my basic list right now.',
+      disclaimer: DISCLAIMER_EN
+    };
+  }
+  try {
+    const { translateDynamicMap } = require('./i18nController');
+    return await translateDynamicMap({
+      safetyWarning: SAFETY_WARNING,
+      notice: STREAM_FALLBACK_NOTICE,
+      basicNotice: 'I am answering from my basic list right now.',
+      disclaimer: DISCLAIMER_EN
+    }, langCode);
+  } catch {
+    return {
+      safetyWarning: SAFETY_WARNING,
+      notice: STREAM_FALLBACK_NOTICE,
+      basicNotice: 'I am answering from my basic list right now.',
+      disclaimer: DISCLAIMER_EN
+    };
+  }
+}
+
+async function resolveLocalizedFallbackEntry(matchedKey, matchedObj, langCode) {
+  if (!matchedObj || !langCode || langCode === 'en' || voiceData.fallbacks[langCode]?.[matchedKey]) {
+    return matchedObj;
+  }
+  try {
+    const { translateDynamicMap } = require('./i18nController');
+    const flat = {};
+    if (matchedObj.title) flat.title = matchedObj.title;
+    if (matchedObj.message) flat.message = matchedObj.message;
+    if (matchedObj.speech) flat.speech = matchedObj.speech;
+    (matchedObj.steps || []).forEach((s, i) => { flat[`step_${i}`] = s; });
+    const tr = await translateDynamicMap(flat, langCode);
+    return {
+      title: tr.title || matchedObj.title,
+      message: tr.message || matchedObj.message || '',
+      steps: (matchedObj.steps || []).map((s, i) => tr[`step_${i}`] || s),
+      speech: tr.speech || matchedObj.speech
+    };
+  } catch {
+    return matchedObj;
+  }
+}
+
+function matchPreparedAnswerKey(qLower, history) {
+  const isFollowUp = /^(and\s+then\??|what\s+next\??|then\s+what\??|next\??|after\s+that\??|continue\??|tell\s+me\s+more\??|more\??)$/i.test(qLower);
+  if (isFollowUp && Array.isArray(history) && history.length > 0) {
+    const ctx = history.slice(-4).map(h => h.content || '').join(' ').toLowerCase();
+    if (/whatsapp|photo|picture|image/.test(ctx)) return 'whatsapp_photo_followup';
+    if (/train|railway|irctc|ticket/.test(ctx))   return 'train_ticket_followup';
+    if (/video\s*call|camera\s*call/.test(ctx))    return 'video_call_followup';
+    return 'greeting';
+  }
+
+  if (/\b(hello|hi|hey|namaste|namaskara|pranam|vanakkam|good\s+morning|good\s+afternoon|good\s+evening)\b/i.test(qLower)) return 'greeting';
+  if (/\b(how\s+are\s+you|how\s+r\s+u|who\s+are\s+you|what\s+is\s+your\s+name)\b/i.test(qLower)) return 'how_are_you';
+  if (/\b(thank\s*you|thanks|thankyou|dhanyavaad|shukriya|nandri|dhanyavadagalu)\b/i.test(qLower)) return 'thank_you';
+  if (/(what\s+is|explain|tell\s+me\s+about).*\botp\b|^otp$/i.test(qLower)) return 'what_is_otp';
+  if (/(what\s+is|explain|how\s+to\s+use|how\s+does).*\bupi\b|^upi$/i.test(qLower)) return 'what_is_upi';
+  if (/\b(photo|image|picture)\b.*\b(whatsapp|send|share)\b|\bwhatsapp\b.*\b(photo|picture|image)\b/i.test(qLower)) return 'whatsapp_photo';
+  if (/\bwhatsapp\b/i.test(qLower) && !/video\s*call/i.test(qLower)) return 'whatsapp_message';
+  if (/\b(video\s*call|camera\s*call|facetime)\b/i.test(qLower)) return 'video_call';
+  if (/\b(train|railway|irctc|ticket|pnr)\b/i.test(qLower)) return 'train_ticket';
+  if (/\b(font|text|larger|zoom|bigger\s+(font|text|letters?)|small\s+letters)\b/i.test(qLower)) return 'increase_font';
+  if (/\b(map|maps|directions?|navigate|hospital|pharmacy|temple)\b/i.test(qLower)) return 'google_maps';
+  if (/safe.*internet|browse.*safe|padlock|pop\s*up/i.test(qLower)) return 'safe_browsing';
+  if (/\b(pension|jeevan\s*pramaan|life\s+certificate|digilocker|government)\b/i.test(qLower)) return 'digilocker_pension';
+  if (/\b(scam|fraud|cheated|lost\s+money|1930|cybercrime|report\s+fraud|fake\s+sms)\b/i.test(qLower)) return 'cyber_fraud_1930';
+  if (/\b(pin|otp)\b/i.test(qLower)) return 'upi_pin_rule';
+  return null;
+}
 
 // ─────────────────────────────────────────────────────────
 //  Prepared-answer fallback matching (keeps old logic)
 // ─────────────────────────────────────────────────────────
 function matchPreparedAnswer(qLower, langCode, history) {
+  const key = matchPreparedAnswerKey(qLower, history);
+  if (!key) return null;
   const langFallbacks = voiceData.fallbacks[langCode] || voiceData.fallbacks.en;
-
-  const isFollowUp = /^(and\s+then\??|what\s+next\??|then\s+what\??|next\??|after\s+that\??|continue\??|tell\s+me\s+more\??|more\??)$/i.test(qLower);
-  if (isFollowUp && Array.isArray(history) && history.length > 0) {
-    const ctx = history.slice(-4).map(h => h.content || '').join(' ').toLowerCase();
-    if (/whatsapp|photo|picture|image/.test(ctx)) return langFallbacks.whatsapp_photo_followup || langFallbacks.whatsapp_photo;
-    if (/train|railway|irctc|ticket/.test(ctx))   return langFallbacks.train_ticket_followup   || langFallbacks.train_ticket;
-    if (/video\s*call|camera\s*call/.test(ctx))    return langFallbacks.video_call_followup     || langFallbacks.video_call;
-    return langFallbacks.greeting;
+  if (key.endsWith('_followup')) {
+    const baseKey = key.replace(/_followup$/, '');
+    return langFallbacks[key] || langFallbacks[baseKey] || voiceData.fallbacks.en[key] || voiceData.fallbacks.en[baseKey];
   }
-
-  if (/\b(hello|hi|hey|namaste|namaskara|pranam|vanakkam|good\s+morning|good\s+afternoon|good\s+evening)\b/i.test(qLower)) return langFallbacks.greeting;
-  if (/\b(how\s+are\s+you|how\s+r\s+u|who\s+are\s+you|what\s+is\s+your\s+name)\b/i.test(qLower)) return langFallbacks.how_are_you;
-  if (/\b(thank\s*you|thanks|thankyou|dhanyavaad|shukriya|nandri|dhanyavadagalu)\b/i.test(qLower)) return langFallbacks.thank_you;
-  if (/(what\s+is|explain|tell\s+me\s+about).*\botp\b|^otp$/i.test(qLower)) return langFallbacks.what_is_otp;
-  if (/(what\s+is|explain|how\s+to\s+use|how\s+does).*\bupi\b|^upi$/i.test(qLower)) return langFallbacks.what_is_upi;
-  if (/\b(photo|image|picture)\b.*\b(whatsapp|send|share)\b|\bwhatsapp\b.*\b(photo|picture|image)\b/i.test(qLower)) return langFallbacks.whatsapp_photo;
-  if (/\bwhatsapp\b/i.test(qLower) && !/video\s*call/i.test(qLower)) return langFallbacks.whatsapp_message;
-  if (/\b(video\s*call|camera\s*call|facetime)\b/i.test(qLower)) return langFallbacks.video_call;
-  if (/\b(train|railway|irctc|ticket|pnr)\b/i.test(qLower)) return langFallbacks.train_ticket;
-  if (/\b(font|text|larger|zoom|bigger\s+(font|text|letters?)|small\s+letters)\b/i.test(qLower)) return langFallbacks.increase_font;
-  if (/\b(map|maps|directions?|navigate|hospital|pharmacy|temple)\b/i.test(qLower)) return langFallbacks.google_maps;
-  if (/safe.*internet|browse.*safe|padlock|pop\s*up/i.test(qLower)) return langFallbacks.safe_browsing;
-  if (/\b(pension|jeevan\s*pramaan|life\s+certificate|digilocker|government)\b/i.test(qLower)) return langFallbacks.digilocker_pension;
-  if (/\b(scam|fraud|cheated|lost\s+money|1930|cybercrime|report\s+fraud|fake\s+sms)\b/i.test(qLower)) return langFallbacks.cyber_fraud_1930;
-  if (/\b(pin|otp)\b/i.test(qLower)) return langFallbacks.upi_pin_rule || voiceData.fallbacks.en.upi_pin_rule;
-  return null;
+  return langFallbacks[key] || voiceData.fallbacks.en[key];
 }
 
 // ─────────────────────────────────────────────────────────
@@ -91,10 +152,12 @@ async function handleChatStream(req, res) {
     }
   }
 
+  const meta = await resolveLocalizedMeta(effectiveLangCode);
+
   // If safety issue detected, emit warning first as a chunk, then continue through Gemini
   // (Gemini will also reinforce the warning per system prompt)
   if (safetyIssue) {
-    sse({ type: 'safety', text: SAFETY_WARNING });
+    sse({ type: 'safety', text: meta.safetyWarning, safetyWarningKey: 'voiceSafetyWarningBanner' });
   }
 
   // ── Try Gemini streaming ──────────────────────────────
@@ -118,9 +181,11 @@ async function handleChatStream(req, res) {
         modelUsed: result.modelUsed,
         replyLanguageCode: replyLangCode,
         replyLanguage: LANGUAGE_NAMES[replyLangCode] || effectiveLangName,
-        safetyWarning: safetyIssue ? SAFETY_WARNING : null,
+        safetyWarning: safetyIssue ? meta.safetyWarning : null,
+        safetyWarningKey: safetyIssue ? 'voiceSafetyWarningBanner' : null,
         fullText: result.fullText,
-        disclaimer: 'Digital Saathi will NEVER ask for your bank password, UPI PIN, or OTP.'
+        disclaimer: meta.disclaimer,
+        disclaimerKey: 'voiceSafetyDisclaimer'
       });
       res.end();
       return;
@@ -131,20 +196,24 @@ async function handleChatStream(req, res) {
   }
 
   // ── Prepared-answer fallback ──────────────────────────
-  const notice = 'I am answering from my basic list right now. (Gemini is unavailable.)';
+  const notice = meta.notice;
   const qLower = text.toLowerCase();
-  const matched = matchPreparedAnswer(qLower, effectiveLangCode, history);
+  const matchedKey = matchPreparedAnswerKey(qLower, history);
+  const rawMatched = matchPreparedAnswer(qLower, effectiveLangCode, history);
+  const matched = matchedKey ? await resolveLocalizedFallbackEntry(matchedKey, rawMatched, effectiveLangCode) : null;
   const fallbacks = voiceData.fallbacks[effectiveLangCode] || voiceData.fallbacks.en;
 
   if (!matched) {
-    const unmatched = fallbacks.unmatched || voiceData.fallbacks.en.unmatched;
-    const fallbackText = unmatched.speech || unmatched.steps?.join(' ') || "I don't have an answer for that yet.";
+    const rawUnmatched = fallbacks.unmatched || voiceData.fallbacks.en.unmatched;
+    const unmatched = await resolveLocalizedFallbackEntry('unmatched', rawUnmatched, effectiveLangCode);
+    const fallbackText = unmatched?.speech || unmatched?.steps?.join(' ') || '';
     sse({ type: 'chunk', text: fallbackText });
     sse({
       type: 'done',
       success: true,
       mode: 'prepared_fallback',
       notice,
+      noticeKey: 'voiceBasicListNotice',
       matched: false,
       replyLanguageCode: effectiveLangCode,
       replyLanguage: effectiveLangName,
@@ -165,10 +234,12 @@ async function handleChatStream(req, res) {
     success: true,
     mode: 'prepared_fallback',
     notice,
+    noticeKey: 'voiceBasicListNotice',
     matched: true,
     replyLanguageCode: effectiveLangCode,
     replyLanguage: effectiveLangName,
-    safetyWarning: safetyIssue ? SAFETY_WARNING : null,
+    safetyWarning: safetyIssue ? meta.safetyWarning : null,
+    safetyWarningKey: safetyIssue ? 'voiceSafetyWarningBanner' : null,
     fullText: fullFallbackText,
     title: matched.title
   });
@@ -296,6 +367,7 @@ async function handleVoiceAudio(req, res) {
 
     const safetyIssue = detectSafetyIssue(result.transcript);
     const replyLangCode = detectMessageLanguage(result.reply || result.transcript, result.detectedLanguageCode);
+    const meta = safetyIssue ? await resolveLocalizedMeta(replyLangCode) : null;
 
     return res.json({
       success: true,
@@ -304,7 +376,8 @@ async function handleVoiceAudio(req, res) {
       detectedLanguage: LANGUAGE_NAMES[replyLangCode] || result.detectedLanguage,
       detectedLanguageCode: replyLangCode,
       reply: result.reply,
-      safetyWarning: safetyIssue ? SAFETY_WARNING : null,
+      safetyWarning: safetyIssue ? meta.safetyWarning : null,
+      safetyWarningKey: safetyIssue ? 'voiceSafetyWarningBanner' : null,
       mode: 'gemini_audio',
       modelUsed: result.modelUsed
     });

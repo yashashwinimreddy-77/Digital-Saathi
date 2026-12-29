@@ -1,5 +1,14 @@
 import React from 'react';
 import { ShieldAlert, Home, RefreshCw } from 'lucide-react';
+import { translate, DEFAULT_LANGUAGE } from '../../i18n';
+
+function getSavedLang() {
+  try {
+    return localStorage.getItem('digital_saathi_lang') || DEFAULT_LANGUAGE;
+  } catch {
+    return DEFAULT_LANGUAGE;
+  }
+}
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
@@ -66,7 +75,7 @@ export default class ErrorBoundary extends React.Component {
               <ShieldAlert size={48} />
             </div>
 
-            {/* Warm Multilingual Heading */}
+            {/* Warm Single-Language Heading */}
             <h2 style={{
               fontSize: '1.7rem',
               fontWeight: 900,
@@ -74,10 +83,7 @@ export default class ErrorBoundary extends React.Component {
               marginBottom: '12px',
               lineHeight: 1.3
             }}>
-              Something went wrong
-              <span style={{ display: 'block', fontSize: '1.15rem', color: '#64748b', fontWeight: 700, marginTop: '4px' }}>
-                ಏನೋ ದೋಷ ಸಂಭವಿಸಿದೆ • कुछ गलत हो गया
-              </span>
+              {translate('errorBoundaryTitle', getSavedLang())}
             </h2>
 
             {/* Reassuring Elderly Message */}
@@ -96,7 +102,7 @@ export default class ErrorBoundary extends React.Component {
                 margin: 0,
                 lineHeight: 1.5
               }}>
-                🙏 Don't worry! Your learning progress is completely safe. You can tap the big button below to return home safely.
+                🙏 {translate('errorBoundarySafeNote', getSavedLang())}
               </p>
             </div>
 
@@ -122,7 +128,7 @@ export default class ErrorBoundary extends React.Component {
                 }}
               >
                 <Home size={28} />
-                <span>Tap here to go back home</span>
+                <span>{translate('errorBoundaryGoHomeBtn', getSavedLang())}</span>
               </button>
 
               <button
@@ -143,14 +149,14 @@ export default class ErrorBoundary extends React.Component {
                 }}
               >
                 <RefreshCw size={20} />
-                <span>Reload this page</span>
+                <span>{translate('errorBoundaryReloadBtn', getSavedLang())}</span>
               </button>
             </div>
 
             {/* Error detail for development / debugging */}
             {process.env.NODE_ENV !== 'production' && this.state.error && (
               <details style={{ marginTop: '20px', textAlign: 'left', fontSize: '0.8rem', color: '#94a3b8' }}>
-                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Technical details (for developers)</summary>
+                <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{translate('errorBoundaryTechDetails', getSavedLang())}</summary>
                 <pre style={{ whiteSpace: 'pre-wrap', marginTop: '6px', overflowX: 'auto' }}>
                   {this.state.error.toString()}
                   {'\n'}

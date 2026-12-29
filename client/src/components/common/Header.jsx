@@ -6,7 +6,7 @@ import { Languages, Eye, ArrowLeft, Home, User, Volume2 } from 'lucide-react';
 
 export default function Header({ currentRoute, navigateTo }) {
   const { fontSize, cycleFontSize, highContrast, toggleHighContrast } = useAccessibility();
-  const { languageConfig, openPicker, t, isUnderReview } = useLanguage();
+  const { languageConfig, openPicker, t, isUnderReview, isTranslatingUI } = useLanguage();
   const { user } = useAuth();
 
   const isHome = currentRoute === 'home';
@@ -29,9 +29,9 @@ export default function Header({ currentRoute, navigateTo }) {
           <button
             onClick={() => navigateTo('home')}
             className="header-brand"
-            aria-label="Digital Saathi Home"
+            aria-label={t('headerHomeAria')}
           >
-            <img src="/icons/saathi-icon.svg" alt="Saathi Icon" className="header-logo" />
+            <img src="/icons/saathi-icon.svg" alt={t('headerLogoAlt')} className="header-logo" />
             <div>
               <h1 className="header-title">{t('appName')}</h1>
               <p style={{ fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
@@ -60,7 +60,7 @@ export default function Header({ currentRoute, navigateTo }) {
             className="btn btn-secondary"
             style={{ padding: '8px 14px', minHeight: '48px', fontWeight: 900 }}
             title={t('fontSize')}
-            aria-label={`Change text size. Currently ${fontSize}`}
+            aria-label={t('headerTextSizeAria', { size: fontSize })}
           >
             <span>{fontSize}</span>
           </button>
@@ -88,6 +88,24 @@ export default function Header({ currentRoute, navigateTo }) {
           </button>
         </div>
       </header>
+
+      {isTranslatingUI && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            backgroundColor: 'var(--color-primary-light)',
+            color: 'var(--color-primary)',
+            padding: '8px 16px',
+            fontSize: '0.9rem',
+            fontWeight: 700,
+            textAlign: 'center',
+            borderBottom: '1px solid var(--color-border)'
+          }}
+        >
+          ⏳ {t('translatingLabel')}
+        </div>
+      )}
 
       {/* Language Under Review Notification */}
       {isUnderReview && (

@@ -3,61 +3,56 @@ import { useLanguage } from '../../context/LanguageContext';
 import ReadAloudPlayer from '../common/ReadAloudPlayer';
 import {
   Train,
-  Calendar,
-  User,
   ArrowRight,
   ArrowLeft,
   CheckCircle2,
-  Ticket,
   Lightbulb,
-  ShieldCheck,
-  RotateCcw,
-  Clock,
-  MapPin
+  RotateCcw
 } from 'lucide-react';
 
 const STATIONS = [
-  { code: 'SBC', name: 'Bengaluru City (SBC) • ಬೆಂಗಳೂರು' },
-  { code: 'MYS', name: 'Mysuru Jn (MYS) • ಮೈಸೂರು' },
-  { code: 'MAS', name: 'Chennai Central (MAS) • சென்னை' },
-  { code: 'NDLS', name: 'New Delhi (NDLS) • नई दिल्ली' },
-  { code: 'HWH', name: 'Howrah Jn (HWH) • কলকাতা' },
-  { code: 'HYB', name: 'Hyderabad (HYB) • హైదరాబాద్' }
+  { code: 'SBC', nameKey: 'trainStationSBC' },
+  { code: 'MYS', nameKey: 'trainStationMYS' },
+  { code: 'MAS', nameKey: 'trainStationMAS' },
+  { code: 'NDLS', nameKey: 'trainStationNDLS' },
+  { code: 'HWH', nameKey: 'trainStationHWH' },
+  { code: 'HYB', nameKey: 'trainStationHYB' }
 ];
 
 const TRAINS = [
-  { number: '16216', name: 'Chamundi Express', dep: '06:15 AM', arr: '09:00 AM', duration: '2h 45m', fare: '₹85', type: 'Superfast' },
-  { number: '20608', name: 'Vande Bharat Express', dep: '05:45 AM', arr: '07:20 AM', duration: '1h 35m', fare: '₹360', type: 'High Speed' },
-  { number: '12610', name: 'Wodeyar Superfast', dep: '11:00 AM', arr: '01:30 PM', duration: '2h 30m', fare: '₹105', type: 'Express' }
+  { number: '16216', nameKey: 'trainNameChamundi', dep: '06:15', arr: '09:00', durationKey: 'trainDurChamundi', fare: '₹85' },
+  { number: '20608', nameKey: 'trainNameVandeBharat', dep: '05:45', arr: '07:20', durationKey: 'trainDurVande', fare: '₹360' },
+  { number: '12610', nameKey: 'trainNameWodeyar', dep: '11:00', arr: '13:30', durationKey: 'trainDurWodeyar', fare: '₹105' }
+];
+
+const DATE_OPTIONS = [
+  { value: 'Today', key: 'trainDateToday' },
+  { value: 'Tomorrow', key: 'trainDateTomorrow' },
+  { value: 'Next Monday', key: 'trainDateNextMon' }
 ];
 
 export default function MockTrainBooking({ guided = true, onComplete, onBack }) {
   const { t } = useLanguage();
-  const [step, setStep] = useState(1); // 1: Search, 2: Select Train, 3: Passenger, 4: Confirmed Ticket
+  const [step, setStep] = useState(1);
   const [fromStation, setFromStation] = useState('SBC');
   const [toStation, setToStation] = useState('MYS');
   const [journeyDate, setJourneyDate] = useState('Tomorrow');
   const [selectedTrain, setSelectedTrain] = useState(TRAINS[0]);
-  const [passengerName, setPassengerName] = useState('Ramesh Kumar');
+  const [passengerName, setPassengerName] = useState('');
   const [passengerAge, setPassengerAge] = useState('66');
   const [seniorQuota, setSeniorQuota] = useState(true);
 
-  const narrationText = guided
-    ? "Train Ticket Booking Practice. In Step 1, select your departure station, arrival station and travel date. In Step 2, compare trains and select your preferred timing. In Step 3, enter passenger details and check the Senior Citizen Lower Berth option. In Step 4, review your confirmed practice e-ticket."
-    : "Train Ticket Booking Test Mode. Search for a train, select your preferred journey, and book a ticket with senior citizen lower berth preference. Your score will be given at the end.";
+  const effectivePassengerName = passengerName.trim() || t('trainSamplePassengerName');
+  const narrationText = guided ? t('trainNarrationGuided') : t('trainNarrationTest');
 
-  const handleSearch = () => {
-    setStep(2);
-  };
+  const handleSearch = () => setStep(2);
 
   const handleSelectTrain = (train) => {
     setSelectedTrain(train);
     setStep(3);
   };
 
-  const handleConfirmBooking = () => {
-    setStep(4);
-  };
+  const handleConfirmBooking = () => setStep(4);
 
   const handleReset = () => {
     setStep(1);
@@ -65,14 +60,17 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
     setToStation('MYS');
     setJourneyDate('Tomorrow');
     setSelectedTrain(TRAINS[0]);
-    setPassengerName('Ramesh Kumar');
+    setPassengerName('');
     setPassengerAge('66');
     setSeniorQuota(true);
   };
 
+  const selectedDateLabel = t((DATE_OPTIONS.find(d => d.value === journeyDate) || DATE_OPTIONS[1]).key);
+  const stepTitleKey = step === 1 ? 'trainStep1Name' : step === 2 ? 'trainStep2Name' : step === 3 ? 'trainStep3Name' : 'trainStep4Name';
+
   return (
     <div style={{ maxWidth: '560px', margin: '0 auto' }}>
-      <ReadAloudPlayer contentToRead={narrationText} title="IRCTC Train Booking Practice Guide" />
+      <ReadAloudPlayer contentToRead={narrationText} title={t('pracSimTrainTitle')} />
 
       {/* Top Navigation & Status */}
       <div style={{
@@ -89,7 +87,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
           style={{ minHeight: '46px', padding: '8px 16px', gap: '8px' }}
         >
           <ArrowLeft size={20} />
-          <span>Back to Practice Menu</span>
+          <span>{t('pracBackToMenuBtn')}</span>
         </button>
 
         <div style={{
@@ -101,7 +99,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
           fontWeight: 800,
           color: guided ? 'var(--color-primary)' : '#92400e'
         }}>
-          {guided ? '🎯 Guided Mode (Hints Active)' : '📝 Test Mode (No Hints)'}
+          {guided ? `🎯 ${t('pracGuidedBadgeShort')}` : `📝 ${t('pracTestBadgeShort')}`}
         </div>
       </div>
 
@@ -120,13 +118,14 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
           padding: '16px 20px',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between'
+          justifyContent: 'space-between',
+          gap: '8px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
             <Train size={30} color="#f97316" />
             <div>
-              <div style={{ fontWeight: 900, fontSize: '1.2rem' }}>IRCTC Rail Simulator</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>100% Safe • Simulated Railway Booking</div>
+              <div style={{ fontWeight: 900, fontSize: '1.2rem' }}>{t('trainAppTitle')}</div>
+              <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>{t('trainAppSubtitle')}</div>
             </div>
           </div>
           <span style={{
@@ -137,7 +136,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
             padding: '4px 10px',
             borderRadius: '12px'
           }}>
-            PRACTICE
+            {t('pracBadgeWord')}
           </span>
         </div>
 
@@ -148,14 +147,12 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderBottom: '2px solid #e2e8f0'
+          borderBottom: '2px solid #e2e8f0',
+          gap: '10px',
+          flexWrap: 'wrap'
         }}>
           <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#0f385c' }}>
-            Step {step} of 4: {
-              step === 1 ? 'Search Route' :
-              step === 2 ? 'Select Train' :
-              step === 3 ? 'Passenger Details' : 'Confirmed E-Ticket'
-            }
+            {t('step')} {step} {t('of')} 4: {t(stepTitleKey)}
           </span>
           <div style={{ display: 'flex', gap: '6px' }}>
             {[1, 2, 3, 4].map(s => (
@@ -184,9 +181,9 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
           }}>
             <Lightbulb size={22} color="#ca8a04" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#854d0e' }}>
-              {step === 1 && "Choose your starting city and destination, pick a date, then tap Search Trains."}
-              {step === 2 && "Compare train timings, travel duration, and fares. Tap on a train card to select it."}
-              {step === 3 && "Make sure to check 'Senior Citizen Lower Berth' — Indian Railways gives priority lower seats to seniors 60+."}
+              {step === 1 && t('trainGuidedTip1')}
+              {step === 2 && t('trainGuidedTip2')}
+              {step === 3 && t('trainGuidedTip3')}
             </span>
           </div>
         )}
@@ -195,12 +192,12 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
         {step === 1 && (
           <div style={{ padding: '24px 20px' }}>
             <h4 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '16px', color: '#0f172a' }}>
-              Where do you want to travel? (ಪ್ರಯಾಣದ ಮಾಹಿತಿ)
+              {t('trainWhereTravel')}
             </h4>
 
             <div style={{ marginBottom: '16px' }}>
               <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                From Station (ಹೊರಡುವ ನಿಲ್ದಾಣ):
+                {t('trainFromStationLabel')}
               </label>
               <select
                 value={fromStation}
@@ -209,14 +206,14 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 style={{ fontSize: '1.05rem', fontWeight: 700, minHeight: '50px' }}
               >
                 {STATIONS.map(s => (
-                  <option key={s.code} value={s.code}>{s.name}</option>
+                  <option key={s.code} value={s.code}>{t(s.nameKey)}</option>
                 ))}
               </select>
             </div>
 
             <div style={{ marginBottom: '16px' }}>
               <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                To Station (ತಲುಪುವ ನಿಲ್ದಾಣ):
+                {t('trainToStationLabel')}
               </label>
               <select
                 value={toStation}
@@ -225,14 +222,14 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 style={{ fontSize: '1.05rem', fontWeight: 700, minHeight: '50px' }}
               >
                 {STATIONS.filter(s => s.code !== fromStation).map(s => (
-                  <option key={s.code} value={s.code}>{s.name}</option>
+                  <option key={s.code} value={s.code}>{t(s.nameKey)}</option>
                 ))}
               </select>
             </div>
 
             <div style={{ marginBottom: '24px' }}>
               <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                Travel Date (ದಿನಾಂಕ):
+                {t('trainTravelDateLabel')}
               </label>
               <select
                 value={journeyDate}
@@ -240,9 +237,9 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 className="input-field"
                 style={{ fontSize: '1.05rem', fontWeight: 700, minHeight: '50px' }}
               >
-                <option value="Today">Today (ಇಂದು • आज)</option>
-                <option value="Tomorrow">Tomorrow (ನಾಳೆ • कल)</option>
-                <option value="Next Monday">Next Monday (ಮುಂದಿನ ಸೋಮವಾರ)</option>
+                {DATE_OPTIONS.map(d => (
+                  <option key={d.value} value={d.value}>{t(d.key)}</option>
+                ))}
               </select>
             </div>
 
@@ -258,7 +255,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 gap: '10px'
               }}
             >
-              <span>Search Trains (ರೈಲುಗಳನ್ನು ಹುಡುಕಿ)</span>
+              <span>{t('trainSearchBtn')}</span>
               <ArrowRight size={22} />
             </button>
           </div>
@@ -267,24 +264,24 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
         {/* STEP 2: Select Train */}
         {step === 2 && (
           <div style={{ padding: '24px 20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>
-                Available Trains ({fromStation} ➔ {toStation})
+                {t('trainAvailableHeading', { from: fromStation, to: toStation })}
               </h4>
               <button
                 onClick={() => setStep(1)}
                 className="btn btn-secondary"
                 style={{ minHeight: '38px', padding: '4px 12px', fontSize: '0.85rem' }}
               >
-                <ArrowLeft size={16} /> Change
+                <ArrowLeft size={16} /> {t('trainChangeBtn')}
               </button>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
-              {TRAINS.map(t => (
+              {TRAINS.map(tr => (
                 <div
-                  key={t.number}
-                  onClick={() => handleSelectTrain(t)}
+                  key={tr.number}
+                  onClick={() => handleSelectTrain(tr)}
                   style={{
                     padding: '16px',
                     borderRadius: '16px',
@@ -294,28 +291,20 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                     transition: 'all 0.15s ease',
                     boxShadow: '0 2px 4px rgba(0,0,0,0.05)'
                   }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.borderColor = '#0f385c';
-                    e.currentTarget.style.backgroundColor = '#f0f9ff';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.borderColor = '#cbd5e1';
-                    e.currentTarget.style.backgroundColor = '#f8fafc';
-                  }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                     <span style={{ fontSize: '1.15rem', fontWeight: 900, color: '#0f385c' }}>
-                      {t.name} ({t.number})
+                      {t(tr.nameKey)} ({tr.number})
                     </span>
                     <span style={{ fontSize: '1.2rem', fontWeight: 900, color: '#15803d' }}>
-                      {t.fare}
+                      {tr.fare}
                     </span>
                   </div>
 
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#64748b', marginBottom: '12px' }}>
-                    <span>Departs: <strong style={{ color: '#0f172a' }}>{t.dep}</strong></span>
-                    <span>Duration: {t.duration}</span>
-                    <span>Arrives: <strong style={{ color: '#0f172a' }}>{t.arr}</strong></span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.9rem', color: '#64748b', marginBottom: '12px', flexWrap: 'wrap', gap: '6px' }}>
+                    <span>{t('trainDepartsLabel')} <strong style={{ color: '#0f172a' }}>{tr.dep}</strong></span>
+                    <span>{t('trainDurationLabel')} {t(tr.durationKey)}</span>
+                    <span>{t('trainArrivesLabel')} <strong style={{ color: '#0f172a' }}>{tr.arr}</strong></span>
                   </div>
 
                   <button
@@ -328,7 +317,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                       borderColor: '#0f385c'
                     }}
                   >
-                    Select & Book (ಆರಿಸಿ ಮುಂದುವರಿಯಿರಿ)
+                    {t('trainSelectBookBtn')}
                   </button>
                 </div>
               ))}
@@ -339,16 +328,16 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
         {/* STEP 3: Passenger Details */}
         {step === 3 && (
           <div style={{ padding: '24px 20px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
               <h4 style={{ fontSize: '1.2rem', fontWeight: 800, margin: 0 }}>
-                Passenger Details (ಪ್ರಯಾಣಿಕರ ವಿವರ)
+                {t('trainStep3Name')}
               </h4>
               <button
                 onClick={() => setStep(2)}
                 className="btn btn-secondary"
                 style={{ minHeight: '38px', padding: '4px 12px', fontSize: '0.85rem' }}
               >
-                <ArrowLeft size={16} /> Back
+                <ArrowLeft size={16} /> {t('back')}
               </button>
             </div>
 
@@ -360,33 +349,33 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
               marginBottom: '18px',
               fontSize: '0.95rem'
             }}>
-              Selected: <strong>{selectedTrain.name}</strong> • Fare: <strong>{selectedTrain.fare}</strong>
+              {t('trainSelectedSummary', { train: t(selectedTrain.nameKey), fare: selectedTrain.fare })}
             </div>
 
             <div style={{ marginBottom: '16px' }}>
               <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                Full Name (ಪೂರ್ಣ ಹೆಸರು):
+                {t('trainFullNameLabel')}
               </label>
               <input
                 type="text"
                 value={passengerName}
                 onChange={e => setPassengerName(e.target.value)}
                 className="input-field"
-                placeholder="Enter passenger name"
+                placeholder={t('trainFullNamePlaceholder')}
                 style={{ minHeight: '50px', fontSize: '1.05rem' }}
               />
             </div>
 
             <div style={{ marginBottom: '18px' }}>
               <label style={{ display: 'block', fontSize: '0.95rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                Age in Years (ವಯಸ್ಸು):
+                {t('trainAgeLabel')}
               </label>
               <input
                 type="number"
                 value={passengerAge}
                 onChange={e => setPassengerAge(e.target.value)}
                 className="input-field"
-                placeholder="e.g. 66"
+                placeholder="66"
                 style={{ minHeight: '50px', fontSize: '1.05rem' }}
               />
             </div>
@@ -410,9 +399,9 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 style={{ width: '26px', height: '26px', cursor: 'pointer', accentColor: '#15803d' }}
               />
               <label htmlFor="seniorQuotaCheck" style={{ fontSize: '1rem', fontWeight: 800, color: '#166534', cursor: 'pointer' }}>
-                Request Senior Citizen Lower Berth
+                {t('trainSeniorBerthTitle')}
                 <span style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#15803d', marginTop: '2px' }}>
-                  (ಹಿರಿಯ ನಾಗರಿಕರ ಕೆಳಭಾಗದ ಸೀಟ್ ಆದ್ಯತೆ • वरिष्ठ नागरिक लोअर बर्थ)
+                  {t('trainSeniorBerthSub')}
                 </span>
               </label>
             </div>
@@ -429,7 +418,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 gap: '10px'
               }}
             >
-              <span>Confirm & Generate Practice E-Ticket</span>
+              <span>{t('trainConfirmTicketBtn')}</span>
               <CheckCircle2 size={24} />
             </button>
           </div>
@@ -454,10 +443,10 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
             </div>
 
             <h3 style={{ fontSize: '1.5rem', fontWeight: 900, color: '#15803d', marginBottom: '4px' }}>
-              Practice Ticket Booked Successfully!
+              {t('trainBookedTitle')}
             </h3>
             <p style={{ fontSize: '0.95rem', color: '#64748b', marginBottom: '20px' }}>
-              Your electronic ticket has been generated below:
+              {t('trainBookedDesc')}
             </p>
 
             {/* Electronic Train Ticket Card */}
@@ -478,40 +467,44 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 marginBottom: '14px'
               }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block' }}>PNR NUMBER</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block' }}>{t('trainPnrLabel')}</span>
                   <strong style={{ fontSize: '1.3rem', color: '#0f385c', letterSpacing: '1px' }}>482-9381042</strong>
                 </div>
                 <div style={{ textAlign: 'right' }}>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block' }}>BOOKING STATUS</span>
-                  <strong style={{ fontSize: '1.15rem', color: '#15803d' }}>CNF (Confirmed)</strong>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b', display: 'block' }}>{t('trainBookingStatusLabel')}</span>
+                  <strong style={{ fontSize: '1.15rem', color: '#15803d' }}>{t('trainStatusConfirmed')}</strong>
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px', marginBottom: '14px' }}>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Train:</span>
-                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>{selectedTrain.name} ({selectedTrain.number})</div>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('trainLabel')}</span>
+                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>{t(selectedTrain.nameKey)} ({selectedTrain.number})</div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Journey Date:</span>
-                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>{journeyDate}</div>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('trainJourneyDateLabel')}</span>
+                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>{selectedDateLabel}</div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Route:</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('trainRouteLabel')}</span>
                   <div style={{ fontWeight: 800, fontSize: '1rem', color: '#0f172a' }}>{fromStation} ➔ {toStation}</div>
                 </div>
                 <div>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Coach & Seat:</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('trainCoachSeatLabel')}</span>
                   <div style={{ fontWeight: 900, fontSize: '1.1rem', color: '#0f385c' }}>
-                    S2 - 34 ({seniorQuota ? 'Lower Berth ⭐' : 'Middle Berth'})
+                    {seniorQuota ? t('trainLowerBerthValue') : t('trainMiddleBerthValue')}
                   </div>
                 </div>
               </div>
 
               <div style={{ borderTop: '2px solid #cbd5e1', paddingTop: '10px' }}>
-                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Passenger:</span>
+                <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('trainPassengerLabel')}</span>
                 <div style={{ fontWeight: 800, color: '#0f172a' }}>
-                  {passengerName} (Age: {passengerAge || '66'}) • {seniorQuota ? 'Senior Citizen Quota' : 'General'}
+                  {t('trainTicketPassengerLine', {
+                    name: effectivePassengerName,
+                    age: passengerAge || '66',
+                    quota: seniorQuota ? t('trainQuotaSenior') : t('trainQuotaGeneral')
+                  })}
                 </div>
               </div>
             </div>
@@ -525,10 +518,10 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
               marginBottom: '24px'
             }}>
               <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '6px' }}>
-                🎉 Score: 100% • Train Booking Complete!
+                🎉 {t('trainScorecardTitle')}
               </div>
               <p style={{ fontSize: '0.95rem', color: '#166534', margin: 0 }}>
-                You successfully mastered: Route search, train timing comparison, senior lower berth quota, and e-ticket reading!
+                {t('trainScorecardDesc')}
               </p>
             </div>
 
@@ -539,7 +532,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 style={{ minHeight: '52px', padding: '10px 20px', gap: '8px' }}
               >
                 <RotateCcw size={20} />
-                <span>Practice Again</span>
+                <span>{t('pracAgainBtn')}</span>
               </button>
 
               <button
@@ -547,7 +540,7 @@ export default function MockTrainBooking({ guided = true, onComplete, onBack }) 
                 className="btn btn-primary"
                 style={{ minHeight: '52px', padding: '10px 24px', backgroundColor: '#0f385c', borderColor: '#0f385c' }}
               >
-                <span>Back to Practice Menu</span>
+                <span>{t('pracBackToMenuBtn')}</span>
               </button>
             </div>
           </div>

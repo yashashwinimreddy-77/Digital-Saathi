@@ -14,7 +14,7 @@ export default function StepTutorial({ steps = [] }) {
   const currentStep = steps[activeStepIndex] || steps[0];
 
   const handleReadStep = () => {
-    const text = `${t('step')} ${currentStep.stepNumber}: ${currentStep.title}. ${currentStep.instruction}. ${currentStep.tip ? 'Tip: ' + currentStep.tip : ''}`;
+    const text = `${t('step')} ${currentStep.stepNumber}: ${currentStep.title}. ${currentStep.instruction}. ${currentStep.tip ? `${t('tip')}: ${currentStep.tip}` : ''}`;
     ttsService.speak(text, currentLanguage, voiceSpeed);
   };
 
@@ -59,8 +59,8 @@ export default function StepTutorial({ steps = [] }) {
         <button
           onClick={handleReadStep}
           className="btn btn-secondary btn-icon-square"
-          title="Listen to this step"
-          aria-label="Listen to step instruction"
+          title={t('stepListenTitle')}
+          aria-label={t('stepListenAria')}
         >
           <Volume2 size={24} color="var(--color-primary)" />
         </button>

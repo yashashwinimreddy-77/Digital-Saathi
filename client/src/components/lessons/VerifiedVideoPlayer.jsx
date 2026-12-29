@@ -3,8 +3,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { reportVideoIssue } from '../../services/api';
 import { ShieldCheck, Flag, CheckCircle } from 'lucide-react';
 
-export default function VerifiedVideoPlayer({ video, lessonId }) {
-  const { t } = useLanguage();
+export default function VerifiedVideoPlayer({ video, lessonId, onVideoReplaced }) {
+  const { t, languages, currentLanguage } = useLanguage();
   const [reported, setReported] = useState(false);
   const [isReporting, setIsReporting] = useState(false);
 
@@ -13,11 +13,15 @@ export default function VerifiedVideoPlayer({ video, lessonId }) {
   }
 
   const handleReport = async () => {
-    if (window.confirm('Would you like to report this video if it is unclear or incorrect? It will be hidden for admin review.')) {
+    if (window.confirm(t('videoReportConfirm'))) {
       setIsReporting(true);
-      await reportVideoIssue(lessonId, video.youtubeVideoId, 'Reported by senior learner');
+      const res = await reportVideoIssue(lessonId, video.youtubeVideoId, 'Reported by senior learner', currentLanguage);
       setIsReporting(false);
-      setReported(true);
+      if (res?.nextVideo && onVideoReplaced) {
+        onVideoReplaced(res.nextVideo);
+      } else {
+        setReported(true);
+      }
     }
   };
 
@@ -42,7 +46,7 @@ export default function VerifiedVideoPlayer({ video, lessonId }) {
       }}>
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.youtubeVideoId}?rel=0&autoplay=0`}
-          title={video.title || 'Verified Educational Lesson Video'}
+          title={video.title || t('videoVerifiedIframeTitle')}
           allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
           allowFullScreen
           style={{
@@ -67,16 +71,16 @@ export default function VerifiedVideoPlayer({ video, lessonId }) {
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
           <span className="badge badge-success">
             <ShieldCheck size={16} />
-            <span>YouTube tutorial</span>
+            <span>{t('videoYoutubeBadge')}</span>
           </span>
           {video.videoLanguage && (
             <span className="badge" style={{ backgroundColor: 'var(--color-primary-light)', color: 'var(--color-primary)', border: '1px solid var(--color-primary)' }}>
-              {video.videoLanguage}
+              {(languages.find(l => l.code === video.videoLanguageCode)?.nativeName) || video.videoLanguage}
             </span>
           )}
           {video.channelName && (
             <span style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)' }}>
-              Source: {video.channelName}
+              {t('videoSourceLabel')} {video.channelName}
             </span>
           )}
         </div>

@@ -410,8 +410,8 @@ Explain this word or short phrase clearly for an elderly Indian user:
 - Give 1 practical Indian real-life example (never use real personal phone numbers, real names, or real personal URLs).
 - Give how to say it phonetically.
 - Give a short safety tip if relevant (or helpful practical tip if not a safety risk).
-- Include the clean standard English term title in "englishTerm".
-- If ${langName} is NOT English, also provide accurate natural ${langName} native-script translations in localizedTitle, localizedPronunciation, localizedMeaning, localizedExample, localizedRule. If it IS English, set localized fields equal to the English fields.
+- CRITICAL RULE: "englishTerm", "englishPronunciation", "englishMeaning", "englishExample", and "englishRule" MUST ALWAYS be written strictly in simple ENGLISH (Latin alphabet A-Z) so the app can display the English term and switch back to English cleanly.
+- If ${langName} is NOT English, write "localizedTitle", "localizedPronunciation", "localizedMeaning", "localizedExample", and "localizedRule" in natural ${langName} (${l}) native script (never mix English into Hindi/Telugu fields except unavoidable acronyms like OTP, UPI, QR, PVC, NFC). If ${langName} IS English, set localized fields equal to the English fields.
 
 Return ONLY a valid JSON object (no markdown fences) with these exact keys:
 {
@@ -541,16 +541,16 @@ async function generateNewDailyWordsWithGemini(count = 8, lang = 'en') {
 
   const existingSample = dictionaryTerms
     .map(t => stripParentheses(t.term))
-    .slice(0, 120)
     .join(', ');
 
   const l = (lang || 'en').toLowerCase();
   const langName = LANGUAGE_NAMES[l] || 'English';
 
-  const prompt = `Create ${count} practical digital literacy dictionary words for elderly Indian smartphone users (60+).
+  const prompt = `Create ${count} practical, brand-new digital literacy dictionary words for elderly Indian smartphone users (60+).
 Spread them across categories: "security", "banking", "internet", "basics", and "apps".
-Do NOT repeat any of these existing words: ${existingSample}.
-Good everyday examples could include helpful phone or digital India features (never use real personal phone numbers, real names, or real links).
+CRITICAL: Do NOT repeat or duplicate ANY of these ${dictionaryTerms.length} existing dictionary words: ${existingSample}.
+Pick useful everyday concepts not listed above (for example: screen brightness auto-mode, split keyboard, call waiting, conference call, UPI Autopay pause, e-Passbook PDF, emergency ICE contacts, voice assistant wake word, offline maps download, Wi-Fi QR share, accessibility captions, digital receipt archive, screen timeout, aeroplane Wi-Fi, smart speaker mute).
+Never use real personal phone numbers, real names, or real links.
 ${l !== 'en' ? `Also include natural ${langName} (${l}) native-script translations in localizedTitle, localizedPronunciation, localizedMeaning, localizedExample, localizedRule.` : ''}
 
 Return ONLY a valid JSON array of ${count} objects, each with:
@@ -867,13 +867,17 @@ async function getDailyWords(req, res) {
       const seenSet = new Set(Array.isArray(seenIds) ? seenIds : []);
       let unseen = dictionaryTerms.filter(t => !seenSet.has(t.id));
 
-      // Bank running low (< 8 unseen words left) -> ask Gemini to generate new words first!
-      if (unseen.length < targetCount) {
-        const needed = Math.max(targetCount - unseen.length + 2, 8);
+      // Bank running low (< 8 unseen words left) -> ask Gemini to generate new unseen words first!
+      let refillAttempts = 0;
+      while (unseen.length < targetCount && refillAttempts < 2) {
+        refillAttempts++;
+        const needed = Math.max(targetCount - unseen.length + 5, 10);
         const generated = await generateNewDailyWordsWithGemini(needed, l);
         if (generated.length > 0) {
           generatedByGemini = true;
           unseen = dictionaryTerms.filter(t => !seenSet.has(t.id));
+        } else {
+          break;
         }
       }
 

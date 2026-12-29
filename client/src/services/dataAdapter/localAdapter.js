@@ -4,6 +4,16 @@
  * Requires ZERO Firebase or cloud setup!
  */
 
+import { translate, DEFAULT_LANGUAGE } from '../../i18n';
+
+function getLang() {
+  try {
+    return (typeof localStorage !== 'undefined' && localStorage.getItem('digital_saathi_lang')) || DEFAULT_LANGUAGE;
+  } catch {
+    return DEFAULT_LANGUAGE;
+  }
+}
+
 const STORAGE_KEYS = {
   USER: 'digital_saathi_user',
   SAVED_LESSONS: 'digital_saathi_saved_lessons',
@@ -26,13 +36,16 @@ export const localAdapter = {
   login({ phone, password }) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
+        const l = getLang();
         if (!phone || phone.trim().length < 4) {
-          return reject(new Error('Please enter a valid phone number.'));
+          return reject(new Error(translate('authInvalidPhoneError', l)));
         }
         const user = {
           id: `local-user-${phone.slice(-4)}`,
           phone,
-          name: phone === '9999999999' ? 'Admin Saathi' : `Saathi Learner (${phone.slice(-4)})`,
+          name: phone === '9999999999'
+            ? translate('authAdminDefaultName', l)
+            : translate('authLearnerPhoneName', l, { digits: phone.slice(-4) }),
           role: phone === '9999999999' ? 'admin' : 'elderly',
           createdAt: new Date().toISOString()
         };
@@ -45,11 +58,12 @@ export const localAdapter = {
   register({ name, phone, password, role = 'elderly' }) {
     return new Promise((resolve, reject) => {
       setTimeout(() => {
+        const l = getLang();
         if (!name || name.trim().length === 0) {
-          return reject(new Error('Please enter your name.'));
+          return reject(new Error(translate('authEnterNameError', l)));
         }
         if (!phone || phone.trim().length < 4) {
-          return reject(new Error('Please enter a valid mobile number.'));
+          return reject(new Error(translate('authInvalidMobileError', l)));
         }
         const user = {
           id: `local-user-${Date.now()}`,
@@ -65,9 +79,10 @@ export const localAdapter = {
   },
 
   guestLogin() {
+    const l = getLang();
     const guestUser = {
       id: 'guest-elderly-user',
-      name: 'Guest Learner (ಅತಿಥಿ / अतिथि)',
+      name: translate('guestMode', l),
       phone: '',
       role: 'elderly',
       isGuest: true,

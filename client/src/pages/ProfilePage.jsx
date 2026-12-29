@@ -77,41 +77,48 @@ export default function ProfilePage({ navigateTo }) {
   const getConfidenceLevel = () => {
     if (confidenceScore >= 80) {
       return {
-        title: 'Digital Champion (ಡಿಜಿಟಲ್ ಚಾಂಪಿಯನ್ / डिजिटल चैंपियन)',
+        title: t('profileLevelChampionTitle'),
         color: '#15803d',
-        desc: 'You can comfortably send WhatsApp photos, book train tickets, and protect your PIN and OTP from fraudsters.'
+        desc: t('profileLevelChampionDesc')
       };
     }
     if (confidenceScore >= 50) {
       return {
-        title: 'Confident Learner (ಆತ್ಮವಿಶ್ವಾಸದ ಕಲಿಯುವವರು)',
+        title: t('profileLevelConfidentTitle'),
         color: '#0284c7',
-        desc: 'You are doing fantastic! Keep practicing lessons and you will be a smartphone master in no time.'
+        desc: t('profileLevelConfidentDesc')
       };
     }
     return {
-      title: 'Eager Beginner (ಉತ್ಸಾಹಿ ಆರಂಭಿಕರು)',
+      title: t('profileLevelBeginnerTitle'),
       color: '#d97706',
-      desc: 'Welcome to your learning journey! Try the Practice Zone and basic lessons to build confidence safely.'
+      desc: t('profileLevelBeginnerDesc')
     };
   };
 
   const level = getConfidenceLevel();
 
   const badges = [
-    { id: 'b1', name: 'First WhatsApp Message', icon: '💬', color: '#15803d', earned: true, desc: 'Sent text, voice note, and photo' },
-    { id: 'b2', name: 'Scam Spotter', icon: '🛡️', color: '#dc2626', earned: true, desc: 'Identified fake SMS & lottery traps' },
-    { id: 'b3', name: 'OTP Defender', icon: '🔑', color: '#0284c7', earned: true, desc: 'Defeated fake bank call challenge' },
-    { id: 'b4', name: 'Safe Banker', icon: '💳', color: '#7c3aed', earned: true, desc: 'Never shared secret UPI PIN' },
-    { id: 'b5', name: 'Rail Explorer', icon: '🚆', color: '#c2410c', earned: true, desc: 'Secured senior lower berth ticket' },
-    { id: 'b6', name: 'Daily Champion', icon: '⭐', color: '#f59e0b', earned: true, desc: 'Completed today\'s digital challenge' }
+    { id: 'b1', name: t('profileBadge1Name'), icon: '💬', color: '#15803d', earned: true, desc: t('profileBadge1Desc') },
+    { id: 'b2', name: t('profileBadge2Name'), icon: '🛡️', color: '#dc2626', earned: true, desc: t('profileBadge2Desc') },
+    { id: 'b3', name: t('profileBadge3Name'), icon: '🔑', color: '#0284c7', earned: true, desc: t('profileBadge3Desc') },
+    { id: 'b4', name: t('profileBadge4Name'), icon: '💳', color: '#7c3aed', earned: true, desc: t('profileBadge4Desc') },
+    { id: 'b5', name: t('profileBadge5Name'), icon: '🚆', color: '#c2410c', earned: true, desc: t('profileBadge5Desc') },
+    { id: 'b6', name: t('profileBadge6Name'), icon: '⭐', color: '#f59e0b', earned: true, desc: t('profileBadge6Desc') }
   ];
 
-  const pageNarration = `My Progress and Profile for ${user?.name || 'Saathi Learner'}. Your Digital Confidence Score is ${confidenceScore} out of 100, which makes you a ${level.title}. You have earned ${badges.filter(b => b.earned).length} safety badges, completed ${completedLessons.length} lessons, and mastered four hands-on practice simulations.`;
+  const learnerDisplayName = user?.name || t('guestMode');
+  const pageNarration = t('profilePageNarration', {
+    name: learnerDisplayName,
+    score: confidenceScore,
+    level: level.title,
+    badges: badges.filter(b => b.earned).length,
+    lessons: completedLessons.length
+  });
 
   return (
     <div className="profile-page">
-      <ReadAloudPlayer contentToRead={pageNarration} title="Learning Progress Tracker" />
+      <ReadAloudPlayer contentToRead={pageNarration} title={t('progressTrackerTitle')} />
 
       {/* Main Container */}
       <div style={{ maxWidth: '680px', margin: '0 auto', display: 'flex', flexDirection: 'column', gap: '20px' }}>
@@ -135,10 +142,10 @@ export default function ProfilePage({ navigateTo }) {
 
               <div>
                 <h2 style={{ fontSize: '1.6rem', fontWeight: 900, margin: 0, color: '#0f172a' }}>
-                  {user?.name || 'Saathi Learner (ಸಾಥಿ ಕಲಿಯುವವರು)'}
+                  {learnerDisplayName}
                 </h2>
                 <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', margin: '4px 0 0' }}>
-                  {user?.phone ? `Mobile: ${user.phone}` : (isGuest ? 'Guest Learner • Safe Progress' : 'Elderly Learner (60+)')}
+                  {user?.phone ? t('profileMobileLabel', { phone: user.phone }) : (isGuest ? t('profileGuestSubLabel') : t('roleElderly'))}
                 </p>
               </div>
             </div>
@@ -150,7 +157,7 @@ export default function ProfilePage({ navigateTo }) {
                 style={{ fontSize: '0.9rem', minHeight: '44px', gap: '6px' }}
               >
                 <Heart size={18} color="#e11d48" />
-                <span>Family & Volunteers</span>
+                <span>{t('tileCommunity')}</span>
               </button>
 
               {isAuthenticated ? (
@@ -158,7 +165,8 @@ export default function ProfilePage({ navigateTo }) {
                   onClick={handleLogout}
                   className="btn btn-secondary"
                   style={{ fontSize: '0.9rem', minHeight: '44px', color: '#dc2626' }}
-                  title="Logout"
+                  title={t('logout')}
+                  aria-label={t('logout')}
                 >
                   <LogOut size={18} />
                 </button>
@@ -169,7 +177,7 @@ export default function ProfilePage({ navigateTo }) {
                   style={{ fontSize: '0.9rem', minHeight: '44px', gap: '6px' }}
                 >
                   <LogIn size={18} />
-                  <span>Login</span>
+                  <span>{t('profileLoginBtn')}</span>
                 </button>
               )}
             </div>
@@ -188,7 +196,7 @@ export default function ProfilePage({ navigateTo }) {
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
             <div>
               <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#15803d', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
-                🌟 Your Digital Confidence Score
+                🌟 {t('confidenceScoreTitle')}
               </span>
               <h3 style={{ fontSize: '1.7rem', fontWeight: 900, color: '#0f172a', margin: '4px 0 0' }}>
                 {level.title}
@@ -251,17 +259,17 @@ export default function ProfilePage({ navigateTo }) {
 
           {/* 7-day visual dots */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: '8px', textAlign: 'center', marginBottom: '20px' }}>
-            {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day, idx) => {
+            {['profileDayMon', 'profileDayTue', 'profileDayWed', 'profileDayThu', 'profileDayFri', 'profileDaySat', 'profileDaySun'].map((dayKey, idx) => {
               const active = idx < 5; // Mon-Fri active
               return (
-                <div key={day} style={{
+                <div key={dayKey} style={{
                   backgroundColor: active ? '#dcfce7' : '#f1f5f9',
                   border: `2px solid ${active ? '#22c55e' : '#cbd5e1'}`,
                   borderRadius: '14px',
                   padding: '10px 4px'
                 }}>
                   <span style={{ fontSize: '0.75rem', fontWeight: 800, color: active ? '#15803d' : '#64748b', display: 'block' }}>
-                    {day}
+                    {t(dayKey)}
                   </span>
                   <span style={{ fontSize: '1.2rem', marginTop: '4px', display: 'block' }}>
                     {active ? '✓' : '•'}
@@ -273,16 +281,16 @@ export default function ProfilePage({ navigateTo }) {
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
             <div style={{ backgroundColor: '#f8fafc', padding: '14px', borderRadius: '14px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
-              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--color-primary)', display: 'block' }}>5 Days</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Active This Week</span>
+              <span style={{ fontSize: '1.8rem', fontWeight: 900, color: 'var(--color-primary)', display: 'block' }}>{t('homeStreakDaysCount', { count: 5 })}</span>
+              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('profileActiveThisWeek')}</span>
             </div>
             <div style={{ backgroundColor: '#f8fafc', padding: '14px', borderRadius: '14px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#15803d', display: 'block' }}>{completedLessons.length || 6}</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Lessons Done</span>
+              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('profileLessonsDone')}</span>
             </div>
             <div style={{ backgroundColor: '#f8fafc', padding: '14px', borderRadius: '14px', textAlign: 'center', border: '1px solid #e2e8f0' }}>
               <span style={{ fontSize: '1.8rem', fontWeight: 900, color: '#f59e0b', display: 'block' }}>4 / 4</span>
-              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Safe Practices</span>
+              <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{t('profileSafePractices')}</span>
             </div>
           </div>
         </div>
@@ -293,14 +301,14 @@ export default function ProfilePage({ navigateTo }) {
         <div className="card" style={{ padding: '24px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
             <h3 style={{ fontSize: '1.3rem', fontWeight: 900, margin: 0 }}>
-              Practice Zone Masteries (ಅಭ್ಯಾಸ ಪೂರ್ಣತೆ)
+              {t('practiceMasteriesTitle')}
             </h3>
             <button
               onClick={() => navigateTo('practice')}
               className="btn btn-secondary"
               style={{ fontSize: '0.85rem', padding: '6px 14px', gap: '6px' }}
             >
-              <span>Practice More</span>
+              <span>{t('profilePracticeMore')}</span>
               <ArrowRight size={16} />
             </button>
           </div>
@@ -319,9 +327,9 @@ export default function ProfilePage({ navigateTo }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <KeyRound size={26} color="#0284c7" />
                 <div>
-                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>Reading & Using an OTP</strong>
+                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{t('profileMasteryOtpTitle')}</strong>
                   <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>
-                    Defeated scam phone call challenge & copied OTP
+                    {t('profileMasteryOtpDesc')}
                   </span>
                 </div>
               </div>
@@ -333,7 +341,7 @@ export default function ProfilePage({ navigateTo }) {
                 fontWeight: 900,
                 fontSize: '0.85rem'
               }}>
-                100% PASS ✓
+                {t('profilePassBadge')}
               </span>
             </div>
 
@@ -350,9 +358,9 @@ export default function ProfilePage({ navigateTo }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <MessageSquare size={26} color="#15803d" />
                 <div>
-                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>WhatsApp Chat Practice</strong>
+                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{t('profileMasteryWaTitle')}</strong>
                   <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>
-                    Sent text message, voice note, and photo attachment
+                    {t('profileMasteryWaDesc')}
                   </span>
                 </div>
               </div>
@@ -364,7 +372,7 @@ export default function ProfilePage({ navigateTo }) {
                 fontWeight: 900,
                 fontSize: '0.85rem'
               }}>
-                100% PASS ✓
+                {t('profilePassBadge')}
               </span>
             </div>
 
@@ -381,9 +389,9 @@ export default function ProfilePage({ navigateTo }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <CreditCard size={26} color="#7c3aed" />
                 <div>
-                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>Mock UPI Payment</strong>
+                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{t('profileMasteryUpiTitle')}</strong>
                   <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>
-                    Entered fake PIN and practiced receipt review
+                    {t('profileMasteryUpiDesc')}
                   </span>
                 </div>
               </div>
@@ -395,7 +403,7 @@ export default function ProfilePage({ navigateTo }) {
                 fontWeight: 900,
                 fontSize: '0.85rem'
               }}>
-                100% PASS ✓
+                {t('profilePassBadge')}
               </span>
             </div>
 
@@ -412,9 +420,9 @@ export default function ProfilePage({ navigateTo }) {
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <Train size={26} color="#c2410c" />
                 <div>
-                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>IRCTC Train Booking</strong>
+                  <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{t('profileMasteryTrainTitle')}</strong>
                   <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>
-                    Selected Senior Citizen Lower Berth preference
+                    {t('profileMasteryTrainDesc')}
                   </span>
                 </div>
               </div>
@@ -426,7 +434,7 @@ export default function ProfilePage({ navigateTo }) {
                 fontWeight: 900,
                 fontSize: '0.85rem'
               }}>
-                100% PASS ✓
+                {t('profilePassBadge')}
               </span>
             </div>
 
@@ -449,7 +457,7 @@ export default function ProfilePage({ navigateTo }) {
                 <div>
                   <strong style={{ fontSize: '1.05rem', color: '#0f172a' }}>{t('cyberTabQuiz')}</strong>
                   <span style={{ fontSize: '0.85rem', color: '#64748b', display: 'block' }}>
-                    {correctQuizCount} / {answeredQuizCount} correct • {quizRoundsCompleted} rounds
+                    {t('profileQuizStatsLine', { correct: correctQuizCount, answered: answeredQuizCount, rounds: quizRoundsCompleted })}
                   </span>
                 </div>
               </div>
@@ -461,7 +469,7 @@ export default function ProfilePage({ navigateTo }) {
                 fontWeight: 900,
                 fontSize: '0.85rem'
               }}>
-                {answeredQuizCount > 0 ? `${Math.round((correctQuizCount / answeredQuizCount) * 100)}% ✓` : 'Play ➔'}
+                {answeredQuizCount > 0 ? `${Math.round((correctQuizCount / answeredQuizCount) * 100)}% ✓` : t('profilePlayBtn')}
               </span>
             </div>
           </div>

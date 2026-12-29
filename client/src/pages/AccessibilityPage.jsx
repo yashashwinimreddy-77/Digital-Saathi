@@ -17,15 +17,10 @@ export default function AccessibilityPage() {
   } = useAccessibility();
 
   const handleTestVoice = () => {
-    const sample = currentLanguage === 'kn'
-      ? 'ನಮಸ್ಕಾರ! ಇದು ನಿಮ್ಮ ಡಿಜಿಟಲ್ ಸಾಥಿ ಧ್ವನಿ ಪರೀಕ್ಷೆ. ಸ್ಪಷ್ಟವಾಗಿ ಕೇಳಿಸುತ್ತಿದೆಯೇ?'
-      : currentLanguage === 'hi'
-      ? 'नमस्ते! यह आपके डिजिटल साथी की आवाज की जांच है। क्या यह साफ सुनाई दे रहा है?'
-      : 'Hello! This is a voice test for Digital Saathi. Can you hear me clearly and calmly?';
-    ttsService.speak(sample, currentLanguage, voiceSpeed);
+    ttsService.speak(t('accVoiceSampleText'), currentLanguage, voiceSpeed);
   };
 
-  const pageNarration = `${t('accessibilityTitle')}. ${t('accessibilityDesc')}. You can change the letter size, high contrast mode, and voice reading speed.`;
+  const pageNarration = `${t('accessibilityTitle')}. ${t('accessibilityDesc')} ${t('accNarrationExtra')}`;
 
   return (
     <div className="accessibility-page">
@@ -41,10 +36,10 @@ export default function AccessibilityPage() {
       {/* 1. Font Size Control */}
       <div className="card" style={{ padding: '24px' }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '6px' }}>
-          {t('fontSize')} (ಅಕ್ಷರದ ಗಾತ್ರ / अक्षरों का आकार)
+          {t('fontSize')}
         </h3>
         <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', marginBottom: '16px' }}>
-          Select the text size that feels most comfortable for your eyes:
+          {t('accFontDesc')}
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
@@ -80,10 +75,10 @@ export default function AccessibilityPage() {
       {/* 2. High Contrast Control */}
       <div className="card" style={{ padding: '24px' }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '6px' }}>
-          {t('highContrast')} (ಹೆಚ್ಚಿನ ಸ್ಪಷ್ಟತೆ / हाई कंट्रास्ट)
+          {t('highContrast')}
         </h3>
         <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', marginBottom: '16px' }}>
-          High contrast changes background to pure black with bright yellow text for maximum visibility:
+          {t('accContrastDesc')}
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px' }}>
@@ -110,10 +105,10 @@ export default function AccessibilityPage() {
       {/* 3. Voice Reading Speed */}
       <div className="card" style={{ padding: '24px' }}>
         <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginBottom: '6px' }}>
-          {t('voiceSpeedSetting')} (ಓದುವ ವೇಗ / आवाज की गति)
+          {t('voiceSpeedSetting')}
         </h3>
         <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', marginBottom: '16px' }}>
-          Choose whether the speech reader should speak at a calm, slow pace or normal pace:
+          {t('accSpeedDesc')}
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', marginBottom: '16px' }}>
@@ -140,7 +135,7 @@ export default function AccessibilityPage() {
           style={{ width: '100%', minHeight: '52px' }}
         >
           <Volume2 size={22} color="var(--color-primary)" />
-          <span>Test Voice Now (ಧ್ವನಿಯನ್ನು ಪರೀಕ್ಷಿಸಿ / आवाज सुनें)</span>
+          <span>{t('accTestVoiceBtn')}</span>
         </button>
       </div>
     </div>

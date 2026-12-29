@@ -12,7 +12,7 @@ export default function LanguagePickerModal() {
       <div className="modal-content" onClick={e => e.stopPropagation()}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '18px' }}>
           <h2 id="lang-modal-title" style={{ fontSize: '1.4rem', fontWeight: 800 }}>
-            {t('chooseLanguage')} (ಭಾಷೆ / भाषा)
+            {t('chooseLanguage')}
           </h2>
           <button
             onClick={closePicker}
@@ -24,7 +24,7 @@ export default function LanguagePickerModal() {
         </div>
 
         <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', marginBottom: '16px' }}>
-          Select your mother tongue. All 22 scheduled Indian languages are supported.
+          {t('selectLanguageSubtitle')}
         </p>
 
         <div style={{
@@ -38,9 +38,11 @@ export default function LanguagePickerModal() {
               <button
                 key={lang.code}
                 onClick={() => setLanguage(lang.code)}
+                lang={lang.code}
+                dir={lang.dir}
                 className="btn"
                 style={{
-                  minHeight: '70px',
+                  minHeight: '68px',
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -54,9 +56,6 @@ export default function LanguagePickerModal() {
               >
                 <span style={{ fontSize: '1.25rem', fontWeight: 800 }}>
                   {lang.nativeName}
-                </span>
-                <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-                  {lang.name}
                 </span>
                 {isSelected && (
                   <span style={{ position: 'absolute', top: 6, right: 6 }}>

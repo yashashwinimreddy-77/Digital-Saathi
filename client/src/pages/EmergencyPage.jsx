@@ -22,10 +22,10 @@ import {
 } from 'lucide-react';
 
 export default function EmergencyPage({ navigateTo }) {
-  const { t, currentLanguage } = useLanguage();
+  const { t } = useLanguage();
 
   // Read trusted family member for one-tap calling
-  const [trustedFamily, setTrustedFamily] = useState({ name: 'Priya (Daughter)', phone: '9876543210' });
+  const [customFamily, setCustomFamily] = useState(null);
   const [openProblemIndex, setOpenProblemIndex] = useState(0);
 
   useEffect(() => {
@@ -34,7 +34,7 @@ export default function EmergencyPage({ navigateTo }) {
       if (saved) {
         const list = JSON.parse(saved);
         if (list && list.length > 0) {
-          setTrustedFamily(list[0]);
+          setCustomFamily(list[0]);
         }
       }
     } catch {
@@ -42,74 +42,50 @@ export default function EmergencyPage({ navigateTo }) {
     }
   }, []);
 
-  const emergencyNarration = "Emergency Help Center. One-tap buttons are available above: call your trusted family member, call 112 for Police, call 1930 for Cyber Fraud, or request a community volunteer helper. Below is a guide for common phone problems including no sound, no internet, dark screen, low battery, and accidental taps.";
+  const trustedFamily = customFamily || { name: t('emergDefaultFamilyName'), phone: '9876543210' };
+  const emergencyNarration = t('emergPageNarration');
 
   const commonProblems = [
     {
       id: 'sound',
       icon: Volume2,
       color: '#0284c7',
-      title: 'No Sound / Cannot Hear Calls',
-      titleKn: 'ಫೋನ್‌ನಲ್ಲಿ ಧ್ವನಿ ಕೇಳಿಸುತ್ತಿಲ್ಲ (No Sound)',
-      titleHi: 'फोन में आवाज़ नहीं आ रही है',
-      titleTe: 'ఫోన్‌లో శబ్దం రావడం లేదు',
-      fix: 'Press the Volume UP button on the right or left edge of your phone. Also pull down the top menu to check if Silent (Do Not Disturb) is turned on.',
-      fixKn: 'ಫೋನ್ ಪಕ್ಕದಲ್ಲಿರುವ ವಾಲ್ಯೂಮ್ ಹೆಚ್ಚಿಸುವ ಬಟನ್ ಒತ್ತಿ. ಸ್ಕ್ರೀನ್ ಮೇಲಿಂದ ಕೆಳಕ್ಕೆ ಎಳೆದು ಸೈಲೆಂಟ್ ಮೋಡ್ ಆನ್ ಆಗಿದೆಯೇ ಎಂದು ನೋಡಿ ಆಫ್ ಮಾಡಿ.',
-      fixHi: 'फोन की साइड में वॉल्यूम बढ़ाने वाला बटन दबाएं। स्क्रीन ऊपर से नीचे खींचकर देखें कि कहीं साइलेंट मोड चालू तो नहीं है।'
+      title: t('emergProbSoundTitle'),
+      fix: t('emergProbSoundFix')
     },
     {
       id: 'internet',
       icon: Wifi,
       color: '#15803d',
-      title: 'No Internet / Web Pages Not Opening',
-      titleKn: 'ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕವಿಲ್ಲ / ಪೇಜ್ ಓಪನ್ ಆಗುತ್ತಿಲ್ಲ',
-      titleHi: 'इंटरनेट नहीं चल रहा या पेज नहीं खुल रहा',
-      titleTe: 'ఇంటర్నెట్ పనిచేయడం లేదు',
-      fix: 'Pull down the top menu. Make sure "Mobile Data" or "Wi-Fi" is turned ON (colored green/blue). If still stuck, turn Airplane Mode ✈️ ON for 5 seconds, then turn it OFF.',
-      fixKn: 'ಸ್ಕ್ರೀನ್ ಮೇಲಿಂದ ಕೆಳಕ್ಕೆ ಎಳೆಯಿರಿ. ಮೊಬೈಲ್ ಡೇಟಾ ಅಥವಾ ವೈ-ಫೈ ಆನ್ ಆಗಿದೆಯೇ ಪರಿಶೀಲಿಸಿ. ಇನ್ನೂ ಬಾರದಿದ್ದರೆ ಏರ್‌ಪ್ಲೇನ್ ಮೋಡ್ ✈️ 5 ಸೆಕೆಂಡ್ ಆನ್ ಮಾಡಿ ನಂತರ ಆಫ್ ಮಾಡಿ.',
-      fixHi: 'ऊपर से स्क्रीन खींचकर मोबाइल डेटा या वाई-फाई चालू करें। फिर भी न चले तो एयरप्लेन मोड ✈️ को 5 सेकंड चालू करके बंद करें।'
+      title: t('emergProbNetTitle'),
+      fix: t('emergProbNetFix')
     },
     {
       id: 'screen',
       icon: Sun,
       color: '#d97706',
-      title: 'Screen Too Dark to Read Clearly',
-      titleKn: 'ಸ್ಕ್ರೀನ್ ತುಂಬಾ ಕತ್ತಲೆಯಾಗಿದೆ (Screen Too Dark)',
-      titleHi: 'स्क्रीन बहुत धुंधली या अंधेरी दिख रही है',
-      titleTe: 'స్క్రీన్ చాలా చీకటిగా ఉంది',
-      fix: 'Swipe down from the top of your phone. Look for the Sun icon ☀️ slider. Drag it to the right with your finger to make the screen bright and clear.',
-      fixKn: 'ಫೋನ್ ಸ್ಕ್ರೀನ್ ಮೇಲಿನಿಂದ ಕೆಳಕ್ಕೆ ಎಳೆಯಿರಿ. ಸೂರ್ಯನ ಚಿಹ್ನೆ ☀️ ಇರುವ ಬ್ರೈಟ್‌ನೆಸ್ ಗೆರೆಯನ್ನು ಬಲಕ್ಕೆ ಸರಿಸಿ ಬೆಳಕು ಹೆಚ್ಚಿಸಿ.',
-      fixHi: 'फोन की स्क्रीन ऊपर से नीचे खींचें और सूरज ☀️ वाले निशान को दाईं तरफ खिसकाकर स्क्रीन की रोशनी बढ़ाएं।'
+      title: t('emergProbScreenTitle'),
+      fix: t('emergProbScreenFix')
     },
     {
       id: 'battery',
       icon: BatteryCharging,
       color: '#dc2626',
-      title: 'Battery Red / Forgot to Charge',
-      titleKn: 'ಬ್ಯಾಟರಿ ಖಾಲಿಯಾಗಿದೆ / ಚಾರ್ಜ್ ಮಾಡಿಲ್ಲ',
-      titleHi: 'बैटरी खत्म हो गई / चार्ज करना भूल गए',
-      titleTe: 'బ్యాటరీ అయిపోయింది / ఛార్జ్ చేయలేదు',
-      fix: 'Plug your phone charger into the wall socket. Check for the lightning bolt ⚡ on your battery icon. Let it charge quietly for 30 minutes before using.',
-      fixKn: 'ಚಾರ್ಜರ್ ಅನ್ನು ಗೋಡೆಯ ಸಾಕೆಟ್‌ಗೆ ಮತ್ತು ಫೋನ್‌ಗೆ ಸಿಕ್ಕಿಸಿ. ಬ್ಯಾಟರಿ ಮೇಲೆ ಮಿಂಚಿನ ಚಿಹ್ನೆ ⚡ ಬರುತ್ತಿದೆಯೇ ನೋಡಿ. ೩೦ ನಿಮಿಷ ಚಾರ್ಜ್ ಆಗಲು ಬಿಡಿ.',
-      fixHi: 'फोन को चार्जर में लगाएं और देखें कि बैटरी पर बिजली ⚡ का निशान आ रहा है या नहीं। 30 मिनट तक चार्ज होने दें।'
+      title: t('emergProbBatteryTitle'),
+      fix: t('emergProbBatteryFix')
     },
     {
       id: 'tap',
       icon: ArrowLeft,
       color: '#7c3aed',
-      title: 'Accidental Tap / Opened Wrong Screen',
-      titleKn: 'ತಪ್ಪಾಗಿ ಬೇರೆ ಪೇಜ್ ತೆರೆದಿದೆ (Accidental Tap)',
-      titleHi: 'गलती से दूसरा अनजान पेज खुल गया',
-      titleTe: 'పొరపాటున వేరే పేజీ ఓపెన్ అయింది',
-      fix: 'Do not panic! Simply tap the Back button ◀️ (bottom arrow) once, or tap the Home circle ⚪ at the bottom of your phone to return to your normal home screen.',
-      fixKn: 'ಗಾಬರಿಯಾಗಬೇಡಿ! ಫೋನಿನ ಕೆಳಗಿರುವ ಹಿಂದಕ್ಕೆ (Back ◀️) ಬಟನ್ ಒಮ್ಮೆ ಒತ್ತಿ, ಅಥವಾ ಹೋಮ್ ಬಟನ್ ⚪ ಒತ್ತಿ ಮುಖಪುಟಕ್ಕೆ ಹಿಂತಿರುಗಿ.',
-      fixHi: 'बिल्कुल न घबराएं! नीचे दिए गए बैक बटन ◀️ को एक बार दबाएं या होम बटन ⚪ दबाकर सामान्य स्क्रीन पर वापस आ जाएं।'
+      title: t('emergProbTapTitle'),
+      fix: t('emergProbTapFix')
     }
   ];
 
   return (
     <div className="emergency-page">
-      <ReadAloudPlayer contentToRead={emergencyNarration} title="Emergency & Problem Fixes" />
+      <ReadAloudPlayer contentToRead={emergencyNarration} title={t('emergencyHelpTitle')} />
 
       {/* Main Heading */}
       <div style={{ marginBottom: '22px' }}>
@@ -143,10 +119,10 @@ export default function EmergencyPage({ navigateTo }) {
         }}>
           <div>
             <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#e11d48', textTransform: 'uppercase' }}>
-              ❤️ TRUSTED FAMILY
+              ❤️ {t('emergTrustedFamilyTag')}
             </span>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#9f1239', margin: '4px 0 2px' }}>
-              Call {trustedFamily.name}
+              {t('emergCallPerson', { name: trustedFamily.name })}
             </h3>
             <span style={{ fontSize: '0.9rem', color: '#881337' }}>
               {trustedFamily.phone}
@@ -167,7 +143,7 @@ export default function EmergencyPage({ navigateTo }) {
             }}
           >
             <Phone size={24} />
-            <span>Call Family Now</span>
+            <span>{t('emergCallFamilyNowBtn')}</span>
           </a>
         </div>
 
@@ -184,13 +160,13 @@ export default function EmergencyPage({ navigateTo }) {
         }}>
           <div>
             <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#dc2626', textTransform: 'uppercase' }}>
-              🛡️ CYBER FRAUD (GOLDEN HOUR)
+              🛡️ {t('emergCyberGoldenHourTag')}
             </span>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#991b1b', margin: '4px 0 2px' }}>
-              National Helpline 1930
+              {t('emergHelpline1930Heading')}
             </h3>
             <span style={{ fontSize: '0.9rem', color: '#7f1d1d' }}>
-              Freeze unauthorized bank debits immediately
+              {t('emergFreezeDebitDesc')}
             </span>
           </div>
 
@@ -200,7 +176,7 @@ export default function EmergencyPage({ navigateTo }) {
             style={{ minHeight: '56px', fontSize: '1.15rem', fontWeight: 900, textDecoration: 'none', gap: '10px' }}
           >
             <PhoneCall size={24} />
-            <span>Call 1930 (Free)</span>
+            <span>{t('emergCall1930FreeBtn')}</span>
           </a>
         </div>
 
@@ -217,13 +193,13 @@ export default function EmergencyPage({ navigateTo }) {
         }}>
           <div>
             <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#0284c7', textTransform: 'uppercase' }}>
-              🚨 POLICE & MEDICAL
+              🚨 {t('emergPoliceMedicalTag')}
             </span>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#075985', margin: '4px 0 2px' }}>
-              Emergency Dial 112
+              {t('emergDial112Heading')}
             </h3>
             <span style={{ fontSize: '0.9rem', color: '#0369a1' }}>
-              All-India single emergency response
+              {t('emergAllIndiaSingleDesc')}
             </span>
           </div>
 
@@ -233,7 +209,7 @@ export default function EmergencyPage({ navigateTo }) {
             style={{ minHeight: '56px', fontSize: '1.15rem', fontWeight: 900, textDecoration: 'none', gap: '10px' }}
           >
             <AlertTriangle size={24} />
-            <span>Dial 112 (Police)</span>
+            <span>{t('emergDial112PoliceBtn')}</span>
           </a>
         </div>
 
@@ -250,13 +226,13 @@ export default function EmergencyPage({ navigateTo }) {
         }}>
           <div>
             <span style={{ fontSize: '0.8rem', fontWeight: 900, color: '#15803d', textTransform: 'uppercase' }}>
-              🤝 COMMUNITY SUPPORT
+              🤝 {t('emergCommunitySupportTag')}
             </span>
             <h3 style={{ fontSize: '1.35rem', fontWeight: 900, color: '#166534', margin: '4px 0 2px' }}>
-              Request Volunteer Help
+              {t('emergReqVolunteerHeading')}
             </h3>
             <span style={{ fontSize: '0.9rem', color: '#14532d' }}>
-              Get gentle one-on-one phone guidance
+              {t('emergGentleGuidanceDesc')}
             </span>
           </div>
 
@@ -273,7 +249,7 @@ export default function EmergencyPage({ navigateTo }) {
             }}
           >
             <UserCheck size={24} />
-            <span>Request a Volunteer</span>
+            <span>{t('requestVolunteerBtn')}</span>
           </button>
         </div>
       </div>
@@ -336,9 +312,6 @@ export default function EmergencyPage({ navigateTo }) {
                       <strong style={{ fontSize: '1.15rem', color: '#0f172a', display: 'block' }}>
                         {p.title}
                       </strong>
-                      <span style={{ fontSize: '0.85rem', color: p.color, fontWeight: 700 }}>
-                        {p.titleKn}
-                      </span>
                     </div>
                   </div>
 
@@ -359,13 +332,10 @@ export default function EmergencyPage({ navigateTo }) {
                       marginTop: '14px'
                     }}>
                       <strong style={{ display: 'block', fontSize: '1rem', color: p.color, marginBottom: '6px' }}>
-                        💡 Simple Fix:
+                        💡 {t('emergSimpleFixLabel')}
                       </strong>
                       <p style={{ fontSize: '1.05rem', lineHeight: 1.5, color: '#1e293b', margin: 0, fontWeight: 600 }}>
                         {p.fix}
-                      </p>
-                      <p style={{ fontSize: '0.95rem', lineHeight: 1.4, color: '#475569', margin: '8px 0 0' }}>
-                        {p.fixKn}
                       </p>
                     </div>
                   </div>

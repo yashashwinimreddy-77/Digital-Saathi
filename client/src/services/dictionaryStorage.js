@@ -1,4 +1,4 @@
-import { fetchDailyDictionaryApi } from './api';
+import { fetchDailyDictionaryApi } from './api.js';
 
 const DEBUG_DATE_KEY = 'digital_saathi_debug_date';
 

@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import ReadAloudPlayer from '../common/ReadAloudPlayer';
 import {
-  ShieldAlert,
   IndianRupee,
   ArrowRight,
   ArrowLeft,
@@ -11,34 +10,29 @@ import {
   AlertTriangle,
   RotateCcw,
   Check,
-  Delete,
-  Lock,
-  UserCheck
+  Delete
 } from 'lucide-react';
 
 const SAMPLE_RECIPIENTS = [
-  { id: 'vendor', name: 'Ramesh (Vegetable Shop)', upi: 'ramesh.veggies@upi', avatar: '🥦' },
-  { id: 'family', name: 'Priya (Daughter)', upi: 'priya.family@upi', avatar: '👩' },
-  { id: 'milk', name: 'Nandini Milk Booth', upi: 'nandini.booth@upi', avatar: '🥛' }
+  { id: 'vendor', nameKey: 'upiRecipientVendor', upi: 'ramesh.veggies@upi', avatar: '🥦' },
+  { id: 'family', nameKey: 'emergDefaultFamilyName', upi: 'priya.family@upi', avatar: '👩' },
+  { id: 'milk', nameKey: 'upiRecipientMilk', upi: 'nandini.booth@upi', avatar: '🥛' }
 ];
 
 export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
   const { t } = useLanguage();
 
-  const [step, setStep] = useState(1); // 1: Recipient, 2: Amount, 3: Fake PIN Screen, 4: Success
+  const [step, setStep] = useState(1);
   const [selectedRecipient, setSelectedRecipient] = useState(SAMPLE_RECIPIENTS[0]);
   const [customUpi, setCustomUpi] = useState('');
   const [amount, setAmount] = useState('150');
   const [pinDigits, setPinDigits] = useState([]);
-  const [pinError, setPinError] = useState('');
+  const [pinErrorKey, setPinErrorKey] = useState('');
 
-  const narrationText = guided
-    ? "UPI Payment Practice. Step 1: Choose who to pay. Step 2: Enter amount. Step 3: Enter a fake 4-digit PIN. Never share your real PIN with anyone. Step 4: Review the successful payment receipt."
-    : "UPI Payment Test Mode. Complete the payment steps on your own. Enter a fake practice PIN and complete the transaction. Your score will be calculated at the end.";
+  const narrationText = guided ? t('upiNarrationGuided') : t('upiNarrationTest');
 
-  // Handle Keypad Press for Fake PIN
   const handleKeypadPress = (digit) => {
-    setPinError('');
+    setPinErrorKey('');
     if (pinDigits.length < 4) {
       setPinDigits(prev => [...prev, digit]);
     }
@@ -50,10 +44,9 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
 
   const handleConfirmPin = () => {
     if (pinDigits.length < 4) {
-      setPinError('Please enter all 4 digits to practice confirming your PIN.');
+      setPinErrorKey('upiPin4DigitsError');
       return;
     }
-    // Proceed to success
     setStep(4);
   };
 
@@ -63,14 +56,15 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
     setCustomUpi('');
     setAmount('150');
     setPinDigits([]);
-    setPinError('');
+    setPinErrorKey('');
   };
 
-  const recipientName = customUpi.trim() ? customUpi : selectedRecipient.name;
+  const recipientName = customUpi.trim() ? customUpi : t(selectedRecipient.nameKey);
+  const stepNameKey = step === 1 ? 'upiStep1Name' : step === 2 ? 'upiStep2Name' : step === 3 ? 'upiStep3Name' : 'upiStep4Name';
 
   return (
     <div style={{ maxWidth: '520px', margin: '0 auto' }}>
-      <ReadAloudPlayer contentToRead={narrationText} title="UPI Payment Practice Guide" />
+      <ReadAloudPlayer contentToRead={narrationText} title={t('pracSimUpiTitle')} />
 
       {/* Top Navigation & Status */}
       <div style={{
@@ -87,7 +81,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
           style={{ minHeight: '46px', padding: '8px 16px', gap: '8px' }}
         >
           <ArrowLeft size={20} />
-          <span>Back to Practice Menu</span>
+          <span>{t('pracBackToMenuBtn')}</span>
         </button>
 
         <div style={{
@@ -99,7 +93,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
           fontWeight: 800,
           color: guided ? 'var(--color-primary)' : '#92400e'
         }}>
-          {guided ? '🎯 Guided Mode (Hints Active)' : '📝 Test Mode (No Hints)'}
+          {guided ? `🎯 ${t('pracGuidedBadgeShort')}` : `📝 ${t('pracTestBadgeShort')}`}
         </div>
       </div>
 
@@ -118,13 +112,14 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
           padding: '16px 20px',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between'
+          justifyContent: 'space-between',
+          gap: '8px'
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <span style={{ fontSize: '1.6rem' }}>💰</span>
             <div>
-              <div style={{ fontWeight: 900, fontSize: '1.15rem' }}>Digital Saathi UPI</div>
-              <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>100% Safe • Zero Real Money</div>
+              <div style={{ fontWeight: 900, fontSize: '1.15rem' }}>{t('upiAppHeaderTitle')}</div>
+              <div style={{ fontSize: '0.8rem', opacity: 0.9 }}>{t('upiAppHeaderSub')}</div>
             </div>
           </div>
           <span style={{
@@ -135,7 +130,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
             padding: '4px 10px',
             borderRadius: '12px'
           }}>
-            PRACTICE
+            {t('pracBadgeWord')}
           </span>
         </div>
 
@@ -146,14 +141,12 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderBottom: '2px solid #e2e8f0'
+          borderBottom: '2px solid #e2e8f0',
+          gap: '10px',
+          flexWrap: 'wrap'
         }}>
           <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#5f259f' }}>
-            Step {step} of 4: {
-              step === 1 ? 'Select Recipient' :
-              step === 2 ? 'Enter Amount' :
-              step === 3 ? 'Enter Fake PIN' : 'Payment Success'
-            }
+            {t('step')} {step} {t('of')} 4: {t(stepNameKey)}
           </span>
           <div style={{ display: 'flex', gap: '6px' }}>
             {[1, 2, 3, 4].map(s => (
@@ -182,9 +175,9 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
           }}>
             <Lightbulb size={22} color="#ca8a04" style={{ flexShrink: 0 }} />
             <span style={{ fontSize: '0.95rem', fontWeight: 700, color: '#854d0e' }}>
-              {step === 1 && "Select who you want to send money to from the list below, or type a mobile number."}
-              {step === 2 && "Enter how much money you want to practice sending (e.g., ₹150) and tap Continue."}
-              {step === 3 && "This is a practice keypad. Enter any 4 numbers. Remember: NEVER share your real PIN with anyone!"}
+              {step === 1 && t('upiGuidedTip1')}
+              {step === 2 && t('upiGuidedTip2')}
+              {step === 3 && t('upiGuidedTip3')}
             </span>
           </div>
         )}
@@ -193,10 +186,10 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
         {step === 1 && (
           <div style={{ padding: '24px 20px', backgroundColor: '#ffffff' }}>
             <h4 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '6px', color: '#0f172a' }}>
-              Who do you want to pay? (ಯಾರಿಗೆ ಹಣ ಕಳುಹಿಸಬೇಕು?)
+              {t('upiWhoToPayTitle')}
             </h4>
             <p style={{ fontSize: '0.95rem', color: '#64748b', marginBottom: '16px' }}>
-              Choose a contact or shopkeeper below:
+              {t('upiChooseContactSub')}
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginBottom: '20px' }}>
@@ -218,7 +211,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 >
                   <span style={{ fontSize: '2rem' }}>{r.avatar}</span>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>{r.name}</div>
+                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: '#0f172a' }}>{t(r.nameKey)}</div>
                     <div style={{ fontSize: '0.85rem', color: '#64748b' }}>{r.upi}</div>
                   </div>
                   {selectedRecipient.id === r.id && !customUpi && (
@@ -230,13 +223,13 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
 
             <div style={{ marginBottom: '20px' }}>
               <label style={{ display: 'block', fontSize: '0.9rem', fontWeight: 700, color: '#475569', marginBottom: '6px' }}>
-                Or enter mobile number / UPI ID:
+                {t('upiOrEnterUpiLabel')}
               </label>
               <input
                 type="text"
                 value={customUpi}
                 onChange={e => setCustomUpi(e.target.value)}
-                placeholder="e.g. 9876543210 or name@upi"
+                placeholder={t('upiIdPlaceholder')}
                 className="input-field"
                 style={{ fontSize: '1rem', minHeight: '48px' }}
               />
@@ -254,7 +247,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 gap: '8px'
               }}
             >
-              <span>Continue to Amount</span>
+              <span>{t('upiContinueAmountBtn')}</span>
               <ArrowRight size={22} />
             </button>
           </div>
@@ -274,7 +267,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
             }}>
               <span style={{ fontSize: '1.8rem' }}>{selectedRecipient.avatar}</span>
               <div>
-                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>Paying to:</span>
+                <span style={{ fontSize: '0.85rem', color: '#64748b' }}>{t('upiPayingToLabel')}</span>
                 <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#5f259f' }}>
                   {recipientName}
                 </div>
@@ -282,7 +275,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
             </div>
 
             <h4 style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '14px', textAlign: 'center' }}>
-              Enter Amount (ಹಣದ ಮೊತ್ತ ನಮೂದಿಸಿ)
+              {t('upiStep2Name')}
             </h4>
 
             {/* Big Amount Display Box */}
@@ -314,7 +307,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
             </div>
 
             {/* Quick Amount Suggestion Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '24px' }}>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginBottom: '24px', flexWrap: 'wrap' }}>
               {['50', '150', '500', '1000'].map(val => (
                 <button
                   key={val}
@@ -342,7 +335,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 style={{ flex: 1, minHeight: '52px' }}
               >
                 <ArrowLeft size={20} />
-                <span>Back</span>
+                <span>{t('back')}</span>
               </button>
 
               <button
@@ -359,17 +352,16 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                   fontSize: '1.1rem'
                 }}
               >
-                <span>Proceed to PIN Screen</span>
+                <span>{t('upiProceedPinBtn')}</span>
                 <ArrowRight size={20} />
               </button>
             </div>
           </div>
         )}
 
-        {/* STEP 3: FAKE PIN SCREEN (CRITICAL PRACTICE WITH PROMINENT SAFETY WARNING) */}
+        {/* STEP 3: FAKE PIN SCREEN */}
         {step === 3 && (
           <div style={{ padding: '24px 20px', backgroundColor: '#ffffff' }}>
-            {/* MANDATORY PROMINENT SAFETY BANNER */}
             <div style={{
               backgroundColor: '#fef2f2',
               border: '3px solid #ef4444',
@@ -384,24 +376,21 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
               <AlertTriangle size={32} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
               <div>
                 <strong style={{ display: 'block', fontSize: '1.15rem', color: '#b91c1c', fontWeight: 900 }}>
-                  ⚠️ This is practice. Never share your real PIN!
+                  ⚠️ {t('upiSafetyWarningTitle')}
                 </strong>
-                <p style={{ fontSize: '0.95rem', color: '#991b1b', margin: '4px 0 0', lineHeight: 1.45, fontWeight: 700 }}>
-                  (ನಿಮ್ಮ ರಹಸ್ಯ ಪಿನ್ ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ • अपना असली पिन कभी किसी को न बताएं)
-                </p>
-                <p style={{ fontSize: '0.85rem', color: '#7f1d1d', margin: '6px 0 0', lineHeight: 1.4 }}>
-                  Golden Rule: Enter ANY 4 sample numbers below. In real life, never tell your PIN to callers, bank agents, or buyers!
+                <p style={{ fontSize: '0.88rem', color: '#7f1d1d', margin: '6px 0 0', lineHeight: 1.45, fontWeight: 700 }}>
+                  {t('upiSafetyGoldenRule')}
                 </p>
               </div>
             </div>
 
-            {/* Paying Summary */}
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
-              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>Paying to {recipientName}</span>
+              <span style={{ fontSize: '0.9rem', color: '#64748b' }}>
+                {t('upiPayingToRecipient', { recipient: recipientName })}
+              </span>
               <div style={{ fontSize: '1.7rem', fontWeight: 900, color: '#5f259f' }}>₹{amount}</div>
             </div>
 
-            {/* 4-Digit PIN Masked Circles */}
             <div style={{
               display: 'flex',
               justifyContent: 'center',
@@ -434,13 +423,12 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
               })}
             </div>
 
-            {pinError && (
+            {pinErrorKey && (
               <p style={{ color: '#dc2626', fontSize: '0.95rem', fontWeight: 700, textAlign: 'center', marginBottom: '14px' }}>
-                {pinError}
+                {t(pinErrorKey)}
               </p>
             )}
 
-            {/* Realistic Large Numerical Keypad */}
             <div style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(3, 1fr)',
@@ -468,7 +456,6 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 </button>
               ))}
 
-              {/* Backspace Button */}
               <button
                 onClick={handleBackspace}
                 style={{
@@ -482,12 +469,11 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                   justifyContent: 'center',
                   cursor: 'pointer'
                 }}
-                aria-label="Delete last digit"
+                aria-label={t('upiDeleteDigitAria')}
               >
                 <Delete size={24} />
               </button>
 
-              {/* 0 Key */}
               <button
                 onClick={() => handleKeypadPress('0')}
                 style={{
@@ -504,7 +490,6 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 0
               </button>
 
-              {/* Confirm Tick Button */}
               <button
                 onClick={handleConfirmPin}
                 style={{
@@ -519,7 +504,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                   cursor: 'pointer',
                   boxShadow: '0 2px 8px rgba(34,197,94,0.4)'
                 }}
-                aria-label="Submit PIN"
+                aria-label={t('upiSubmitPinAria')}
               >
                 <Check size={28} strokeWidth={3} />
               </button>
@@ -532,7 +517,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 style={{ width: '100%', minHeight: '48px' }}
               >
                 <ArrowLeft size={18} />
-                <span>Back to Amount</span>
+                <span>{t('upiBackAmountBtn')}</span>
               </button>
             </div>
           </div>
@@ -557,10 +542,10 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
             </div>
 
             <h3 style={{ fontSize: '1.6rem', fontWeight: 900, color: '#15803d', marginBottom: '6px' }}>
-              Payment Successful!
+              {t('upiSuccessTitle')}
             </h3>
             <p style={{ fontSize: '1.1rem', color: '#334155', fontWeight: 700, marginBottom: '20px' }}>
-              ₹{amount} sent to {recipientName}
+              {t('upiSentAmountTo', { amount, recipient: recipientName })}
             </p>
 
             {/* Mock Transaction Receipt */}
@@ -575,19 +560,19 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
               fontSize: '0.95rem'
             }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Transaction ID:</span>
+                <span style={{ color: '#64748b' }}>{t('upiTxnIdLabel')}</span>
                 <strong style={{ color: '#0f172a' }}>UPI/DEMO/49210842</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Paid to:</span>
+                <span style={{ color: '#64748b' }}>{t('upiPaidToLabel')}</span>
                 <strong style={{ color: '#0f172a' }}>{recipientName}</strong>
               </div>
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ color: '#64748b' }}>Date & Time:</span>
+                <span style={{ color: '#64748b' }}>{t('upiDateTimeLabel')}</span>
                 <strong>{new Date().toLocaleDateString()} {new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong>
               </div>
               <div style={{ borderTop: '1px solid #cbd5e1', paddingTop: '8px', display: 'flex', justifyContent: 'space-between' }}>
-                <span style={{ color: '#64748b' }}>Amount Paid:</span>
+                <span style={{ color: '#64748b' }}>{t('upiAmountPaidLabel')}</span>
                 <strong style={{ fontSize: '1.2rem', color: '#15803d' }}>₹{amount}</strong>
               </div>
             </div>
@@ -601,10 +586,10 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
               marginBottom: '24px'
             }}>
               <div style={{ fontSize: '1.25rem', fontWeight: 900, color: '#15803d', marginBottom: '6px' }}>
-                🎉 Score: 100% • UPI Practice Complete!
+                🎉 {t('upiScorecardTitle')}
               </div>
               <p style={{ fontSize: '0.95rem', color: '#166534', margin: 0 }}>
-                You successfully practiced: Choosing recipient, entering amount, keeping your PIN secret, and viewing receipt!
+                {t('upiScorecardDesc')}
               </p>
             </div>
 
@@ -615,7 +600,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 style={{ minHeight: '52px', padding: '10px 20px', gap: '8px' }}
               >
                 <RotateCcw size={20} />
-                <span>Practice Again</span>
+                <span>{t('pracAgainBtn')}</span>
               </button>
 
               <button
@@ -623,7 +608,7 @@ export default function MockUPIPayment({ guided = true, onComplete, onBack }) {
                 className="btn btn-primary"
                 style={{ minHeight: '52px', padding: '10px 24px', backgroundColor: '#5f259f', borderColor: '#5f259f' }}
               >
-                <span>Back to Practice Menu</span>
+                <span>{t('pracBackToMenuBtn')}</span>
               </button>
             </div>
           </div>

@@ -30,7 +30,7 @@ export default function AuthPage({ onLoginSuccess }) {
       }
       onLoginSuccess();
     } catch (err) {
-      setError(err.message || 'Could not log in. Please check your details.');
+      setError(err.message || t('authDefaultError'));
     } finally {
       setIsSubmitting(false);
     }
@@ -44,12 +44,12 @@ export default function AuthPage({ onLoginSuccess }) {
   };
 
   const pageNarration = mode === 'login'
-    ? 'Login to Digital Saathi. Enter your mobile phone number and secret PIN, or tap the button to continue as guest.'
-    : 'Create a new free Digital Saathi account. Enter your name, mobile phone number, and choose your role.';
+    ? t('authNarrationLogin')
+    : t('authNarrationRegister');
 
   return (
     <div className="auth-page">
-      <ReadAloudPlayer contentToRead={pageNarration} title="Login / Register" />
+      <ReadAloudPlayer contentToRead={pageNarration} title={t('login')} />
 
       <div className="card" style={{ maxWidth: '520px', margin: '0 auto', padding: '30px 24px' }}>
         {/* Toggle Mode Tabs */}
@@ -99,7 +99,7 @@ export default function AuthPage({ onLoginSuccess }) {
                 type="text"
                 value={name}
                 onChange={e => setName(e.target.value)}
-                placeholder="e.g. Ramesh Kumar"
+                placeholder={t('authNamePlaceholder')}
                 required
                 className="input-field"
               />
@@ -143,7 +143,7 @@ export default function AuthPage({ onLoginSuccess }) {
               type="tel"
               value={phone}
               onChange={e => setPhone(e.target.value)}
-              placeholder="e.g. 9845012345"
+              placeholder={t('authPhonePlaceholder')}
               required
               className="input-field"
             />
@@ -174,7 +174,7 @@ export default function AuthPage({ onLoginSuccess }) {
                 minWidth: '44px',
                 border: 'none'
               }}
-              aria-label={showPassword ? 'Hide password' : 'Show password'}
+              aria-label={showPassword ? t('authHidePasswordAria') : t('authShowPasswordAria')}
             >
               {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
             </button>
@@ -193,7 +193,7 @@ export default function AuthPage({ onLoginSuccess }) {
         {/* Guest Learner Fast Entry */}
         <div style={{ marginTop: '24px', textAlign: 'center', borderTop: '2px solid var(--color-border)', paddingTop: '20px' }}>
           <p style={{ fontSize: '0.95rem', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
-            Don't want to type a password right now?
+            {t('authGuestPrompt')}
           </p>
           <button
             type="button"

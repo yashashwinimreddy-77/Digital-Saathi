@@ -1,5 +1,6 @@
 'use strict';
 const https = require('https');
+const { StringDecoder } = require('string_decoder');
 const config = require('../config/env');
 
 // Model list in preference order
@@ -151,10 +152,13 @@ function callGeminiAPI(modelName, apiKey, payload, timeoutMs = 20000) {
     };
 
     const req = https.request(options, (res) => {
-      let data = '';
-      res.on('data', chunk => { data += chunk; });
+      const chunks = [];
+      res.on('data', chunk => {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      });
       res.on('end', () => {
         try {
+          const data = Buffer.concat(chunks).toString('utf8');
           const json = JSON.parse(data);
           if (res.statusCode >= 200 && res.statusCode < 300) {
             resolve(json);
@@ -195,14 +199,15 @@ function streamGeminiAPI(modelName, apiKey, payload, onChunk, timeoutMs = 30000)
 
     let fullText = '';
     let buffer = '';
+    const utf8Decoder = new StringDecoder('utf8');
 
     const req = https.request(options, (res) => {
       if (res.statusCode < 200 || res.statusCode >= 300) {
-        let errData = '';
-        res.on('data', c => { errData += c; });
+        const errChunks = [];
+        res.on('data', c => { errChunks.push(Buffer.isBuffer(c) ? c : Buffer.from(c)); });
         res.on('end', () => {
           try {
-            const j = JSON.parse(errData);
+            const j = JSON.parse(Buffer.concat(errChunks).toString('utf8'));
             reject(new Error(j.error?.message || `HTTP ${res.statusCode}`));
           } catch {
             reject(new Error(`HTTP ${res.statusCode}`));
@@ -212,7 +217,7 @@ function streamGeminiAPI(modelName, apiKey, payload, onChunk, timeoutMs = 30000)
       }
 
       res.on('data', (chunk) => {
-        buffer += chunk.toString('utf8');
+        buffer += Buffer.isBuffer(chunk) ? utf8Decoder.write(chunk) : String(chunk || '');
         const lines = buffer.split('\n');
         buffer = lines.pop(); // last incomplete line stays in buffer
 
@@ -234,7 +239,26 @@ function streamGeminiAPI(modelName, apiKey, payload, onChunk, timeoutMs = 30000)
         }
       });
 
-      res.on('end', () => resolve(fullText));
+      res.on('end', () => {
+        const trailing = utf8Decoder.end();
+        if (trailing) {
+          buffer += trailing;
+          if (buffer.startsWith('data: ')) {
+            const jsonStr = buffer.slice(6).trim();
+            if (jsonStr && jsonStr !== '[DONE]') {
+              try {
+                const parsed = JSON.parse(jsonStr);
+                const text = parsed?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (text) {
+                  fullText += text;
+                  onChunk(text);
+                }
+              } catch {}
+            }
+          }
+        }
+        resolve(fullText);
+      });
       res.on('error', reject);
     });
 

@@ -102,19 +102,19 @@ function ChatBubble({ msg, onRepeat, onSlow, voiceSpeed, isSpeaking, t }) {
             display: 'flex', gap: 8, alignItems: 'flex-start'
           }}>
             <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-            <span>{msg.safetyWarning}</span>
+            <span>{msg.safetyWarningKey ? t(msg.safetyWarningKey) : msg.safetyWarning}</span>
           </div>
         )}
 
         {/* Fallback notice */}
-        {msg.notice && (
+        {(msg.noticeKey || msg.notice) && (
           <div style={{
             backgroundColor: '#fffbeb', border: '1.5px solid #f59e0b',
             borderRadius: 8, padding: '6px 10px', marginBottom: 8,
             fontSize: '0.88rem', fontWeight: 700, color: '#92400e',
             display: 'flex', gap: 6, alignItems: 'center'
           }}>
-            <AlertCircle size={14} /> {msg.notice}
+            <AlertCircle size={14} /> {msg.noticeKey ? t(msg.noticeKey) : msg.notice}
           </div>
         )}
 
@@ -126,7 +126,7 @@ function ChatBubble({ msg, onRepeat, onSlow, voiceSpeed, isSpeaking, t }) {
             borderRadius: 999, padding: '2px 10px',
             fontSize: '0.78rem', fontWeight: 800, marginBottom: 8
           }}>
-            <Sparkles size={12} /> Powered by Gemini
+            <Sparkles size={12} /> {t('voicePoweredByGemini')}
           </div>
         )}
 
@@ -295,7 +295,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
     if (!trimmed || isSending) return;
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setMicError('No internet connection. Please check your Wi-Fi or mobile data and try again.');
+      setMicError(t('voiceNoInternet'));
       return;
     }
 
@@ -367,7 +367,9 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
             streaming: false,
             mode: meta.mode,
             notice: meta.notice || null,
+            noticeKey: meta.noticeKey || null,
             safetyWarning: meta.safetyWarning || null,
+            safetyWarningKey: meta.safetyWarningKey || null,
             modelUsed: meta.modelUsed,
             replyLanguageCode: replyLang
           };
@@ -408,11 +410,11 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
 
   const processRecordedBlob = async (blob, durationMs, mimeType) => {
     if (durationMs < 450 || !blob || blob.size < 900) {
-      setMicError('Audio was too short. Please tap Speak and say your full question.');
+      setMicError(t('voiceAudioTooShort'));
       return;
     }
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setMicError('No internet connection. Please check your Wi-Fi or mobile data and try again.');
+      setMicError(t('voiceNoInternet'));
       return;
     }
 
@@ -433,12 +435,12 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
       });
 
       if (!res || !res.success) {
-        setMicError(res?.message || 'Could not process your voice. Please try again or type your question.');
+        setMicError(res?.message || t('voiceProcessError'));
         return;
       }
 
       if (res.nothingHeard || !res.transcript) {
-        setMicError('Nothing was heard clearly. Please speak closer to the phone or type your question below.');
+        setMicError(t('voiceNotHeardClear'));
         return;
       }
 
@@ -453,6 +455,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
         mode: res.mode,
         modelUsed: res.modelUsed,
         safetyWarning: res.safetyWarning || null,
+        safetyWarningKey: res.safetyWarningKey || null,
         replyLanguageCode: replyLang
       });
 
@@ -460,7 +463,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
         speakText(res.reply, replyLang);
       }
     } catch {
-      setMicError('Server error while understanding your voice. Please try again or type below.');
+      setMicError(t('voiceServerError'));
     } finally {
       setIsProcessingVoice(false);
     }
@@ -469,7 +472,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
   const startBrowserSpeechBackup = () => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
-      setMicError('This browser cannot record voice. Please type your question below or open Digital Saathi in Google Chrome.');
+      setMicError(t('voiceCannotRecord'));
       return;
     }
     const rec = new SpeechRecognition();
@@ -485,15 +488,15 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
         setShowHeardBox(true);
         sendMessage(transcript);
       } else {
-        setMicError('Nothing was heard clearly. Please try again or type your question below.');
+        setMicError(t('voiceNotHeardClear'));
       }
     };
     rec.onerror = (event) => {
       setIsListening(false);
       if (event.error === 'not-allowed') {
-        setMicError('Microphone is blocked. Please allow microphone permission in your browser settings.');
+        setMicError(t('voiceMicDenied'));
       } else {
-        setMicError('Nothing was heard clearly. Please try again or type your question below.');
+        setMicError(t('voiceNotHeardClear'));
       }
     };
     rec.onend = () => setIsListening(false);
@@ -508,7 +511,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
     ttsService.stop();
 
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-      setMicError('No internet connection. Please check your Wi-Fi or mobile data and try again.');
+      setMicError(t('voiceNoInternet'));
       return;
     }
 
@@ -594,11 +597,11 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
       cleanupRecording();
       setIsListening(false);
       if (err?.name === 'NotAllowedError' || err?.name === 'PermissionDeniedError') {
-        setMicError('Microphone is blocked. Please allow microphone access in your browser address bar, or type your question below.');
+        setMicError(t('voiceMicDeniedAddressBar'));
       } else if (err?.name === 'NotFoundError' || err?.name === 'DevicesNotFoundError') {
-        setMicError('No microphone was found on this device. Please connect a microphone or type your question below.');
+        setMicError(t('voiceNoMicFound'));
       } else {
-        setMicError('Could not start the microphone. Please check your device settings or type your question below.');
+        setMicError(t('voiceCouldNotStartMic'));
       }
     }
   };
@@ -698,17 +701,17 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
           >
             {languages.map(lang => (
               <option key={lang.code} value={lang.code}>
-                {lang.nativeName} ({lang.name})
+                {lang.nativeName}
               </option>
             ))}
           </select>
           <span style={{ fontSize: '0.88rem', fontWeight: 700, color: '#15803d' }}>
-            🎙️ Speak in any language
+            🎙️ {t('voiceSpeakAnyLanguage')}
           </span>
         </div>
         {isTranslatingUI && (
           <p style={{ width: '100%', margin: 0, fontSize: '0.9rem', fontWeight: 700, color: '#1e3a8a' }}>
-            ⏳ {t('loading')}
+            ⏳ {t('translatingLabel')}
           </p>
         )}
       </div>
@@ -821,7 +824,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
                 {t('voiceListening')}
               </div>
               <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#7f1d1d' }}>
-                Speak in any Indian language. Stops automatically when you finish.
+                {t('voiceListeningHint')}
               </div>
             </div>
           </div>
@@ -830,7 +833,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
             className="btn btn-danger"
             style={{ minHeight: 52, padding: '10px 22px', fontSize: '1.05rem', fontWeight: 800, gap: 8 }}
           >
-            <StopCircle size={22} /> <span>Stop</span>
+            <StopCircle size={22} /> <span>{t('voiceStopBtn')}</span>
           </button>
         </div>
       )}
@@ -841,7 +844,7 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
           padding: '12px 16px', marginBottom: 14,
           display: 'flex', alignItems: 'center', gap: 10, fontWeight: 800, color: '#1e3a8a'
         }}>
-          <Sparkles size={20} /> <span>Listening finished — understanding your voice...</span>
+          <Sparkles size={20} /> <span>{t('voiceProcessingVoice')}</span>
         </div>
       )}
 
@@ -858,8 +861,8 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
             animation: isListening ? 'pulse 1.4s infinite' : 'none',
             boxShadow: isListening ? '0 0 0 10px rgba(185,28,28,0.15)' : '0 4px 16px rgba(30,58,138,0.2)'
           }}
-          aria-label={isListening ? 'Stop listening' : 'Tap & Speak'}
-          title={isListening ? 'Stop listening' : 'Tap & Speak in any language'}
+          aria-label={isListening ? t('voiceStopListeningAria') : t('voiceTapSpeakAria')}
+          title={isListening ? t('voiceStopListeningAria') : t('voiceTapSpeakTitle')}
         >
           {isListening ? <StopCircle size={30} /> : <Mic size={28} />}
         </button>
@@ -884,7 +887,8 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
           <button onClick={() => { if (abortRef.current) abortRef.current.abort(); setIsSending(false); }}
             className="btn btn-danger"
             style={{ width: 60, height: 60, borderRadius: '50%', flexShrink: 0, padding: 0 }}
-            title="Stop">
+            aria-label={t('voiceStopBtn')}
+            title={t('voiceStopBtn')}>
             <StopCircle size={28} />
           </button>
         ) : (
@@ -893,7 +897,8 @@ export default function VoiceSaathiPage({ initialQuery = '', onConsumeInitialQue
             disabled={!inputText.trim() || isSending}
             className="btn btn-primary"
             style={{ width: 60, height: 60, borderRadius: '50%', flexShrink: 0, padding: 0 }}
-            title="Send">
+            aria-label={t('voiceSendBtn')}
+            title={t('voiceSendBtn')}>
             <Send size={26} />
           </button>
         )}

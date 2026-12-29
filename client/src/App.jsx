@@ -21,6 +21,7 @@ import VoiceSaathiPage from './pages/VoiceSaathiPage';
 import PracticeZonePage from './pages/PracticeZonePage';
 import CyberShieldPage from './pages/CyberShieldPage';
 import CommunityPage from './pages/CommunityPage';
+import VideoCoveragePage from './pages/VideoCoveragePage';
 
 export default function App() {
   const { currentLanguage } = useLanguage();
@@ -72,7 +73,14 @@ export default function App() {
           )}
 
           {currentRoute === 'learn' && (
-            <LearnHubPage onSelectLesson={handleOpenLesson} />
+            <LearnHubPage
+              onSelectLesson={handleOpenLesson}
+              onOpenVideoAdmin={() => navigateTo('videoCoverage')}
+            />
+          )}
+
+          {currentRoute === 'videoCoverage' && (
+            <VideoCoveragePage onBack={() => navigateTo('learn')} />
           )}
 
           {currentRoute === 'lessonDetail' && (

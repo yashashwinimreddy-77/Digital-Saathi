@@ -78,32 +78,25 @@ export default function HomePage({ navigateTo }) {
     setTimeout(() => setShowCelebration(false), 3000);
   };
 
-  const greetingName = user?.name ? user.name : 'Namaste';
+  const greetingName = user?.name ? user.name : t('homeDefaultGreeting');
 
-  // Get localized tip text
-  const tipTitle = currentLanguage === 'kn' ? (todayTip.titleKn || todayTip.title) :
-                   currentLanguage === 'hi' ? (todayTip.titleHi || todayTip.title) :
-                   currentLanguage === 'te' ? (todayTip.titleTe || todayTip.title) :
-                   currentLanguage === 'ta' ? (todayTip.titleTa || todayTip.title) :
-                   currentLanguage === 'ml' ? (todayTip.titleMl || todayTip.title) :
-                   todayTip.title;
+  // Get localized tip, category, and challenge directly from active language translations
+  const categoryKeyMap = {
+    basics: 'tipCatBasics',
+    safety: 'tipCatSafety',
+    payments: 'tipCatPayments'
+  };
+  const tipCategoryLabel = t(categoryKeyMap[todayTip.category] || 'tipCatBasics');
+  const tipTitle = t(`tip_${todayTip.id}_title`);
+  const tipText = t(`tip_${todayTip.id}_body`);
+  const challengeText = t(`tip_${todayTip.id}_challenge`);
 
-  const tipText = currentLanguage === 'kn' ? (todayTip.tipKn || todayTip.tip) :
-                  currentLanguage === 'hi' ? (todayTip.tipHi || todayTip.tip) :
-                  currentLanguage === 'te' ? (todayTip.tipTe || todayTip.tip) :
-                  currentLanguage === 'ta' ? (todayTip.tipTa || todayTip.tip) :
-                  currentLanguage === 'ml' ? (todayTip.tipMl || todayTip.tip) :
-                  todayTip.tip;
-
-  const challengeText = currentLanguage === 'kn' ? (todayTip.challengeKn || todayTip.challenge) :
-                        todayTip.challenge;
-
-  const pageNarration = `${t('welcomeBack')}! ${greetingName}. ${t('appTagline')}. Today's Digital Tip is: ${tipTitle}. ${tipText}. Today's tiny challenge is: ${challengeText}. Choose what you want to do today: Learn Digital Skills, Ask Saathi, Practice Zone, Stay Safe, Family and Volunteers, or Help and Dictionary.`;
+  const pageNarration = `${t('welcomeBack')}! ${greetingName}. ${t('appTagline')}. ${t('homeNarrationTipPrefix')} ${tipTitle}. ${tipText}. ${t('homeNarrationChallengePrefix')} ${challengeText}. ${t('homeNarrationMenuPrompt')}`;
 
   return (
     <div className="home-container">
       {/* Read Page Aloud Bar */}
-      <ReadAloudPlayer contentToRead={pageNarration} title="Home Overview" />
+      <ReadAloudPlayer contentToRead={pageNarration} title={t('home')} />
 
       {/* Warm Elderly Greeting Card */}
       <div
@@ -142,10 +135,10 @@ export default function HomePage({ navigateTo }) {
               <Flame size={26} color="#f97316" />
               <div>
                 <span style={{ fontSize: '0.8rem', color: '#c2410c', fontWeight: 800, display: 'block' }}>
-                  DAY STREAK
+                  {t('dayStreakUpper')}
                 </span>
                 <strong style={{ fontSize: '1.2rem', color: '#ea580c' }}>
-                  🔥 {streakCount} Days
+                  🔥 {t('homeStreakDaysCount', { count: streakCount })}
                 </strong>
               </div>
             </div>
@@ -197,12 +190,12 @@ export default function HomePage({ navigateTo }) {
               borderRadius: '12px',
               textTransform: 'uppercase'
             }}>
-              💡 {todayTip.categoryName} • Tip of the Day
+              💡 {tipCategoryLabel} • {t('tipOfTheDay')}
             </span>
           </div>
 
           <span style={{ fontSize: '0.85rem', color: '#64748b', fontWeight: 700 }}>
-            Daily Digital Habit
+            {t('homeDailyDigitalHabit')}
           </span>
         </div>
 
@@ -228,7 +221,7 @@ export default function HomePage({ navigateTo }) {
         }}>
           <div>
             <span style={{ fontSize: '0.85rem', fontWeight: 900, color: '#b45309', display: 'block' }}>
-              🎯 TODAY'S 1-MINUTE CHALLENGE (ಇಂದಿನ ಪುಟ್ಟ ಸವಾಲು)
+              🎯 {t('homeTodaysTinyChallengeLabel')}
             </span>
             <p style={{ fontSize: '1rem', color: '#0f172a', fontWeight: 700, margin: '4px 0 0' }}>
               {challengeText}
@@ -249,7 +242,7 @@ export default function HomePage({ navigateTo }) {
               fontSize: '0.95rem'
             }}>
               <CheckCircle2 size={20} />
-              <span>Challenge Complete! 🎉</span>
+              <span>{t('homeChallengeCompleteBadge')} 🎉</span>
             </div>
           ) : (
             <button
@@ -266,7 +259,7 @@ export default function HomePage({ navigateTo }) {
               }}
             >
               <Sparkles size={18} />
-              <span>Complete Challenge (+10 pts)</span>
+              <span>{t('homeCompleteChallengePtsBtn')}</span>
             </button>
           )}
         </div>
@@ -282,7 +275,7 @@ export default function HomePage({ navigateTo }) {
             textAlign: 'center',
             fontSize: '1rem'
           }}>
-            🌟 Fantastic job! Streak increased to {streakCount} days! Keep shining!
+            🌟 {t('homeStreakCelebration', { count: streakCount })}
           </div>
         )}
       </div>
@@ -363,10 +356,10 @@ export default function HomePage({ navigateTo }) {
 
       {/* 6 Big Elderly-Friendly Action Tiles */}
       <h3 style={{ fontSize: '1.3rem', fontWeight: 800, marginTop: '10px', marginBottom: '8px' }}>
-        What would you like to do? (ಏನು ಕಲಿಯಬೇಕು? / क्या करना चाहेंगे?)
+        {t('homeWhatToDoHeading')}
       </h3>
 
-      <div className="home-tiles-grid" role="navigation" aria-label="Main Navigation Tiles">
+      <div className="home-tiles-grid" role="navigation" aria-label={t('homeMainNavAria')}>
         {/* Tile 1: Learn Digital Skills */}
         <button
           onClick={() => navigateTo('learn')}

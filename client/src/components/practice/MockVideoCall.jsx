@@ -3,11 +3,11 @@ import { useLanguage } from '../../context/LanguageContext';
 import { Video, VideoOff, Mic, MicOff, Phone, PhoneOff, User, Lightbulb } from 'lucide-react';
 
 const CALL_STEPS = [
-  { instruction: 'Tap the green "Call" button to start the video call.', action: 'start_call', hint: 'In a real phone, you would tap the video camera icon on a contact.' },
-  { instruction: 'The call is connecting... Please wait.', action: 'wait', auto: true, duration: 2000 },
-  { instruction: 'The call is connected! You can see the other person. Try tapping the microphone button to mute/unmute.', action: 'toggle_mic', hint: 'The microphone button lets you mute yourself so the other person cannot hear you.' },
-  { instruction: 'Now try tapping the camera button to turn your camera on/off.', action: 'toggle_camera', hint: 'Turning off your camera saves data and shows only your name instead.' },
-  { instruction: 'Great! Now end the call by tapping the red button.', action: 'end_call', hint: 'Always tap the red phone button to end a call properly.' },
+  { instructionKey: 'vcStep1Inst', action: 'start_call', hintKey: 'vcStep1Hint' },
+  { instructionKey: 'vcStep2Inst', action: 'wait', auto: true, duration: 2000 },
+  { instructionKey: 'vcStep3Inst', action: 'toggle_mic', hintKey: 'vcStep3Hint' },
+  { instructionKey: 'vcStep4Inst', action: 'toggle_camera', hintKey: 'vcStep4Hint' },
+  { instructionKey: 'vcStep5Inst', action: 'end_call', hintKey: 'vcStep5Hint' }
 ];
 
 export default function MockVideoCall({ guided, onComplete }) {
@@ -68,16 +68,16 @@ export default function MockVideoCall({ guided, onComplete }) {
       <div style={{ textAlign: 'center', padding: '32px' }}>
         <div style={{ fontSize: '4rem', marginBottom: '16px' }}>✅</div>
         <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--color-success)', marginBottom: '8px' }}>
-          Video Call Practice Complete!
+          {t('vcDoneTitle')}
         </h3>
         <p style={{ fontSize: '1.05rem', color: 'var(--color-text-muted)', marginBottom: '8px' }}>
-          Call duration: {formatTime(callDuration)}
+          {t('vcCallDuration', { time: formatTime(callDuration) })}
         </p>
         <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', marginBottom: '20px' }}>
-          You learned: Start a call, mute/unmute, turn camera on/off, and end a call.
+          {t('vcDoneSummary')}
         </p>
         <button onClick={onComplete} className="btn btn-success">
-          Back to Practice Zone
+          {t('pracBackToMenuBtn')}
         </button>
       </div>
     );
@@ -103,15 +103,15 @@ export default function MockVideoCall({ guided, onComplete }) {
             <User size={60} color={callActive ? '#4ade80' : '#666'} />
           </div>
           <span style={{ color: '#fff', fontSize: '1.2rem', fontWeight: 700 }}>
-            Priya (Daughter)
+            {t('emergDefaultFamilyName')}
           </span>
           {callActive ? (
             <span style={{ color: '#4ade80', fontSize: '0.95rem' }}>
-              🟢 Connected — {formatTime(callDuration)}
+              🟢 {t('vcConnectedTime', { time: formatTime(callDuration) })}
             </span>
           ) : (
             <span style={{ color: '#888', fontSize: '0.95rem' }}>
-              Tap Call to start
+              {t('vcTapCallStart')}
             </span>
           )}
         </div>
@@ -134,7 +134,7 @@ export default function MockVideoCall({ guided, onComplete }) {
               position: 'absolute', bottom: '4px', left: '0', right: '0',
               textAlign: 'center', fontSize: '0.65rem', color: '#fff'
             }}>
-              {cameraOn ? 'You' : 'Camera Off'}
+              {cameraOn ? t('vcSelfYou') : t('vcCameraOff')}
             </span>
           </div>
         )}
@@ -145,7 +145,7 @@ export default function MockVideoCall({ guided, onComplete }) {
           backgroundColor: '#fbbf24', color: '#000', padding: '4px 10px',
           borderRadius: '12px', fontSize: '0.75rem', fontWeight: 800
         }}>
-          🎓 PRACTICE MODE
+          🎓 {t('pracModeBadge')}
         </div>
 
         {/* Call controls bar */}
@@ -162,7 +162,7 @@ export default function MockVideoCall({ guided, onComplete }) {
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
                 boxShadow: '0 4px 15px rgba(34,197,94,0.4)'
               }}
-              aria-label="Start video call"
+              aria-label={t('vcStartCallAria')}
             >
               <Phone size={30} color="#fff" />
             </button>
@@ -176,7 +176,7 @@ export default function MockVideoCall({ guided, onComplete }) {
                   border: '2px solid #fff', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center'
                 }}
-                aria-label={micOn ? 'Mute microphone' : 'Unmute microphone'}
+                aria-label={micOn ? t('vcMuteMicAria') : t('vcUnmuteMicAria')}
               >
                 {micOn ? <Mic size={24} color="#fff" /> : <MicOff size={24} color="#fff" />}
               </button>
@@ -189,7 +189,7 @@ export default function MockVideoCall({ guided, onComplete }) {
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                   boxShadow: '0 4px 15px rgba(239,68,68,0.4)'
                 }}
-                aria-label="End call"
+                aria-label={t('vcEndCallAria')}
               >
                 <PhoneOff size={30} color="#fff" />
               </button>
@@ -202,7 +202,7 @@ export default function MockVideoCall({ guided, onComplete }) {
                   border: '2px solid #fff', cursor: 'pointer',
                   display: 'flex', alignItems: 'center', justifyContent: 'center'
                 }}
-                aria-label={cameraOn ? 'Turn off camera' : 'Turn on camera'}
+                aria-label={cameraOn ? t('vcCameraOffAria') : t('vcCameraOnAria')}
               >
                 {cameraOn ? <Video size={24} color="#fff" /> : <VideoOff size={24} color="#fff" />}
               </button>
@@ -221,11 +221,11 @@ export default function MockVideoCall({ guided, onComplete }) {
           <Lightbulb size={22} color="#b45309" style={{ flexShrink: 0, marginTop: '2px' }} />
           <div>
             <p style={{ fontWeight: 700, fontSize: '1rem', color: '#92400e' }}>
-              {currentStepData.instruction}
+              {t(currentStepData.instructionKey)}
             </p>
-            {currentStepData.hint && (
+            {currentStepData.hintKey && (
               <p style={{ fontSize: '0.9rem', color: '#b45309', marginTop: '4px' }}>
-                💡 {currentStepData.hint}
+                💡 {t(currentStepData.hintKey)}
               </p>
             )}
           </div>

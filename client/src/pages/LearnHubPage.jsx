@@ -20,8 +20,8 @@ const CATEGORIES = [
   { id: 'digital_banking_awareness', key: 'catBanking' }
 ];
 
-export default function LearnHubPage({ onSelectLesson }) {
-  const { t } = useLanguage();
+export default function LearnHubPage({ onSelectLesson, onOpenVideoAdmin }) {
+  const { t, currentLanguage } = useLanguage();
   const { savedLessons, completedLessons } = useAuth();
 
   const [lessons, setLessons] = useState([]);
@@ -34,7 +34,8 @@ export default function LearnHubPage({ onSelectLesson }) {
     setLoading(true);
     const res = await fetchLessons({
       category: selectedCategory === 'all' ? undefined : selectedCategory,
-      level: selectedLevel === 'all' ? undefined : selectedLevel
+      level: selectedLevel === 'all' ? undefined : selectedLevel,
+      lang: currentLanguage
     });
     if (res.success && res.lessons) {
       setLessons(res.lessons);
@@ -44,18 +45,18 @@ export default function LearnHubPage({ onSelectLesson }) {
 
   useEffect(() => {
     loadLessons();
-  }, [selectedCategory, selectedLevel]);
+  }, [selectedCategory, selectedLevel, currentLanguage]);
 
   // Filter saved lessons if active
   const displayedLessons = showSavedOnly
     ? lessons.filter(l => savedLessons.includes(l.id))
     : lessons;
 
-  const pageSummary = `${t('tileLearn')}. ${displayedLessons.length} lessons available. Categories include smartphone basics, WhatsApp, UPI payments, and Google Maps.`;
+  const pageSummary = `${t('tileLearn')}. ${t('learnHubSummaryNarration', { count: displayedLessons.length })}`;
 
   return (
     <div className="learn-hub">
-      <ReadAloudPlayer contentToRead={pageSummary} title="Learning Hub" />
+      <ReadAloudPlayer contentToRead={pageSummary} title={t('tileLearn')} />
 
       {/* Header Info */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
@@ -66,15 +67,26 @@ export default function LearnHubPage({ onSelectLesson }) {
           </p>
         </div>
 
-        {/* Saved Lessons Toggle */}
-        <button
-          onClick={() => setShowSavedOnly(prev => !prev)}
-          className={`btn ${showSavedOnly ? 'btn-primary' : 'btn-secondary'}`}
-          style={{ minHeight: '48px', padding: '8px 16px', fontSize: '0.95rem' }}
-        >
-          <Bookmark size={20} fill={showSavedOnly ? 'currentColor' : 'none'} />
-          <span>{t('savedLessons')} ({savedLessons.length})</span>
-        </button>
+        {/* Saved Lessons & Video Admin */}
+        <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+          {onOpenVideoAdmin && (
+            <button
+              onClick={onOpenVideoAdmin}
+              className="btn btn-secondary"
+              style={{ minHeight: '48px', padding: '8px 14px', fontSize: '0.9rem' }}
+            >
+              <span>{t('videoAdminNavBtn')}</span>
+            </button>
+          )}
+          <button
+            onClick={() => setShowSavedOnly(prev => !prev)}
+            className={`btn ${showSavedOnly ? 'btn-primary' : 'btn-secondary'}`}
+            style={{ minHeight: '48px', padding: '8px 16px', fontSize: '0.95rem' }}
+          >
+            <Bookmark size={20} fill={showSavedOnly ? 'currentColor' : 'none'} />
+            <span>{t('savedLessons')} ({savedLessons.length})</span>
+          </button>
+        </div>
       </div>
 
       {/* Category Horizontal Filter Pills */}
@@ -102,7 +114,7 @@ export default function LearnHubPage({ onSelectLesson }) {
                   fontWeight: isSelected ? 800 : 600
                 }}
               >
-                {t(cat.key) || cat.id}
+                {t(cat.key)}
               </button>
             );
           })}
@@ -133,7 +145,7 @@ export default function LearnHubPage({ onSelectLesson }) {
                 fontWeight: 700
               }}
             >
-              {t(labelKey) || lvl}
+              {t(labelKey)}
             </button>
           );
         })}
@@ -142,13 +154,15 @@ export default function LearnHubPage({ onSelectLesson }) {
       {/* Lesson Cards Grid */}
       {loading ? (
         <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
-          <p style={{ fontSize: '1.2rem', fontWeight: 700 }}>{t('loading')}</p>
+          <p style={{ fontSize: '1.2rem', fontWeight: 700 }}>
+            {currentLanguage !== 'en' ? t('translatingLabel') : t('loading')}
+          </p>
         </div>
       ) : displayedLessons.length === 0 ? (
         <div className="card" style={{ textAlign: 'center', padding: '40px' }}>
           <BookOpen size={48} color="var(--color-primary)" style={{ margin: '0 auto 12px' }} />
           <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>
-            {showSavedOnly ? t('noSavedLessons') : 'No lessons found in this filter'}
+            {showSavedOnly ? t('noSavedLessons') : t('learnNoLessonsFilter')}
           </h3>
           <button
             onClick={() => {
@@ -159,7 +173,7 @@ export default function LearnHubPage({ onSelectLesson }) {
             className="btn btn-primary"
             style={{ marginTop: '16px' }}
           >
-            Show All Lessons
+            {t('learnShowAllBtn')}
           </button>
         </div>
       ) : (

@@ -5,7 +5,14 @@ const rateLimit = require('express-rate-limit');
 const config = require('./config/env');
 const errorHandler = require('./middleware/errorHandler');
 
-const { getAllLessons, getLessonById, reportVideo } = require('./controllers/lessonsController');
+const {
+  getAllLessons,
+  getLessonById,
+  reportVideo,
+  getVideoCoverage,
+  saveCuratedVideo,
+  triggerVideoBatch
+} = require('./controllers/lessonsController');
 const {
   getAllTerms,
   getTermById,
@@ -16,7 +23,8 @@ const {
 const { handleVoiceQuery, handleChatStream, handleVoiceAudio } = require('./controllers/voiceController');
 const { getAllQuizQuestions, buildQuizRound, localizeQuizQuestions, checkQuizAnswer, checkSuspiciousMessage } = require('./controllers/quizController');
 const { synthesizeSpeech } = require('./services/ttsService');
-const { translateDictionary } = require('./controllers/i18nController');
+const { startVideoBatchScheduler } = require('./services/youtubeService');
+const { translateDictionary, translateDynamic } = require('./controllers/i18nController');
 
 const app = express();
 
@@ -36,7 +44,7 @@ app.use(express.json({ limit: '10mb' }));
 // Rate limiting (generous for elderly users, prevents abuse)
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 300,
+  max: 1500,
   message: {
     success: false,
     message: 'Too many requests. Please relax and take a break; you can continue in a few minutes.'
@@ -80,6 +88,9 @@ app.get('/api/health', (req, res) => {
 
 // 2. Lesson routes
 app.get('/api/lessons', getAllLessons);
+app.get('/api/lessons/coverage', getVideoCoverage);
+app.post('/api/lessons/curated', saveCuratedVideo);
+app.post('/api/lessons/batch-search', triggerVideoBatch);
 app.get('/api/lessons/:id', getLessonById);
 app.post('/api/lessons/:id/report-video', reportVideo);
 
@@ -128,8 +139,9 @@ app.post('/api/tts', ttsLimiter, async (req, res) => {
   }
 });
 
-// 4d. Whole-app UI translation endpoint (cached via Gemini)
+// 4d. Whole-app UI translation endpoints (cached via Gemini)
 app.post('/api/i18n/translate', translateDictionary);
+app.post('/api/i18n/translate-dynamic', translateDynamic);
 
 // 5. Cyber Shield quiz routes
 app.get('/api/quiz', getAllQuizQuestions);
@@ -149,6 +161,7 @@ if (require.main === module) {
     console.log(`  Health Check: http://localhost:${config.port}/api/health`);
     console.log(`  Mode: ${config.isDemoMode ? 'DEMO MODE (Zero API Keys Required)' : 'Production'}`);
     console.log(`========================================================`);
+    startVideoBatchScheduler();
   });
 
   // Handle graceful shutdown

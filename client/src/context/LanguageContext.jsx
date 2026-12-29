@@ -1,11 +1,14 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { LANGUAGES, DEFAULT_LANGUAGE, getLanguageConfig } from '../i18n/languages';
 import {
   translate,
-  isLanguageUnderReview,
+  translateWithMeta,
   hasStaticTranslations,
   setDynamicTranslations,
-  getBaseTranslations
+  getBaseTranslations,
+  getMissingKeysForLanguage,
+  isLanguageUnderReview,
+  getMissingTranslationsReport
 } from '../i18n/index';
 
 const LanguageContext = createContext();
@@ -21,7 +24,7 @@ export function LanguageProvider({ children }) {
 
   const [isPickerOpen, setIsPickerOpen] = useState(false);
   const [isTranslatingUI, setIsTranslatingUI] = useState(false);
-  const [, setTranslationVersion] = useState(0);
+  const [translationVersion, setTranslationVersion] = useState(0);
 
   const config = getLanguageConfig(currentLanguage);
 
@@ -35,52 +38,74 @@ export function LanguageProvider({ children }) {
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = config.dir || 'ltr';
 
-    // Load or generate translations for non-static Indian languages (Marathi, Bengali, Gujarati, Punjabi, etc.)
-    let cancelled = false;
-    if (!hasStaticTranslations(currentLanguage)) {
-      const cacheKey = `digital_saathi_i18n_v2_${currentLanguage}`;
-      try {
-        const cached = localStorage.getItem(cacheKey);
-        if (cached) {
-          setDynamicTranslations(currentLanguage, JSON.parse(cached));
-          setTranslationVersion(v => v + 1);
-          return;
-        }
-      } catch {
-        // ignore localStorage parse error
-      }
-
-      setIsTranslatingUI(true);
-      fetch('/api/i18n/translate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          langCode: currentLanguage,
-          sourceDict: getBaseTranslations()
-        })
-      })
-        .then(r => r.json())
-        .then(data => {
-          if (cancelled) return;
-          if (data?.success && data.translations) {
-            setDynamicTranslations(currentLanguage, data.translations);
-            try {
-              localStorage.setItem(cacheKey, JSON.stringify(data.translations));
-            } catch {
-              // ignore quota error
-            }
-            setTranslationVersion(v => v + 1);
-          }
-        })
-        .catch(() => {
-          // graceful fallback
-        })
-        .finally(() => {
-          if (!cancelled) setIsTranslatingUI(false);
-        });
+    // Update page <title> dynamically in active language
+    const pageTitle = translate('appPageTitle', currentLanguage);
+    if (pageTitle && pageTitle !== 'appPageTitle') {
+      document.title = pageTitle;
     } else {
-      setIsTranslatingUI(false);
+      document.title = translate('appName', currentLanguage);
     }
+  }, [currentLanguage, config, translationVersion]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (currentLanguage === 'en' || hasStaticTranslations(currentLanguage)) {
+      setIsTranslatingUI(false);
+      return;
+    }
+
+    const cacheKey = `digital_saathi_i18n_v3_${currentLanguage}`;
+    try {
+      const cached = localStorage.getItem(cacheKey);
+      if (cached) {
+        setDynamicTranslations(currentLanguage, JSON.parse(cached));
+        setTranslationVersion(v => v + 1);
+      }
+    } catch {
+      // ignore localStorage parse error
+    }
+
+    const missingKeys = getMissingKeysForLanguage(currentLanguage);
+    if (missingKeys.length === 0) {
+      setIsTranslatingUI(false);
+      return;
+    }
+
+    const baseDict = getBaseTranslations();
+    const missingDict = {};
+    for (const k of missingKeys) {
+      missingDict[k] = baseDict[k];
+    }
+
+    setIsTranslatingUI(true);
+    fetch('/api/i18n/translate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        langCode: currentLanguage,
+        sourceDict: missingDict
+      })
+    })
+      .then(r => r.json())
+      .then(data => {
+        if (cancelled) return;
+        if (data?.success && data.translations) {
+          setDynamicTranslations(currentLanguage, data.translations);
+          try {
+            const existing = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+            localStorage.setItem(cacheKey, JSON.stringify({ ...existing, ...data.translations }));
+          } catch {
+            // ignore quota error
+          }
+          setTranslationVersion(v => v + 1);
+        }
+      })
+      .catch(() => {
+        // graceful fallback
+      })
+      .finally(() => {
+        if (!cancelled) setIsTranslatingUI(false);
+      });
 
     return () => {
       cancelled = true;
@@ -92,7 +117,8 @@ export function LanguageProvider({ children }) {
     setIsPickerOpen(false);
   };
 
-  const t = (key) => translate(key, currentLanguage);
+  const t = useCallback((key, vars = null) => translate(key, currentLanguage, vars), [currentLanguage, translationVersion]);
+  const tMeta = useCallback((key, vars = null) => translateWithMeta(key, currentLanguage, vars), [currentLanguage, translationVersion]);
 
   return (
     <LanguageContext.Provider
@@ -107,7 +133,9 @@ export function LanguageProvider({ children }) {
         openPicker: () => setIsPickerOpen(true),
         closePicker: () => setIsPickerOpen(false),
         t,
-        languages: LANGUAGES,
+        tMeta,
+        getMissingTranslationsReport,
+        languages: LANGUAGES
       }}
     >
       {children}

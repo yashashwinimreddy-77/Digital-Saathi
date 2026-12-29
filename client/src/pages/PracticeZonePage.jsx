@@ -14,83 +14,55 @@ import {
   KeyRound,
   ArrowLeft,
   ArrowRight,
-  Sparkles,
-  HelpCircle,
   ToggleLeft,
   ToggleRight,
-  ShieldCheck,
-  CheckCircle2
+  ShieldCheck
 } from 'lucide-react';
 
-export default function PracticeZonePage({ navigateTo }) {
-  const { t, currentLanguage } = useLanguage();
-  const [activeSimulation, setActiveSimulation] = useState(null); // 'whatsapp' | 'videoCall' | 'upi' | 'train' | null
+export default function PracticeZonePage() {
+  const { t } = useLanguage();
+  const [activeSimulation, setActiveSimulation] = useState(null);
   const [isGuidedMode, setIsGuidedMode] = useState(true);
 
-  const pageNarration = "Welcome to the Practice Zone. Here you can safely practice WhatsApp chats, reading and using an OTP, making mock UPI payments, booking train tickets, and video calls with zero real money. Select an exercise below to start.";
+  const pageNarration = t('pracPageNarration');
 
   const simulations = [
     {
       id: 'otp',
-      title: 'Reading & Using an OTP',
-      titleKn: 'ಓಟಿಪಿ (OTP) ಓದುವುದು, ಕಾಪಿ ಮಾಡುವುದು ಮತ್ತು ರಕ್ಷಣೆ',
-      titleHi: 'ओटीपी (OTP) पढ़ना, कॉपी करना और सुरक्षा',
-      titleTe: 'ఓటీపీ (OTP) చదవడం, కాపీ చేయడం మరియు భద్రత',
-      titleTa: 'OTP-யை படிப்பது, நகலெடுப்பது மற்றும் பாதுகாப்பு',
-      titleMl: 'ഒടിപി (OTP) വായിക്കാനും പകർത്താനും സുരക്ഷിതമായി ഉപയോഗിക്കാനും',
-      desc: 'Learn to find SMS alerts, copy or type your 6-digit OTP, paste it safely, and reject scam phone calls.',
+      title: t('practiceOTP'),
+      desc: t('practiceOTPDesc'),
       icon: KeyRound,
       color: '#0284c7',
       bg: '#f0f9ff'
     },
     {
       id: 'whatsapp',
-      title: 'WhatsApp Chat Simulation',
-      titleKn: 'ವಾಟ್ಸಾಪ್ ಸಂದೇಶ, ಆಡಿಯೋ ಮತ್ತು ಫೋಟೋ ಅಭ್ಯಾಸ',
-      titleHi: 'व्हाट्सएप चैट, वॉयस नोट और फोटो अभ्यास',
-      titleTe: 'వాట్సాప్ సందేశం, ఆడియో మరియు ఫోటో అభ్యాసం',
-      titleTa: 'வாட்ஸ்அப் அரட்டை, குரல் குறிப்பு மற்றும் புகைப்பட பயிற்சி',
-      titleMl: 'വാട്സാപ്പ് ചാറ്റ്, വോയ്‌സ് നോട്ട്, ഫോട്ടോ പരിശീലനം',
-      desc: 'Practice typing greetings, recording & sending voice notes, and attaching photos safely.',
+      title: t('pracSimWaTitle'),
+      desc: t('pracSimWaDesc'),
       icon: MessageSquare,
       color: '#15803d',
       bg: '#f0fdf4'
     },
     {
       id: 'upi',
-      title: 'Mock UPI Payment',
-      titleKn: 'ಯುಪಿಐ ಪಾವತಿ ಮತ್ತು ರಹಸ್ಯ ಪಿನ್ ಅಭ್ಯಾಸ',
-      titleHi: 'सुरक्षित यूपीआई भुगतान और पिन अभ्यास',
-      titleTe: 'సురక్షిత యుపిఐ చెల్లింపు మరియు పిన్ అభ్యాసం',
-      titleTa: 'பாதுகாப்பான UPI கட்டணம் மற்றும் பின் பயிற்சி',
-      titleMl: 'സുരക്ഷിതമായ യുപിഐ പേയ്‌മെന്റും പിൻ പരിശീലനവും',
-      desc: 'Step through paying a shopkeeper or friend. Practice entering a fake PIN with the golden safety rule.',
+      title: t('pracSimUpiTitle'),
+      desc: t('pracSimUpiDesc'),
       icon: CreditCard,
       color: '#7c3aed',
       bg: '#fbf7ff'
     },
     {
       id: 'train',
-      title: 'IRCTC Train Booking',
-      titleKn: 'ರೈಲು ಟಿಕೆಟ್ ಮತ್ತು ಹಿರಿಯ ನಾಗರಿಕರ ಸೀಟ್ ಬುಕಿಂಗ್',
-      titleHi: 'ट्रेन टिकट और वरिष्ठ नागरिक सीट बुकिंग अभ्यास',
-      titleTe: 'రైలు టికెట్ మరియు సీనియర్ సిటిజన్ సీట్ బుకింగ్ అభ్యాసం',
-      titleTa: 'ரயில் டிக்கெட் மற்றும் மூத்த குடிமக்கள் இருக்கை முன்பதிவு பயிற்சி',
-      titleMl: 'ട്രെയിൻ ടിക്കറ്റും മുതിർന്ന പൗരന്മാർക്കുള്ള സീറ്റ് ബുക്കിംഗും',
-      desc: 'Search trains between cities, select senior citizen lower berth preference, and get a confirmed e-ticket.',
+      title: t('pracSimTrainTitle'),
+      desc: t('pracSimTrainDesc'),
       icon: Train,
       color: '#c2410c',
       bg: '#fff7ed'
     },
     {
       id: 'videoCall',
-      title: 'Video Call Practice',
-      titleKn: 'ವಿಡಿಯೋ ಕರೆ ಅಭ್ಯಾಸ (ಮ್ಯೂಟ್, ಕ್ಯಾಮೆರಾ ಆನ್/ಆಫ್)',
-      titleHi: 'वीडियो कॉल अभ्यास (म्यूट और कैमरा नियंत्रण)',
-      titleTe: 'వీడియో కాల్ అభ్యాసం (మ్యూట్, కెమెరా ఆన్/ఆఫ్)',
-      titleTa: 'வீடியோ அழைப்பு பயிற்சி (மைக் ஆஃப், கேமரா கட்டுப்பாடு)',
-      titleMl: 'വീഡിയോ കോൾ പരിശീലനം (മ്യൂട്ട്, ക്യാമറ ഓൺ/ഓഫ്)',
-      desc: 'Learn how to answer a call, mute your microphone, turn off your camera, and disconnect safely.',
+      title: t('pracSimVideoTitle'),
+      desc: t('pracSimVideoDesc'),
       icon: Video,
       color: '#0284c7',
       bg: '#f0f9ff'
@@ -99,7 +71,7 @@ export default function PracticeZonePage({ navigateTo }) {
 
   return (
     <div className="practice-zone-page">
-      <ReadAloudPlayer contentToRead={pageNarration} title="Practice Zone Overview" />
+      <ReadAloudPlayer contentToRead={pageNarration} title={t('tilePractice')} />
 
       {/* Header Banner */}
       <div className="card" style={{ padding: '24px', marginBottom: '20px' }}>
@@ -117,14 +89,14 @@ export default function PracticeZonePage({ navigateTo }) {
                 borderRadius: '12px',
                 fontWeight: 800
               }}>
-                100% SAFE
+                {t('pracSafeBadge')}
               </span>
             </div>
             <h2 style={{ fontSize: '1.7rem', fontWeight: 900, marginTop: '4px' }}>
-              Safe Hands-On Practice (ಸುರಕ್ಷಿತ ಅಭ್ಯಾಸ ಕೇಂದ್ರ)
+              {t('pracHeaderTitle')}
             </h2>
             <p style={{ fontSize: '1.05rem', color: 'var(--color-text-muted)', marginTop: '4px' }}>
-              Practice real smartphone tasks with 100% simulated data and zero danger to your savings.
+              {t('pracHeaderSubtitle')}
             </p>
           </div>
 
@@ -151,7 +123,7 @@ export default function PracticeZonePage({ navigateTo }) {
                 fontSize: '1rem',
                 fontWeight: 800
               }}
-              aria-label="Toggle between Guided Mode with hints and Test Mode"
+              aria-label={t('pracModeToggleAria')}
             >
               {isGuidedMode ? (
                 <ToggleRight size={34} color="var(--color-primary)" />
@@ -160,10 +132,10 @@ export default function PracticeZonePage({ navigateTo }) {
               )}
               <div style={{ textAlign: 'left' }}>
                 <span style={{ display: 'block', fontSize: '0.95rem', fontWeight: 900 }}>
-                  {isGuidedMode ? 'Guided Mode: ON (ಸಹಾಯ ಸಕ್ರಿಯ)' : 'Test Mode: ON (ಸ್ವಯಂ ಪರೀಕ್ಷೆ)'}
+                  {isGuidedMode ? t('pracGuidedModeOn') : t('pracTestModeOn')}
                 </span>
                 <span style={{ fontSize: '0.8rem', opacity: 0.85 }}>
-                  {isGuidedMode ? 'Shows highlighted steps & tips' : 'No hints • Friendly score at end'}
+                  {isGuidedMode ? t('pracGuidedModeSub') : t('pracTestModeSub')}
                 </span>
               </div>
             </button>
@@ -183,7 +155,7 @@ export default function PracticeZonePage({ navigateTo }) {
         }}>
           <ShieldCheck size={26} color="#15803d" style={{ flexShrink: 0 }} />
           <span style={{ fontSize: '0.95rem', color: '#166534', fontWeight: 800, lineHeight: 1.4 }}>
-            Zero Real Money • Zero Data Sent. Relax, try everything freely, and build your confidence!
+            {t('pracSafetyBanner')}
           </span>
         </div>
       </div>
@@ -232,7 +204,7 @@ export default function PracticeZonePage({ navigateTo }) {
                   style={{ minHeight: '46px', padding: '8px 16px', gap: '8px' }}
                 >
                   <ArrowLeft size={20} />
-                  <span>Back to Practice Menu</span>
+                  <span>{t('pracBackToMenuBtn')}</span>
                 </button>
               </div>
               <MockVideoCall
@@ -290,28 +262,12 @@ export default function PracticeZonePage({ navigateTo }) {
                     <IconComponent size={34} />
                   </div>
 
-                  {(() => {
-                    const localizedTitle = sim.id === 'otp' && t('practiceOTP') ? t('practiceOTP') : sim.title;
-                    const localizedSub = currentLanguage === 'hi' ? (sim.titleHi || sim.titleKn) :
-                                         currentLanguage === 'te' ? (sim.titleTe || sim.titleKn) :
-                                         currentLanguage === 'ta' ? (sim.titleTa || sim.titleKn) :
-                                         currentLanguage === 'ml' ? (sim.titleMl || sim.titleKn) :
-                                         sim.titleKn;
-                    const localizedDesc = sim.id === 'otp' && t('practiceOTPDesc') ? t('practiceOTPDesc') : sim.desc;
-                    return (
-                      <>
-                        <h3 style={{ fontSize: '1.35rem', fontWeight: 900, marginBottom: '6px' }}>
-                          {localizedTitle}
-                        </h3>
-                        <p style={{ fontSize: '0.95rem', color: sim.color, fontWeight: 800, marginBottom: '10px' }}>
-                          {localizedSub}
-                        </p>
-                        <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
-                          {localizedDesc}
-                        </p>
-                      </>
-                    );
-                  })()}
+                  <h3 style={{ fontSize: '1.35rem', fontWeight: 900, marginBottom: '8px' }}>
+                    {sim.title}
+                  </h3>
+                  <p style={{ fontSize: '1rem', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+                    {sim.desc}
+                  </p>
                 </div>
 
                 <button
@@ -331,7 +287,7 @@ export default function PracticeZonePage({ navigateTo }) {
                     setActiveSimulation(sim.id);
                   }}
                 >
-                  <span>Start Practice ({isGuidedMode ? 'Guided' : 'Test'})</span>
+                  <span>{t('pracStartBtn', { mode: isGuidedMode ? t('pracModeGuidedWord') : t('pracModeTestWord') })}</span>
                   <ArrowRight size={20} />
                 </button>
               </div>
