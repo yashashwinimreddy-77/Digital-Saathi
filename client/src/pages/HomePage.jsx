@@ -5,7 +5,7 @@ import { useAccessibility } from '../context/AccessibilityContext';
 import ReadAloudPlayer from '../components/common/ReadAloudPlayer';
 import { getTodayTip } from '../data/dailyTips';
 import { ttsService } from '../services/ttsService';
-import { syncDailyDictionaryState, getDictionaryUserKey, getLocalDateString } from '../services/dictionaryStorage';
+import { syncDailyDictionaryState, getDictionaryUserKey } from '../services/dictionaryStorage';
 import {
   BookOpen,
   Mic,
@@ -14,10 +14,8 @@ import {
   Users,
   HelpCircle,
   Award,
-  Sparkles,
   SlidersHorizontal,
   Flame,
-  CheckCircle2,
   Lightbulb,
   Heart,
   Volume2,
@@ -30,13 +28,9 @@ export default function HomePage({ navigateTo }) {
   const { voiceSpeed } = useAccessibility();
 
   const todayTip = getTodayTip();
-  const todayKey = getLocalDateString();
   const userKey = getDictionaryUserKey(user);
 
-  // Daily Challenge state
-  const [challengeDone, setChallengeDone] = useState(false);
   const [streakCount, setStreakCount] = useState(3);
-  const [showCelebration, setShowCelebration] = useState(false);
   const [wordOfTheDay, setWordOfTheDay] = useState(null);
 
   useEffect(() => {
@@ -51,36 +45,18 @@ export default function HomePage({ navigateTo }) {
 
   useEffect(() => {
     try {
-      const savedDate = localStorage.getItem('digital_saathi_challenge_date');
       const savedStreak = localStorage.getItem('digital_saathi_streak');
-      if (savedDate === todayKey) {
-        setChallengeDone(true);
-      }
       if (savedStreak) {
         setStreakCount(parseInt(savedStreak, 10) || 3);
       }
     } catch {
       // Safe fallback
     }
-  }, [todayKey]);
-
-  const handleCompleteChallenge = () => {
-    const newStreak = streakCount + 1;
-    setChallengeDone(true);
-    setStreakCount(newStreak);
-    setShowCelebration(true);
-    try {
-      localStorage.setItem('digital_saathi_challenge_date', todayKey);
-      localStorage.setItem('digital_saathi_streak', newStreak.toString());
-    } catch {
-      // Safe fallback
-    }
-    setTimeout(() => setShowCelebration(false), 3000);
-  };
+  }, []);
 
   const greetingName = user?.name ? user.name : t('homeDefaultGreeting');
 
-  // Get localized tip, category, and challenge directly from active language translations
+  // Get localized tip and category directly from active language translations
   const categoryKeyMap = {
     basics: 'tipCatBasics',
     safety: 'tipCatSafety',
@@ -89,9 +65,8 @@ export default function HomePage({ navigateTo }) {
   const tipCategoryLabel = t(categoryKeyMap[todayTip.category] || 'tipCatBasics');
   const tipTitle = t(`tip_${todayTip.id}_title`);
   const tipText = t(`tip_${todayTip.id}_body`);
-  const challengeText = t(`tip_${todayTip.id}_challenge`);
 
-  const pageNarration = `${t('welcomeBack')}! ${greetingName}. ${t('appTagline')}. ${t('homeNarrationTipPrefix')} ${tipTitle}. ${tipText}. ${t('homeNarrationChallengePrefix')} ${challengeText}. ${t('homeNarrationMenuPrompt')}`;
+  const pageNarration = `${t('welcomeBack')}! ${greetingName}. ${t('appTagline')}. ${t('homeNarrationTipPrefix')} ${tipTitle}. ${tipText}. ${t('homeNarrationMenuPrompt')}`;
 
   return (
     <div className="home-container">
@@ -169,7 +144,7 @@ export default function HomePage({ navigateTo }) {
       </div>
 
       {/* ======================================================== */}
-      {/* DAILY TIP OF THE DAY & TINY CHALLENGE */}
+      {/* DAILY TIP OF THE DAY                                     */}
       {/* ======================================================== */}
       <div className="card" style={{
         padding: '24px',
@@ -203,81 +178,9 @@ export default function HomePage({ navigateTo }) {
           {tipTitle}
         </h3>
 
-        <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.55, marginBottom: '18px', fontWeight: 600 }}>
+        <p style={{ fontSize: '1.05rem', color: '#334155', lineHeight: 1.55, marginBottom: 0, fontWeight: 600 }}>
           {tipText}
         </p>
-
-        {/* Tiny Challenge Box */}
-        <div style={{
-          backgroundColor: '#f8fafc',
-          border: '2px dashed #f59e0b',
-          borderRadius: '16px',
-          padding: '16px',
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '12px'
-        }}>
-          <div>
-            <span style={{ fontSize: '0.85rem', fontWeight: 900, color: '#b45309', display: 'block' }}>
-              🎯 {t('homeTodaysTinyChallengeLabel')}
-            </span>
-            <p style={{ fontSize: '1rem', color: '#0f172a', fontWeight: 700, margin: '4px 0 0' }}>
-              {challengeText}
-            </p>
-          </div>
-
-          {challengeDone ? (
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              backgroundColor: '#dcfce7',
-              border: '2px solid #22c55e',
-              padding: '8px 18px',
-              borderRadius: '14px',
-              color: '#15803d',
-              fontWeight: 900,
-              fontSize: '0.95rem'
-            }}>
-              <CheckCircle2 size={20} />
-              <span>{t('homeChallengeCompleteBadge')} 🎉</span>
-            </div>
-          ) : (
-            <button
-              onClick={handleCompleteChallenge}
-              className="btn btn-primary"
-              style={{
-                minHeight: '48px',
-                fontSize: '1rem',
-                fontWeight: 900,
-                backgroundColor: '#f59e0b',
-                borderColor: '#f59e0b',
-                color: '#000000',
-                gap: '8px'
-              }}
-            >
-              <Sparkles size={18} />
-              <span>{t('homeCompleteChallengePtsBtn')}</span>
-            </button>
-          )}
-        </div>
-
-        {showCelebration && (
-          <div style={{
-            marginTop: '12px',
-            padding: '10px',
-            backgroundColor: '#dcfce7',
-            borderRadius: '12px',
-            color: '#15803d',
-            fontWeight: 800,
-            textAlign: 'center',
-            fontSize: '1rem'
-          }}>
-            🌟 {t('homeStreakCelebration', { count: streakCount })}
-          </div>
-        )}
       </div>
 
       {/* ======================================================== */}

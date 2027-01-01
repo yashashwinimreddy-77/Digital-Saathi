@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-29T04:47:18.997Z",
+  "generatedAt": "2027-01-01T10:57:47.465Z",
   "totalLessons": 10,
   "lessonsWithVideo": 10,
   "summaryText": "10 of 10 lessons have a video",
   "quota": {
-    "date": "2026-12-29",
-    "searchesUsed": 5,
+    "date": "2027-01-01",
+    "searchesUsed": 0,
     "maxDailySearches": 90,
-    "searchesRemaining": 85,
+    "searchesRemaining": 90,
     "quotaExceeded": false,
     "lastError": null,
     "quotaMessage": null

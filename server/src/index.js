@@ -1,3 +1,5 @@
+const path = require('path');
+const fs = require('fs');
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
@@ -149,6 +151,16 @@ app.post('/api/quiz/round', buildQuizRound);
 app.post('/api/quiz/localize', localizeQuizQuestions);
 app.post('/api/quiz/check', checkQuizAnswer);
 app.post('/api/quiz/check-message', checkSuspiciousMessage);
+
+// 6. Serve built React frontend (client/dist) in single-service production deployments
+const clientDistDir = path.resolve(__dirname, '../../client/dist');
+if (fs.existsSync(clientDistDir)) {
+  app.use(express.static(clientDistDir));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(clientDistDir, 'index.html'));
+  });
+}
 
 // Error handler
 app.use(errorHandler);

@@ -1,11 +1,7 @@
 {
-  "date": "2026-12-29",
-  "searchesUsed": 5,
+  "date": "2027-01-01",
+  "searchesUsed": 0,
   "quotaExceeded": false,
-  "attemptedToday": {
-    "whatsapp-send-message-photo_en": true,
-    "digital-banking-safety-fundamentals_hi": true,
-    "smartphone-touch-basics_en": true
-  },
+  "attemptedToday": {},
   "lastError": null
 }
